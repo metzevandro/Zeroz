@@ -9,6 +9,12 @@
   z-index: 99;
   opacity: 0;
   visibility: hidden;
+
+  // Programmatic focus target only (fallback when there is nothing focusable inside).
+  &:focus {
+    outline: none;
+  }
+
   transition:
     opacity 0.5s ease,
     visibility 0.5s ease;

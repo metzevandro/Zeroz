@@ -13,7 +13,8 @@
   &.row {
     flex-direction: row;
 
-    .title, .description {
+    .title,
+    .description {
       width: 50%;
       align-self: center;
     }

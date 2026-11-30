@@ -76,6 +76,7 @@ export const DataTableBody: React.FC<DataTableBodyProps> = ({
     <div
       className="data-table-body-content"
       style={{ flexDirection: "column" }}
+      role="rowgroup"
     >
       {rows.map((row, index) => {
         const rowId = skeleton ? `skeleton-${index}` : (row.id as string);
@@ -84,11 +85,15 @@ export const DataTableBody: React.FC<DataTableBodyProps> = ({
           <div
             key={rowId}
             className="data-table-body-content-row"
+            role="row"
+            aria-selected={
+              withCheckbox ? selectedRows.includes(rowId) : undefined
+            }
             ref={index === 0 ? firstRowRef : undefined}
           >
             <div style={{ display: "flex", flex: "1" }}>
               {withCheckbox && (
-                <div className="data-table-body-content-checkbox">
+                <div className="data-table-body-content-checkbox" role="cell">
                   {skeleton ? (
                     <Skeleton height="24px" width="24px" />
                   ) : (
@@ -102,7 +107,11 @@ export const DataTableBody: React.FC<DataTableBodyProps> = ({
               )}
 
               {columnKeys.map((key, colIndex) => (
-                <div key={key} className="data-table-body-content-row">
+                <div
+                  key={key}
+                  className="data-table-body-content-row"
+                  role="cell"
+                >
                   <DataTableRowContent
                     skeleton={skeleton}
                     style={{ minWidth: columnWidths[colIndex] }}

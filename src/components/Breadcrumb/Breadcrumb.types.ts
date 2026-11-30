@@ -38,4 +38,10 @@ export interface BreadcrumbProps {
    * ]
    */
   items: BreadcrumbItem[];
+
+  /**
+   * Accessible name of the `<nav>` landmark.
+   * @default "Trilha de navegação"
+   */
+  ariaLabel?: string;
 }

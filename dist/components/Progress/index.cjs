@@ -1,6 +1,6 @@
 'use strict';
 
-var Progress = require('../../Progress-CvhAE7Cu.js');
+var Progress = require('../../Progress-CKTu3SH6.js');
 require('react/jsx-runtime');
 
 

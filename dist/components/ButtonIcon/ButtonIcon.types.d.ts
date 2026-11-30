@@ -58,6 +58,12 @@ export interface ButtonIconProps extends ButtonHTMLAttributes<HTMLButtonElement>
      */
     skeleton?: boolean;
     /**
+     * Preferred alias of `skeleton` (same behaviour), consistent with `Button`'s `isSkeleton`.
+     * Takes precedence over `skeleton` when both are set.
+     * @default false
+     */
+    isSkeleton?: boolean;
+    /**
      * When `true`, disables the button and applies disabled styles.
      * Forwarded to the native `<button>` element.
      *

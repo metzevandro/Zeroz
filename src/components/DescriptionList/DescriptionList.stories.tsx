@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import React from "react";
-import { DescriptionList, Progress } from '../../index'
-import { Badge } from "../Badge/index"
+import { DescriptionList, Progress } from "../../index";
+import { Badge } from "../Badge/index";
 import "../../styles.scss";
 
 // ─── Meta ─────────────────────────────────────────────────────────────────────
@@ -74,7 +74,10 @@ const accountItems = [
   { title: "Nome completo", description: "Jane Doe" },
   { title: "E-mail", description: "jane@example.com" },
   { title: "Plano", description: "Pro" },
-  { title: "Status", description: <Badge label="Active" type="light" variant="success" /> },
+  {
+    title: "Status",
+    description: <Badge label="Active" type="light" variant="success" />,
+  },
   { title: "Renovação", description: "15/08/2025" },
 ];
 
@@ -230,13 +233,13 @@ export const LongList: Story = {
  * Quando não houver valor no campo description é passado "—" como valor default.
  */
 export const PlaceholderDash: Story = {
-  name: "With placeholder \"—\" for missing values",
+  name: 'With placeholder "—" for missing values',
   args: {
     direction: "row",
     items: [
       { title: "Nome completo", description: "Jane Doe" },
-      { title: "Telefone",  },
-      { title: "Empresa",  },
+      { title: "Telefone" },
+      { title: "Empresa" },
       { title: "E-mail", description: "jane@example.com" },
     ],
   },
@@ -244,7 +247,7 @@ export const PlaceholderDash: Story = {
     docs: {
       description: {
         story:
-          "Quando não há valor no description o `\"—\"` é passado, assim o alinhamento das colunas é preservado e a leitura fica mais clara.",
+          'Quando não há valor no description o `"—"` é passado, assim o alinhamento das colunas é preservado e a leitura fica mais clara.',
       },
     },
   },
@@ -259,8 +262,16 @@ export const LongValues: Story = {
   args: {
     direction: "row",
     items: [
-      { title: "Endereço", description: "Av. Paulista, 1234, Apto 56, Bela Vista, São Paulo – SP, 01310-100" },
-      { title: "Observação", description: "Cliente solicitou entrega no período da tarde, entre 14h e 18h, com assinatura obrigatória." },
+      {
+        title: "Endereço",
+        description:
+          "Av. Paulista, 1234, Apto 56, Bela Vista, São Paulo – SP, 01310-100",
+      },
+      {
+        title: "Observação",
+        description:
+          "Cliente solicitou entrega no período da tarde, entre 14h e 18h, com assinatura obrigatória.",
+      },
       { title: "Status", description: "Ativo" },
     ],
   },
@@ -342,9 +353,23 @@ export const MobileProfile: Story = {
 export const MultipleSections: Story = {
   name: "Multiple sections",
   render: () => (
-    <div style={{ maxWidth: "480px", display: "flex", flexDirection: "column", gap: "32px" }}>
+    <div
+      style={{
+        maxWidth: "480px",
+        display: "flex",
+        flexDirection: "column",
+        gap: "32px",
+      }}
+    >
       <div>
-        <p style={{ marginBottom: "8px", fontWeight: 600, fontSize: "13px", color: "gray" }}>
+        <p
+          style={{
+            marginBottom: "8px",
+            fontWeight: 600,
+            fontSize: "13px",
+            color: "gray",
+          }}
+        >
           DADOS PESSOAIS
         </p>
         <DescriptionList
@@ -357,7 +382,14 @@ export const MultipleSections: Story = {
         />
       </div>
       <div>
-        <p style={{ marginBottom: "8px", fontWeight: 600, fontSize: "13px", color: "gray" }}>
+        <p
+          style={{
+            marginBottom: "8px",
+            fontWeight: 600,
+            fontSize: "13px",
+            color: "gray",
+          }}
+        >
           PLANO & COBRANÇA
         </p>
         <DescriptionList
@@ -387,15 +419,13 @@ export const ComplexReactNode: Story = {
   args: {
     direction: "row",
     items: [
-      { 
-        title: "Status", 
-        description: <Badge label="Active" type="light" variant="success" /> 
+      {
+        title: "Status",
+        description: <Badge label="Active" type="light" variant="success" />,
       },
-      { 
-        title: "Progress", 
-        description: (
-          <Progress value={64}/>
-        )
+      {
+        title: "Progress",
+        description: <Progress value={64} />,
       },
     ],
   },

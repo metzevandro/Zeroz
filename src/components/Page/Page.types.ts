@@ -2,6 +2,12 @@
  * Props do componente Page.
  */
 export interface PageProps {
+  /**
+   * Accessible name of the back button.
+   * @default "Voltar"
+   */
+  backLabel?: string;
+
   /** Conteúdo principal da página, renderizado abaixo do header. */
   children?: React.ReactNode;
 

@@ -31,11 +31,19 @@ const Progress: React.FC<ProgressProps> = ({
   value,
   error = false,
   indeterminate = false,
+  label = "Progresso",
 }) => {
   const clamped = clampProgress(value);
 
   return (
-    <div className="progress">
+    <div
+      className="progress"
+      role="progressbar"
+      aria-label={label}
+      aria-valuemin={0}
+      aria-valuemax={100}
+      aria-valuenow={indeterminate ? undefined : clamped}
+    >
       {indeterminate ? (
         <div className="progress-bar-loading" />
       ) : (

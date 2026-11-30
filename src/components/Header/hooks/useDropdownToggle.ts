@@ -30,8 +30,25 @@ export function useDropdownToggle(): UseDropdownToggleReturn {
       }
     };
 
+    // Esc closes the menu and returns focus to the trigger (WCAG 2.1.1).
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setIsOpen((open) => {
+        if (open) {
+          dropdownRef.current
+            ?.querySelector<HTMLElement>("button.profile")
+            ?.focus();
+        }
+        return false;
+      });
+    };
+
     document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
   }, []);
 
   return { isOpen, dropdownRef, toggle };

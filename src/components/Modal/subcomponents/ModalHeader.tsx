@@ -6,6 +6,9 @@ interface ModalHeaderProps {
   description: string;
   dismissible: boolean;
   onClose: () => void;
+  titleId: string;
+  descriptionId: string;
+  closeLabel: string;
 }
 
 /**
@@ -16,11 +19,14 @@ export function ModalHeader({
   description,
   dismissible,
   onClose,
+  titleId,
+  descriptionId,
+  closeLabel,
 }: ModalHeaderProps) {
   return (
     <div className="modal-header">
       <div className="modal-title">
-        <div>{title}</div>
+        <div id={titleId}>{title}</div>
         {dismissible && (
           <ButtonIcon
             variant="primary"
@@ -28,10 +34,14 @@ export function ModalHeader({
             icon="close"
             appearance="plain"
             onClick={onClose}
+            type="button"
+            aria-label={closeLabel}
           />
         )}
       </div>
-      <div className="modal-description">{description}</div>
+      <div id={descriptionId} className="modal-description">
+        {description}
+      </div>
     </div>
   );
 }

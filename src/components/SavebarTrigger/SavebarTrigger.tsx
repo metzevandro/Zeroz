@@ -71,7 +71,7 @@ const SavebarTrigger: React.FC<SavebarTriggerProps> = ({
     <div className="form-register-root">
       {saving && (
         <div className="form-register-progress">
-          <Progress value={progressValue} />
+          <Progress value={progressValue} label="Salvando alterações" />
         </div>
       )}
 

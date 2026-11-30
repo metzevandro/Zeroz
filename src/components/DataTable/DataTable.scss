@@ -51,7 +51,7 @@
         .data-table-body-header-checkbox {
           position: sticky;
           z-index: 2;
-          box-shadow: 6px 0px 8px 0px rgba(0, 0, 0, 0.08);
+          box-shadow: var(--s-shadow-sticky);
           left: 0px;
           background-color: var(--s-color-fill-default-light);
         }
@@ -59,14 +59,14 @@
         .data-table-row-header:first-of-type {
           position: sticky;
           z-index: 2;
-          box-shadow: 6px 0px 8px 0px rgba(0, 0, 0, 0.08);
+          box-shadow: var(--s-shadow-sticky);
           left: 0px;
         }
 
         .data-table-body-header-checkbox + .first {
           position: sticky;
           z-index: 2;
-          box-shadow: 6px 0px 8px 0px rgba(0, 0, 0, 0.08);
+          box-shadow: var(--s-shadow-sticky);
           left: 52px;
           background-color: var(--s-color-fill-default-light);
         }
@@ -76,7 +76,7 @@
         .data-table-body-content-row:first-of-type {
           position: sticky;
           z-index: 2;
-          box-shadow: 6px 0px 8px 0px rgba(0, 0, 0, 0.08);
+          box-shadow: var(--s-shadow-sticky);
           left: 0px;
           background-color: var(--s-color-fill-default);
         }
@@ -85,7 +85,7 @@
       .data-table-body-content-checkbox {
         position: sticky;
         z-index: 2;
-        box-shadow: 6px 0px 8px 0px rgba(0, 0, 0, 0.08);
+        box-shadow: var(--s-shadow-sticky);
         left: 0px;
         background-color: var(--s-color-fill-default);
       }
@@ -93,7 +93,7 @@
       .data-table-body-content-checkbox + .data-table-body-content-row {
         position: sticky;
         z-index: 2;
-        box-shadow: 6px 0px 8px 0px rgba(0, 0, 0, 0.08);
+        box-shadow: var(--s-shadow-sticky);
         left: 52px;
         background-color: var(--s-color-fill-default);
       }

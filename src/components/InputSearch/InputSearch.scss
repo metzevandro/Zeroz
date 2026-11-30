@@ -1,6 +1,6 @@
 .input-search-root {
   box-sizing: border-box;
-  border: var(--s-border-width-hairline) solid var(--s-color-border-default);
+  border: var(--s-border-width-hairline) solid var(--s-color-border-control);
   border-radius: var(--s-border-radius-medium);
   padding: var(--s-spacing-xx-small) var(--s-spacing-x-small);
   justify-content: space-between;
@@ -11,7 +11,7 @@
   width: fit-content;
   height: 40px;
   cursor: text;
-  box-shadow: 0px 1px 2px 0px rgba(14, 21, 36, 0.06);
+  box-shadow: var(--s-shadow-action);
 
   &.disabled {
     cursor: auto;
@@ -27,7 +27,7 @@
   }
 
   &:hover {
-    border: 1px solid var(--s-color-border-default-hover);
+    border: 1px solid var(--s-color-border-control-hover);
   }
 
   &:focus-within {

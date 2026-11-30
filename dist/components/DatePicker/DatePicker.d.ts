@@ -19,5 +19,5 @@ import { DatePickerProps } from "./DatePicker.types";
  * />
  * ```
  */
-declare function DatePicker({ value, onChange, label, disabled, skeleton, }: DatePickerProps): import("react/jsx-runtime").JSX.Element;
+declare function DatePicker({ value, onChange, label, disabled, skeleton: skeletonLegacy, isSkeleton, }: DatePickerProps): import("react/jsx-runtime").JSX.Element;
 export default DatePicker;

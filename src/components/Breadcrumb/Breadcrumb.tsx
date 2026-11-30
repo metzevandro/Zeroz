@@ -19,7 +19,7 @@ import "./Breadcrumb.scss";
  * - Hidden on mobile viewports via CSS (`max-width: 768px`)
  *
  * ### Accessibility
- * - Wrapped in `<nav aria-label="Breadcrumb">` for landmark navigation
+ * - Wrapped in `<nav>` labelled by `ariaLabel` (default "Trilha de navegação")
  * - Uses `<ol>` (ordered list) — correct semantic element for sequential steps
  * - Last item carries `aria-current="page"` per WCAG 2.1 SC 2.4.8
  *
@@ -43,8 +43,11 @@ import "./Breadcrumb.scss";
  *   ]}
  * />
  */
-const Breadcrumb: React.FC<BreadcrumbProps> = ({ items }) => (
-  <nav aria-label="Breadcrumb">
+const Breadcrumb: React.FC<BreadcrumbProps> = ({
+  items,
+  ariaLabel = "Trilha de navegação",
+}) => (
+  <nav aria-label={ariaLabel}>
     <ol className="breadcrumb">
       {items.map((item, index) => (
         <li key={item.href}>

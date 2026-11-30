@@ -35,7 +35,10 @@ export function useSidebarItem({
 
   const handleKeyDown = useCallback(
     (e: React.KeyboardEvent<HTMLDivElement>) => {
-      if (e.key === "Enter" && hasChildren) onClick?.();
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        onClick?.();
+      }
     },
     [hasChildren, onClick],
   );

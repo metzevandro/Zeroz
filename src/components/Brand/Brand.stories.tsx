@@ -46,9 +46,9 @@ Se precisar controlar cores de fill via CSS, considere renderizar o SVG inline.
         `,
       },
     },
-   design: {
-      type: 'figma',
-      url: 'https://www.figma.com/design/oxLCV1zqGHyB88OG91z86s/ZeroZ-Design-System?node-id=435-10009',
+    design: {
+      type: "figma",
+      url: "https://www.figma.com/design/oxLCV1zqGHyB88OG91z86s/ZeroZ-Design-System?node-id=435-10009",
     },
   },
   argTypes: {
@@ -69,7 +69,8 @@ Se precisar controlar cores de fill via CSS, considere renderizar o SVG inline.
     size: {
       control: "radio",
       options: ["sm", "md", "lg"] satisfies BrandSize[],
-      description: "Controla a altura do container. A largura escala proporcionalmente.",
+      description:
+        "Controla a altura do container. A largura escala proporcionalmente.",
       table: {
         defaultValue: { summary: '"md"' },
         type: { summary: '"sm" | "md" | "lg"' },
@@ -138,21 +139,42 @@ export const Large: Story = {
 // ─── 3. Comparativo de tamanhos ───────────────────────────────────────────────
 
 const BrandSm = () => (
-  <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "var(--s-spacing-nano)" }}>
+  <div
+    style={{
+      display: "flex",
+      flexDirection: "column",
+      alignItems: "center",
+      gap: "var(--s-spacing-nano)",
+    }}
+  >
     <Brand src={LOGO_SVG} alt="Logo sm" size="sm" />
     <small>sm · 24px</small>
   </div>
 );
 
 const BrandMd = () => (
-  <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "var(--s-spacing-nano)" }}>
+  <div
+    style={{
+      display: "flex",
+      flexDirection: "column",
+      alignItems: "center",
+      gap: "var(--s-spacing-nano)",
+    }}
+  >
     <Brand src={LOGO_SVG} alt="Logo md" size="md" />
     <small>md · 32px</small>
   </div>
 );
 
 const BrandLg = () => (
-  <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "var(--s-spacing-nano)" }}>
+  <div
+    style={{
+      display: "flex",
+      flexDirection: "column",
+      alignItems: "center",
+      gap: "var(--s-spacing-nano)",
+    }}
+  >
     <Brand src={LOGO_SVG} alt="Logo lg" size="lg" />
     <small>lg · 40px</small>
   </div>
@@ -165,7 +187,13 @@ const BrandLg = () => (
 export const SizeComparison: Story = {
   name: "Comparativo — tamanhos",
   render: () => (
-    <div style={{ display: "flex", alignItems: "center", gap: "var(--s-spacing-large)" }}>
+    <div
+      style={{
+        display: "flex",
+        alignItems: "center",
+        gap: "var(--s-spacing-large)",
+      }}
+    >
       <BrandSm />
       <BrandMd />
       <BrandLg />
@@ -212,13 +240,16 @@ export const InNavbar: Story = {
         alignItems: "center",
         gap: "var(--s-spacing-x-small)",
         padding: "var(--s-spacing-x-small) var(--s-spacing-medium)",
-        borderBottom: "var(--s-border-width-hairline) solid var(--s-color-border-default)",
+        borderBottom:
+          "var(--s-border-width-hairline) solid var(--s-color-border-default)",
         background: "var(--s-color-fill-default)",
         width: "320px",
       }}
     >
       <Brand src={LOGO_SVG} alt="Logo Acme Corp" size="md" />
-      <small><strong>Acme Corp</strong></small>
+      <small>
+        <strong>Acme Corp</strong>
+      </small>
     </div>
   ),
 };
@@ -239,12 +270,15 @@ export const InLogin: Story = {
         padding: "var(--s-spacing-x-large)",
         background: "var(--s-color-fill-default)",
         borderRadius: "var(--s-border-radius-medium)",
-        border: "var(--s-border-width-hairline) solid var(--s-color-border-default)",
+        border:
+          "var(--s-border-width-hairline) solid var(--s-color-border-default)",
         width: "280px",
       }}
     >
       <Brand src={LOGO_SVG} alt="Logo Acme Corp" size="lg" />
-      <small><strong>Bem-vindo de volta</strong></small>
+      <small>
+        <strong>Bem-vindo de volta</strong>
+      </small>
       <small>Entre na sua conta para continuar</small>
     </div>
   ),

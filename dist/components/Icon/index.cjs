@@ -1,6 +1,6 @@
 'use strict';
 
-var Icon = require('../../Icon-BUoiqqF-.js');
+var Icon = require('../../Icon-BuZbM9KD.js');
 require('react/jsx-runtime');
 
 

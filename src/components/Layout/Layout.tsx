@@ -1,29 +1,8 @@
 import React from "react";
 import "./Layout.scss";
+import type { LayoutColumns, LayoutProps } from "./Layout.types";
 
-// ─── Types ────────────────────────────────────────────────────────────────────
-
-export type LayoutColumns =
-  | "1"
-  | "2 - Symmetric"
-  | "2 - Asymmetric"
-  | "3 - Symmetric";
-
-export interface LayoutProps extends React.HTMLAttributes<HTMLDivElement> {
-  /**
-   * Defines the column layout variant.
-   * Each variant maps children to col-X classes in a 12-column flex grid.
-   *
-   * | Variant          | Children mapping         |
-   * |------------------|--------------------------|
-   * | "1"              | col-12 (100%)            |
-   * | "2 - Symmetric"  | col-6 + col-6 (50/50)    |
-   * | "2 - Asymmetric" | col-8 + col-4 (66%/33%)  |
-   * | "3 - Symmetric"  | col-4 + col-4 + col-4    |
-   */
-  columns: LayoutColumns;
-  children: React.ReactNode;
-}
+export type { LayoutColumns, LayoutProps };
 
 // ─── Constants ────────────────────────────────────────────────────────────────
 
@@ -63,7 +42,12 @@ const COLUMN_SLOT_CLASSES: Record<LayoutColumns, string[]> = {
  *   <Widget />
  * </Layout>
  */
-const Layout: React.FC<LayoutProps> = ({ children, columns, ...rest }) => {
+const Layout: React.FC<LayoutProps> = ({
+  children,
+  columns,
+  className,
+  ...rest
+}) => {
   const slotClasses = COLUMN_SLOT_CLASSES[columns];
 
   const wrappedChildren = React.Children.map(children, (child, index) => {
@@ -73,7 +57,7 @@ const Layout: React.FC<LayoutProps> = ({ children, columns, ...rest }) => {
   });
 
   return (
-    <div {...rest} className="layout">
+    <div {...rest} className={["layout", className].filter(Boolean).join(" ")}>
       {wrappedChildren}
     </div>
   );

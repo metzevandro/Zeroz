@@ -33,10 +33,10 @@ Em viewports \`≤ 768px\` o padding lateral é ajustado automaticamente.
         `,
       },
     },
-     design: {
-      type: 'figma',
-       url: 'https://www.figma.com/design/oxLCV1zqGHyB88OG91z86s/ZeroZ-Design-System?node-id=435-10078',
-     },
+    design: {
+      type: "figma",
+      url: "https://www.figma.com/design/oxLCV1zqGHyB88OG91z86s/ZeroZ-Design-System?node-id=435-10078",
+    },
   },
   argTypes: {
     label: {
@@ -56,7 +56,8 @@ Em viewports \`≤ 768px\` o padding lateral é ajustado automaticamente.
     },
     onClickSave: {
       action: "onClickSave",
-      description: "Callback disparado ao clicar em salvar. Recebe o `MouseEvent`.",
+      description:
+        "Callback disparado ao clicar em salvar. Recebe o `MouseEvent`.",
       table: { type: { summary: "(e: React.MouseEvent) => void" } },
     },
     onClickCancel: {
@@ -94,7 +95,8 @@ export const Default: Story = {
 export const LongLabel: Story = {
   name: "Label longo",
   args: {
-    label: "Existem alterações pendentes que ainda não foram salvas no servidor",
+    label:
+      "Existem alterações pendentes que ainda não foram salvas no servidor",
     labelSave: "Salvar alterações",
     labelCancel: "Descartar",
   },
@@ -143,15 +145,25 @@ export const Interactive: Story = {
             onClickCancel={() => setDraft(saved)}
           />
         )}
-        <div style={{ padding: "var(--s-spacing-medium)", display: "flex", flexDirection: "column", gap: "var(--s-spacing-x-small)" }}>
-          <small><strong>Descrição</strong></small>
+        <div
+          style={{
+            padding: "var(--s-spacing-medium)",
+            display: "flex",
+            flexDirection: "column",
+            gap: "var(--s-spacing-x-small)",
+          }}
+        >
+          <small>
+            <strong>Descrição</strong>
+          </small>
           <textarea
             value={draft}
             onChange={(e) => setDraft(e.target.value)}
             rows={4}
             style={{
               padding: "var(--s-spacing-xx-small) var(--s-spacing-x-small)",
-              border: "var(--s-border-width-hairline) solid var(--s-color-border-default)",
+              border:
+                "var(--s-border-width-hairline) solid var(--s-color-border-default)",
               borderRadius: "var(--s-border-radius-medium)",
               background: "var(--s-color-fill-default)",
               font: "var(--s-typography-paragraph-regular)",

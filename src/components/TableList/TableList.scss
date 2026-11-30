@@ -73,7 +73,7 @@
     .table-column:first-of-type,
     .th:first-of-type {
       box-sizing: border-box;
-      box-shadow: 4px 0 0 0 rgba(0, 0, 0, 0.04);
+      box-shadow: var(--s-shadow-indicator);
     }
   }
 }

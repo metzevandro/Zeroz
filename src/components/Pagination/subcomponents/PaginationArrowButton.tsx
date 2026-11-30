@@ -12,6 +12,7 @@ export function PaginationArrowButton({
   disabled,
   onClick,
   skeleton,
+  label,
 }: PaginationArrowButtonProps) {
   const icon = ARROW_ICON[direction];
 
@@ -21,10 +22,13 @@ export function PaginationArrowButton({
 
   return (
     <button
+      type="button"
       className={icon}
       disabled={disabled}
       onClick={onClick}
-      aria-label={direction === "left" ? "Previous" : "Next"}
+      aria-label={
+        label ?? (direction === "left" ? "Página anterior" : "Próxima página")
+      }
     >
       <Icon icon={icon} size="sm" />
     </button>

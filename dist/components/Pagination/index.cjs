@@ -1,9 +1,9 @@
 'use strict';
 
-var Pagination = require('../../Pagination--Vk07WDa.js');
+var Pagination = require('../../Pagination-sj4VbJiF.js');
 require('react/jsx-runtime');
-require('../../Icon-BUoiqqF-.js');
-require('../../Skeleton-CzoMYdQv.js');
+require('../../Icon-BuZbM9KD.js');
+require('../../Skeleton-B2099eCz.js');
 require('react');
 
 

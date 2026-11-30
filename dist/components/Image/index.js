@@ -1,3 +1,3 @@
-export { I as Image } from '../../Image-vCUPVl3B.js';
+export { I as Image } from '../../Image-CKb2HCVY.js';
 import 'react/jsx-runtime';
-import '../../Skeleton-CvObjom8.js';
+import '../../Skeleton-C_0g1VO9.js';

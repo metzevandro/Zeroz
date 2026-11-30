@@ -37,6 +37,12 @@ export interface AsideProps {
 
   /** Callback invoked when the panel is closed (via close button or overlay click) */
   toggleAside: () => void;
+
+  /**
+   * Accessible label of the close button.
+   * @default "Fechar painel"
+   */
+  closeLabel?: string;
 }
 
 /** Shared props for Aside slot sub-components */

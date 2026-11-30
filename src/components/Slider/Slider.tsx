@@ -81,7 +81,7 @@ const Slider: React.FC<SliderProps> = ({
               aria-valuemin={min}
               aria-valuemax={max}
               aria-labelledby={labelId}
-              aria-label={labelId ? undefined : "Slider"}
+              aria-label={labelId ? undefined : "Controle deslizante"}
               style={{ left: `calc(${percent}% - 8px)` }}
               onKeyDown={handleKeyDown}
             />
@@ -99,6 +99,7 @@ const Slider: React.FC<SliderProps> = ({
           max={max}
           step={step}
           value={value}
+          aria-label={label ? undefined : "Valor"}
           onChange={handleInputChange}
         />
       </div>

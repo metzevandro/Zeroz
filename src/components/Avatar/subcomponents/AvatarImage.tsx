@@ -11,9 +11,9 @@ interface AvatarImageProps {
  * @internal — For exclusive use inside the Avatar component
  */
 const AvatarImage: React.FC<AvatarImageProps> = ({ size, src }) => (
-  <label className="avatar-image">
-    <img className={size} src={src} alt="Avatar" />
-  </label>
+  <span className="avatar-image">
+    <img className={size} src={src} alt="" />
+  </span>
 );
 
 AvatarImage.displayName = "AvatarImage";

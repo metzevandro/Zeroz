@@ -16,4 +16,18 @@ export interface LoadingProps {
    * Not shown when `variant` is `"large"`.
    */
   message?: string;
+
+  /**
+   * Accessible label announced by screen readers when there is no visible `message`.
+   * Defaults to a pt-BR label based on `variant` (e.g. "Carregando").
+   */
+  label?: string;
+
+  /**
+   * When `true`, the indicator is hidden from assistive technology.
+   * Use it when the spinner lives inside another control that already
+   * communicates the state (e.g. `Button` with `isLoading` uses `aria-busy`).
+   * @default false
+   */
+  decorative?: boolean;
 }

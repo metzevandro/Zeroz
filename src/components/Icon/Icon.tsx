@@ -24,11 +24,14 @@ import { buildIconVariationSettings } from "./utils/icon.utils";
  *
  * @see https://fonts.google.com/icons
  */
-const Icon: React.FC<IconProps> = ({ icon, size, fill = false }) => (
+const Icon: React.FC<IconProps> = ({ icon, size, fill = false, title }) => (
   <span
     className={`material-symbols-outlined ${size}`}
     style={{ fontVariationSettings: buildIconVariationSettings(fill) }}
     translate="no"
+    {...(title
+      ? { role: "img", "aria-label": title }
+      : { "aria-hidden": true })}
   >
     {icon}
   </span>

@@ -80,7 +80,7 @@
       font: var(--s-typography-paragraph-regular);
       color: var(--s-color-content-default);
       background-color: var(--s-color-fill-default);
-      box-shadow: 0px 1px 2px 0px rgba(14, 21, 36, 0.06);
+      box-shadow: var(--s-shadow-action);
       text-align: left;
 
       &:hover {

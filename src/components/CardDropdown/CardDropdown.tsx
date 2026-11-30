@@ -3,8 +3,10 @@ import React from "react";
 import { CardDropdownProps } from "./CardDropdown.types";
 import { getDropdownState } from "./utils/cardDropdown.utils";
 import { useCardDropdown } from "./hooks/useCardDropdown";
-import { CardDropdownBody, CardDropdownHeader } from "./subcomponents/CardDropdown.parts";
-
+import {
+  CardDropdownBody,
+  CardDropdownHeader,
+} from "./subcomponents/CardDropdown.parts";
 
 /**
  * `CardDropdown` is an expandable card that displays a persistent header
@@ -31,6 +33,7 @@ const CardDropdown: React.FC<CardDropdownProps> = ({
 }) => {
   const { isOpen, contentHeight, contentRef, toggle } = useCardDropdown();
   const state = getDropdownState(isOpen);
+  const bodyId = React.useId();
 
   return (
     <div className="card-dropdown">
@@ -39,6 +42,7 @@ const CardDropdown: React.FC<CardDropdownProps> = ({
         description={description}
         state={state}
         onClick={toggle}
+        controlsId={bodyId}
       />
       <CardDropdownBody
         content={content}
@@ -46,6 +50,7 @@ const CardDropdown: React.FC<CardDropdownProps> = ({
         state={state}
         height={contentHeight}
         contentRef={contentRef}
+        id={bodyId}
       />
     </div>
   );

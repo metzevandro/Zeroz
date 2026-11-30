@@ -25,12 +25,24 @@
   top: 0;
   right: -100vw;
   background-color: var(--s-color-fill-default);
-  transition: 0.5s;
+  // Closed panel must leave the tab order and the accessibility tree.
+  visibility: hidden;
+  transition:
+    0.5s,
+    visibility 0s linear 0.5s;
   z-index: 98;
+
+  &:focus {
+    outline: none;
+  }
 
   &.open {
     width: 50%;
     right: 0;
+    visibility: visible;
+    transition:
+      0.5s,
+      visibility 0s;
   }
 
   .aside {

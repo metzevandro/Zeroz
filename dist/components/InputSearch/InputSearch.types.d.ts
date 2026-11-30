@@ -49,4 +49,9 @@ export interface InputSearchProps extends React.InputHTMLAttributes<HTMLInputEle
      * Useful when the search is part of a loading state.
      */
     isSkeleton?: boolean;
+    /**
+     * Accessible label of the clear (×) button shown while there is text.
+     * @default "Limpar busca"
+     */
+    clearLabel?: string;
 }

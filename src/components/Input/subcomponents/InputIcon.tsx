@@ -21,6 +21,7 @@ export function InputIcon({ icon, fillIcon }: InputIconProps) {
 interface PasswordToggleProps {
   isVisible: boolean;
   fillIcon?: boolean;
+  label: string;
   onToggle: () => void;
 }
 
@@ -31,10 +32,18 @@ interface PasswordToggleProps {
 export function PasswordToggle({
   isVisible,
   fillIcon,
+  label,
   onToggle,
 }: PasswordToggleProps) {
+  // A real <button> gives the toggle keyboard support, a role and an accessible name.
   return (
-    <div onClick={onToggle} className="toggle-password">
+    <button
+      type="button"
+      onClick={onToggle}
+      className="toggle-password"
+      aria-label={label}
+      aria-pressed={isVisible}
+    >
       <span className="icon-transition">
         <Icon
           icon={isVisible ? "visibility" : "visibility_off"}
@@ -42,6 +51,6 @@ export function PasswordToggle({
           fill={fillIcon}
         />
       </span>
-    </div>
+    </button>
   );
 }

@@ -1,6 +1,6 @@
 'use strict';
 
-var Slider = require('../../Slider-CqPqrQ12.js');
+var Slider = require('../../Slider-DvUyrA3G.js');
 require('react/jsx-runtime');
 require('react');
 

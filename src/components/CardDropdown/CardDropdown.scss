@@ -57,13 +57,21 @@
     &.close {
       opacity: 0;
       overflow: hidden;
-      transition: all 0.5s ease-in-out;
+      // Hidden content leaves the tab order after the collapse animation.
+      visibility: hidden;
+      transition:
+        height 0.5s ease-in-out,
+        opacity 0.5s ease-in-out,
+        visibility 0s linear 0.5s;
     }
 
     &.open {
       opacity: 1;
       overflow: hidden;
-      transition: all 0.5s ease-in-out;
+      visibility: visible;
+      transition:
+        height 0.5s ease-in-out,
+        opacity 0.5s ease-in-out;
     }
 
     .card-dropdown-content {

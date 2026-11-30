@@ -58,7 +58,9 @@ export function TimeColumn({ values, selected, onSelect }: TimeColumnProps) {
 
         {repeatedValues.map((value, index) => (
           <button
+            type="button"
             key={index}
+            aria-pressed={value === selected}
             className={`input-time-buttons ${value === selected ? "selected" : ""}`}
             style={{
               height: ITEM_HEIGHT,

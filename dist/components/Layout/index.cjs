@@ -1,6 +1,6 @@
 'use strict';
 
-var Layout = require('../../Layout-D6P7ErLj.js');
+var Layout = require('../../Layout-DFrsuzjr.js');
 require('react/jsx-runtime');
 require('react');
 

@@ -6,11 +6,10 @@
   &:not(.disable):hover {
     .radio-button:not(.disable)::before {
       box-shadow:
-        0px -1px 0px 0px rgba(0, 0, 0, 0.2) inset,
+        var(--s-shadow-edge),
         0px 0px 0px 2px var(--s-color-border-highlight) inset,
-        0px -1px 2px 0px rgba(0, 0, 0, 0.24) inset,
-        0px 1px 0.5px 0.5px rgba(255, 255, 255, 0.44) inset,
-        0px 1px 2px 0px rgba(14, 21, 36, 0.06);
+        var(--s-shadow-bevel),
+        var(--s-shadow-action);
     }
   }
 
@@ -44,20 +43,18 @@
       border-radius: var(--s-border-radius-pill);
       transition: box-shadow 0.18s cubic-bezier(0.4, 0, 0.2, 1);
       box-shadow:
-        0px -1px 0px 0px rgba(0, 0, 0, 0.2) inset,
-        0px 0px 0px 2px var(--s-color-border-default) inset,
-        0px -1px 2px 0px rgba(0, 0, 0, 0.24) inset,
-        0px 1px 0.5px 0.5px rgba(255, 255, 255, 0.44) inset,
-        0px 1px 2px 0px rgba(14, 21, 36, 0.06);
+        var(--s-shadow-edge),
+        0px 0px 0px 2px var(--s-color-border-control) inset,
+        var(--s-shadow-bevel),
+        var(--s-shadow-action);
     }
 
     &:hover:not(.disable)::before {
       box-shadow:
-        0px -1px 0px 0px rgba(0, 0, 0, 0.2) inset,
+        var(--s-shadow-edge),
         0px 0px 0px 2px var(--s-color-fill-highlight) inset,
-        0px -1px 2px 0px rgba(0, 0, 0, 0.24) inset,
-        0px 1px 0.5px 0.5px rgba(255, 255, 255, 0.44) inset,
-        0px 1px 2px 0px rgba(14, 21, 36, 0.06);
+        var(--s-shadow-bevel),
+        var(--s-shadow-action);
     }
 
     &.checked {
@@ -67,15 +64,14 @@
 
       &::before {
         box-shadow:
-          0px -1px 0px 0px rgba(0, 0, 0, 0.2) inset,
+          var(--s-shadow-edge),
           0px 0px 0px 2px var(--s-color-fill-highlight) inset,
-          0px -1px 2px 0px rgba(0, 0, 0, 0.24) inset,
-          0px 1px 0.5px 0.5px rgba(255, 255, 255, 0.44) inset,
-          0px 1px 2px 0px rgba(14, 21, 36, 0.06);
+          var(--s-shadow-bevel),
+          var(--s-shadow-action);
       }
 
       .radio-circle {
-        box-shadow: 0px 1px 2px rgb(14 21 36 / 6%);
+        box-shadow: var(--s-shadow-action);
       }
     }
 
@@ -123,11 +119,10 @@
 
       &.checked::before {
         box-shadow:
-          0px -1px 0px 0px rgba(0, 0, 0, 0.2) inset,
-          0px 0px 0px 2px var(--s-color-border-default) inset,
-          0px -1px 2px 0px rgba(0, 0, 0, 0.24) inset,
-          0px 1px 0.5px 0.5px rgba(255, 255, 255, 0.44) inset,
-          0px 1px 2px 0px rgba(14, 21, 36, 0.06);
+          var(--s-shadow-edge),
+          0px 0px 0px 2px var(--s-color-border-control) inset,
+          var(--s-shadow-bevel),
+          var(--s-shadow-action);
       }
     }
   }

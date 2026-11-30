@@ -16,7 +16,7 @@ export const DropdownItem: React.FC<DropdownItemProps> = ({
   label,
   onClick,
 }) => (
-  <button className="dropdown-menu-item" onClick={onClick}>
+  <button type="button" className="dropdown-menu-item" onClick={onClick}>
     {icon && <Icon size="sm" icon={icon} />}
     {label}
   </button>

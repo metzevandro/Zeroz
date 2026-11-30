@@ -40,18 +40,34 @@ import "./Avatar.scss";
  * // Loading state
  * <Avatar size="md" skeleton />
  */
-const Avatar: React.FC<AvatarProps> = ({ size, src, skeleton, letter }) => {
+const Avatar: React.FC<AvatarProps> = ({
+  size,
+  src,
+  skeleton: skeletonLegacy,
+  isSkeleton,
+  letter,
+  alt,
+}) => {
+  const skeleton = isSkeleton ?? skeletonLegacy;
   if (skeleton) {
     const sizeInPixels = String(AVATAR_SIZE_MAP[size]);
     return (
-      <div className="avatar">
-        <Skeleton height={`${sizeInPixels}px`} width={`${sizeInPixels}px`} circle />
+      <div className="avatar" aria-hidden="true">
+        <Skeleton
+          height={`${sizeInPixels}px`}
+          width={`${sizeInPixels}px`}
+          circle
+        />
       </div>
     );
   }
 
   return (
-    <div className="avatar">
+    <div
+      className="avatar"
+      role={alt ? "img" : undefined}
+      aria-label={alt || undefined}
+    >
       {src && <AvatarImage size={size} src={src} />}
       {!src && letter && <AvatarLetter size={size} letter={letter} />}
       {!src && !letter && <AvatarIcon size={size} />}

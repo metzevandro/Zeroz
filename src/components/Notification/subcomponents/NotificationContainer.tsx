@@ -88,6 +88,7 @@ export function NotificationContainer({
             buttonLabel={entry.buttonLabel}
             disableButton={entry.disableButton}
             onClickButton={entry.onClickButton}
+            closeLabel={entry.closeLabel}
             onClose={() => handleDismiss(id)}
           />
         );

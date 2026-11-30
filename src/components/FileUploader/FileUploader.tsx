@@ -31,7 +31,7 @@ const FileUploader: React.FC<FileUploaderProps> = ({
   return (
     <div className="file-uploader" ref={containerRef}>
       <div className="file-uploader-header">
-        <h1>{title}</h1>
+        <span className="file-uploader-title">{title}</span>
         <div className="file-uploader-button">
           <input
             type="file"
@@ -43,6 +43,7 @@ const FileUploader: React.FC<FileUploaderProps> = ({
             onChange={handleFileChange}
           />
           <Button
+            type="button"
             variant="primary"
             disabled={disabled}
             onClick={handleTriggerInput}

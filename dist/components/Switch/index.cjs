@@ -1,6 +1,6 @@
 'use strict';
 
-var Switch = require('../../Switch-CmvASsQS.js');
+var Switch = require('../../Switch-GcgS1Qyx.js');
 require('react/jsx-runtime');
 require('react');
 

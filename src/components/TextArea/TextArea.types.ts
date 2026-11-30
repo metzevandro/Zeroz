@@ -24,8 +24,17 @@ export interface TextAreaProps extends Omit<
   /** Indica estado de erro no campo. Exibe `errorText` quando `true`. @default false */
   error?: boolean;
 
-  /** Mensagem de erro exibida abaixo do campo quando `error` é `true`. @default "" */
+  /**
+   * Mensagem de erro exibida abaixo do campo quando `error` é `true`. @default ""
+   * @deprecated Use `textError` (mesmo nome usado em `Input` e `InputNumber`).
+   */
   errorText?: string;
+
+  /**
+   * Preferred name of the error message prop, consistent with `Input` and `InputNumber`.
+   * Takes precedence over `errorText`.
+   */
+  textError?: string;
 
   /** Callback disparado ao alterar o valor do textarea. */
   onChange?: React.ChangeEventHandler<HTMLTextAreaElement>;

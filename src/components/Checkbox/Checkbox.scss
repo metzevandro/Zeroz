@@ -8,13 +8,10 @@
   color: var(--s-color-content-default);
   gap: var(--s-spacing-xx-small);
 
-  &:focus-visible {
-    outline: none;
-
-    .ui-form-checkbox-checkmark {
-      outline: 2px solid var(--s-color-border-highlight);
-      outline-offset: 2px;
-    }
+  // Focus lives on the native input (keyboard + screen reader friendly).
+  input:focus-visible ~ .ui-form-checkbox-checkmark {
+    outline: 2px solid var(--s-color-border-highlight);
+    outline-offset: 2px;
   }
 
   &.-disabled {
@@ -50,22 +47,20 @@
 
     &:hover ~ .ui-form-checkbox-checkmark {
       box-shadow:
-        0px -1px 0px 0px rgba(0, 0, 0, 0.2) inset,
+        var(--s-shadow-edge),
         0px 0px 0px 2px var(--s-color-fill-highlight) inset,
-        0px -1px 2px 0px rgba(0, 0, 0, 0.24) inset,
-        0px 1px 0.5px 0.5px rgba(255, 255, 255, 0.44) inset,
-        0px 1px 2px 0px rgba(14, 21, 36, 0.06);
+        var(--s-shadow-bevel),
+        var(--s-shadow-action);
     }
 
     &:checked ~ .ui-form-checkbox-checkmark {
       background-color: var(--s-color-fill-highlight);
       border-color: transparent;
       box-shadow:
-        0px -1px 0px 0px rgba(0, 0, 0, 0.2) inset,
+        var(--s-shadow-edge),
         0px 0px 0px 2px var(--s-color-fill-highlight) inset,
-        0px -1px 2px 0px rgba(0, 0, 0, 0.24) inset,
-        0px 1px 0.5px 0.5px rgba(255, 255, 255, 0.44) inset,
-        0px 1px 2px 0px rgba(14, 21, 36, 0.06);
+        var(--s-shadow-bevel),
+        var(--s-shadow-action);
       transition: background-color 0.2s ease-in-out;
 
       &::after {
@@ -77,11 +72,10 @@
       background-color: var(--s-color-fill-highlight);
       border-color: transparent;
       box-shadow:
-        0px -1px 0px 0px rgba(0, 0, 0, 0.2) inset,
+        var(--s-shadow-edge),
         0px 0px 0px 2px var(--s-color-fill-highlight) inset,
-        0px -1px 2px 0px rgba(0, 0, 0, 0.24) inset,
-        0px 1px 0.5px 0.5px rgba(255, 255, 255, 0.44) inset,
-        0px 1px 2px 0px rgba(14, 21, 36, 0.06);
+        var(--s-shadow-bevel),
+        var(--s-shadow-action);
 
       &:after {
         display: block;
@@ -97,11 +91,10 @@
     &:disabled:hover ~ .ui-form-checkbox-checkmark {
       background-color: transparent;
       box-shadow:
-        0px -1px 0px 0px rgba(0, 0, 0, 0.2) inset,
+        var(--s-shadow-edge),
         0px 0px 0px 2px var(--s-color-fill-disable) inset,
-        0px -1px 2px 0px rgba(0, 0, 0, 0.24) inset,
-        0px 1px 0.5px 0.5px rgba(255, 255, 255, 0.44) inset,
-        0px 1px 2px 0px rgba(14, 21, 36, 0.06);
+        var(--s-shadow-bevel),
+        var(--s-shadow-action);
     }
   }
 
@@ -139,12 +132,12 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    // Unchecked ring uses the control border token (>= 3:1, WCAG 1.4.11).
     box-shadow:
-      0px -1px 0px 0px rgba(0, 0, 0, 0.2) inset,
-      0px 0px 0px 2px var(--s-color-fill-disable) inset,
-      0px -1px 2px 0px rgba(0, 0, 0, 0.24) inset,
-      0px 1px 0.5px 0.5px rgba(255, 255, 255, 0.44) inset,
-      0px 1px 2px 0px rgba(14, 21, 36, 0.06);
+      var(--s-shadow-edge),
+      0px 0px 0px 2px var(--s-color-border-control) inset,
+      var(--s-shadow-bevel),
+      var(--s-shadow-action);
 
     &:focus-within {
       outline: 2px solid var(--s-color-border-highlight);

@@ -1,5 +1,5 @@
 import "./Tabs.scss";
-import React from "react";
+import React, { useId } from "react";
 import { TabsProps } from "./Tabs.types";
 import { useTabs } from "./hooks/useTabs";
 import { TabContent } from "./subcomponents/TabContent";
@@ -31,16 +31,46 @@ const Tabs: React.FC<TabsProps> = ({ tabs, widthFull = false }) => {
     count: tabs.length,
   });
 
+  const baseId = useId();
+  const tabId = (index: number) => `${baseId}-tab-${index}`;
+  const panelId = `${baseId}-panel`;
+
+  // WAI-ARIA tabs: arrows/Home/End move focus and selection (roving tabindex).
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    const keys = ["ArrowRight", "ArrowLeft", "Home", "End"];
+    if (!keys.includes(event.key) || tabs.length === 0) return;
+    event.preventDefault();
+    let next = activeTab;
+    if (event.key === "ArrowRight") next = (activeTab + 1) % tabs.length;
+    if (event.key === "ArrowLeft")
+      next = (activeTab - 1 + tabs.length) % tabs.length;
+    if (event.key === "Home") next = 0;
+    if (event.key === "End") next = tabs.length - 1;
+    setActiveTab(next);
+    tabItemGroupRef.current
+      ?.querySelectorAll<HTMLElement>('[role="tab"]')
+      [next]?.focus();
+  };
+
   const tabButtonStyle = widthFull
     ? { width: `${100 / tabs.length}%` }
     : undefined;
 
   return (
     <div className="tab-root">
-      <div className="tab-item-group" ref={tabItemGroupRef}>
+      <div
+        className="tab-item-group"
+        ref={tabItemGroupRef}
+        role="tablist"
+        onKeyDown={handleKeyDown}
+      >
         {tabs.map((tab, index) => (
           <button
             key={index}
+            id={tabId(index)}
+            type="button"
+            tabIndex={index === activeTab ? 0 : -1}
+            aria-controls={panelId}
             style={tabButtonStyle}
             className={`tab-item ${index === activeTab ? "tab-item-active" : ""}`}
             onClick={() => setActiveTab(index)}
@@ -53,6 +83,7 @@ const Tabs: React.FC<TabsProps> = ({ tabs, widthFull = false }) => {
 
         <div
           className="tab-indicator"
+          aria-hidden="true"
           style={{
             left: indicatorStyle.left,
             width: indicatorStyle.width,
@@ -60,7 +91,12 @@ const Tabs: React.FC<TabsProps> = ({ tabs, widthFull = false }) => {
         />
       </div>
 
-      <div className="tab-content" role="tabpanel">
+      <div
+        className="tab-content"
+        role="tabpanel"
+        id={panelId}
+        aria-labelledby={tabId(activeTab)}
+      >
         {tabs[activeTab] && <TabContent content={tabs[activeTab].content} />}
       </div>
     </div>

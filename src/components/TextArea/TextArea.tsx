@@ -1,4 +1,4 @@
-import React, { forwardRef } from "react";
+import React, { forwardRef, useId } from "react";
 
 import type { TextAreaProps } from "./TextArea.types";
 
@@ -52,6 +52,7 @@ const TextArea = forwardRef<HTMLTextAreaElement, TextAreaProps>(
       disabled = false,
       error = false,
       errorText = "",
+      textError,
       onChange,
       ...rest
     },
@@ -68,12 +69,21 @@ const TextArea = forwardRef<HTMLTextAreaElement, TextAreaProps>(
     const resolvedRef =
       (forwardedRef as React.RefObject<HTMLTextAreaElement>) ?? textareaRef;
 
+    const generatedId = useId();
+    const textareaId = rest.id ?? generatedId;
+    const errorId = `${textareaId}-error`;
+    const message = textError ?? errorText;
+
     const containerClass = resolveTextAreaContainerClass(disabled, error);
     const showError = error && !disabled;
 
     return (
       <div className="text-area-root">
-        <label className="text-area-label">{label}</label>
+        {label && (
+          <label className="text-area-label" htmlFor={textareaId}>
+            {label}
+          </label>
+        )}
 
         <div
           role="group"
@@ -83,19 +93,20 @@ const TextArea = forwardRef<HTMLTextAreaElement, TextAreaProps>(
         >
           <textarea
             ref={resolvedRef}
+            id={textareaId}
             placeholder={placeholder}
             disabled={disabled}
             value={internalValue}
             onChange={handleChange}
             aria-invalid={showError}
-            aria-describedby={showError ? "textarea-error" : undefined}
+            aria-describedby={showError ? errorId : undefined}
             {...rest}
           />
         </div>
 
         {showError && (
-          <p id="textarea-error" className="description" role="alert">
-            {errorText}
+          <p id={errorId} className="description" role="alert">
+            {message}
           </p>
         )}
       </div>

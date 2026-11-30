@@ -8,7 +8,7 @@ interface UseCheckboxReturn {
     checked: boolean;
     uid: string;
     handleChange: () => void;
-    handleKeyDown: (event: React.KeyboardEvent<HTMLLabelElement>) => void;
+    handleKeyDown: (event: React.KeyboardEvent<HTMLInputElement>) => void;
 }
 /**
  * Manages the internal state and interaction logic of `Checkbox`:

@@ -48,6 +48,7 @@ const RadioButton: React.FC<RadioButtonProps> = ({
         onKeyDown={handleKeyDown}
         role="radio"
         aria-checked={isChecked}
+        aria-disabled={disabled || undefined}
         aria-labelledby={label ? `${uid}-label` : undefined}
         tabIndex={disabled ? -1 : 0}
       >

@@ -3,7 +3,7 @@ import React from "react";
 import { Tooltip } from "./index";
 import type { TooltipDirection } from "./Tooltip.types";
 import { Button } from "../Button";
-import {ButtonIcon} from "../ButtonIcon";
+import { ButtonIcon } from "../ButtonIcon";
 import "../../styles.scss";
 
 const meta: Meta<typeof Tooltip> = {
@@ -45,9 +45,9 @@ para o gatilho, e entra/sai suavemente via transições de \`opacity\` e \`scale
       },
     },
     design: {
-       type: 'figma',
-       url: 'https://www.figma.com/design/oxLCV1zqGHyB88OG91z86s/ZeroZ-Design-System?node-id=435-10083',
-     },
+      type: "figma",
+      url: "https://www.figma.com/design/oxLCV1zqGHyB88OG91z86s/ZeroZ-Design-System?node-id=435-10083",
+    },
   },
   argTypes: {
     text: {
@@ -90,7 +90,11 @@ export const Playground: Story = {
   args: {
     text: "Texto do tooltip",
     direction: "top",
-    children: <Button variant="secondary" size="md">Passe o cursor</Button>,
+    children: (
+      <Button variant="secondary" size="md">
+        Passe o cursor
+      </Button>
+    ),
   },
 };
 
@@ -112,7 +116,11 @@ export const Top: Story = {
   args: {
     text: "Tooltip acima",
     direction: "top",
-    children: <Button variant="secondary" size="md">Hover</Button>,
+    children: (
+      <Button variant="secondary" size="md">
+        Hover
+      </Button>
+    ),
   },
 };
 
@@ -133,7 +141,11 @@ export const Bottom: Story = {
   args: {
     text: "Tooltip abaixo",
     direction: "bottom",
-    children: <Button variant="secondary" size="md">Hover</Button>,
+    children: (
+      <Button variant="secondary" size="md">
+        Hover
+      </Button>
+    ),
   },
 };
 
@@ -153,7 +165,11 @@ export const Right: Story = {
   args: {
     text: "Tooltip à direita",
     direction: "right",
-    children: <Button variant="secondary" size="md">Hover</Button>,
+    children: (
+      <Button variant="secondary" size="md">
+        Hover
+      </Button>
+    ),
   },
 };
 
@@ -173,7 +189,11 @@ export const Left: Story = {
   args: {
     text: "Tooltip à esquerda",
     direction: "left",
-    children: <Button variant="secondary" size="md">Hover</Button>,
+    children: (
+      <Button variant="secondary" size="md">
+        Hover
+      </Button>
+    ),
   },
 };
 
@@ -184,18 +204,33 @@ export const Left: Story = {
 export const AllDirections: Story = {
   name: "Comparativo — todas as direções",
   render: () => (
-    <div style={{ display: "flex", gap: "var(--s-spacing-x-large)", alignItems: "center", padding: "var(--s-spacing-x-large)" }}>
+    <div
+      style={{
+        display: "flex",
+        gap: "var(--s-spacing-x-large)",
+        alignItems: "center",
+        padding: "var(--s-spacing-x-large)",
+      }}
+    >
       <Tooltip text="Acima" direction="top">
-        <Button variant="secondary" size="md">Top</Button>
+        <Button variant="secondary" size="md">
+          Top
+        </Button>
       </Tooltip>
       <Tooltip text="Abaixo" direction="bottom">
-        <Button variant="secondary" size="md">Bottom</Button>
+        <Button variant="secondary" size="md">
+          Bottom
+        </Button>
       </Tooltip>
       <Tooltip text="À direita" direction="right">
-        <Button variant="secondary" size="md">Right</Button>
+        <Button variant="secondary" size="md">
+          Right
+        </Button>
       </Tooltip>
       <Tooltip text="À esquerda" direction="left">
-        <Button variant="secondary" size="md">Left</Button>
+        <Button variant="secondary" size="md">
+          Left
+        </Button>
       </Tooltip>
     </div>
   ),
@@ -220,7 +255,13 @@ export const ShortText: Story = {
     text: "Copiar",
     direction: "top",
     children: (
-      <ButtonIcon icon="content_copy" appearance="plain" variant="secondary" size="md" aria-label="Copiar" />
+      <ButtonIcon
+        icon="content_copy"
+        appearance="plain"
+        variant="secondary"
+        size="md"
+        aria-label="Copiar"
+      />
     ),
   },
 };
@@ -242,7 +283,13 @@ export const LongText: Story = {
     text: "Esta ação excluirá permanentemente todos os registros selecionados e não poderá ser desfeita.",
     direction: "top",
     children: (
-      <ButtonIcon icon="delete" appearance="plain" variant="warning" size="md" aria-label="Excluir" />
+      <ButtonIcon
+        icon="delete"
+        appearance="plain"
+        variant="warning"
+        size="md"
+        aria-label="Excluir"
+      />
     ),
   },
 };
@@ -263,20 +310,45 @@ export const IconButtonsToolbar: Story = {
         padding: "var(--s-spacing-xx-small)",
         background: "var(--s-color-fill-default)",
         borderRadius: "var(--s-border-radius-medium)",
-        border: "var(--s-border-width-hairline) solid var(--s-color-border-default)",
+        border:
+          "var(--s-border-width-hairline) solid var(--s-color-border-default)",
       }}
     >
       <Tooltip text="Editar" direction="top">
-        <ButtonIcon icon="edit" appearance="plain" variant="secondary" size="sm" aria-label="Editar" />
+        <ButtonIcon
+          icon="edit"
+          appearance="plain"
+          variant="secondary"
+          size="sm"
+          aria-label="Editar"
+        />
       </Tooltip>
       <Tooltip text="Duplicar" direction="top">
-        <ButtonIcon icon="content_copy" appearance="plain" variant="secondary" size="sm" aria-label="Duplicar" />
+        <ButtonIcon
+          icon="content_copy"
+          appearance="plain"
+          variant="secondary"
+          size="sm"
+          aria-label="Duplicar"
+        />
       </Tooltip>
       <Tooltip text="Compartilhar" direction="top">
-        <ButtonIcon icon="share" appearance="plain" variant="secondary" size="sm" aria-label="Compartilhar" />
+        <ButtonIcon
+          icon="share"
+          appearance="plain"
+          variant="secondary"
+          size="sm"
+          aria-label="Compartilhar"
+        />
       </Tooltip>
       <Tooltip text="Excluir permanentemente" direction="top">
-        <ButtonIcon icon="delete" appearance="plain" variant="warning" size="sm" aria-label="Excluir" />
+        <ButtonIcon
+          icon="delete"
+          appearance="plain"
+          variant="warning"
+          size="sm"
+          aria-label="Excluir"
+        />
       </Tooltip>
     </div>
   ),
@@ -291,7 +363,8 @@ export const InlineTableActions: Story = {
   render: () => (
     <div
       style={{
-        border: "var(--s-border-width-hairline) solid var(--s-color-border-default)",
+        border:
+          "var(--s-border-width-hairline) solid var(--s-color-border-default)",
         borderRadius: "var(--s-border-radius-medium)",
         overflow: "visible",
         width: "400px",
@@ -305,19 +378,32 @@ export const InlineTableActions: Story = {
             justifyContent: "space-between",
             alignItems: "center",
             padding: "var(--s-spacing-x-small) var(--s-spacing-small)",
-            borderBottom: i < arr.length - 1
-              ? "var(--s-border-width-hairline) solid var(--s-color-border-default)"
-              : "none",
+            borderBottom:
+              i < arr.length - 1
+                ? "var(--s-border-width-hairline) solid var(--s-color-border-default)"
+                : "none",
             background: "var(--s-color-fill-default)",
           }}
         >
           <small>{name}</small>
           <div style={{ display: "flex", gap: "var(--s-spacing-nano)" }}>
             <Tooltip text="Editar" direction="top">
-              <ButtonIcon icon="edit" appearance="plain" variant="secondary" size="sm" aria-label={`Editar ${name}`} />
+              <ButtonIcon
+                icon="edit"
+                appearance="plain"
+                variant="secondary"
+                size="sm"
+                aria-label={`Editar ${name}`}
+              />
             </Tooltip>
             <Tooltip text="Excluir" direction="top">
-              <ButtonIcon icon="delete" appearance="plain" variant="warning" size="sm" aria-label={`Excluir ${name}`} />
+              <ButtonIcon
+                icon="delete"
+                appearance="plain"
+                variant="warning"
+                size="sm"
+                aria-label={`Excluir ${name}`}
+              />
             </Tooltip>
           </div>
         </div>

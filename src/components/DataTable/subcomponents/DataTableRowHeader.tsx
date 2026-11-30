@@ -5,6 +5,12 @@ import { Checkbox } from "../../Checkbox";
 import { getSortIcon } from "../utils/sort.utils";
 import type { SortDirection } from "../DataTable.types";
 
+const ARIA_SORT: Record<SortDirection, "ascending" | "descending" | "none"> = {
+  asc: "ascending",
+  desc: "descending",
+  default: "none",
+};
+
 interface DataTableRowHeaderProps {
   skeleton: boolean;
   headers: string[];
@@ -36,9 +42,9 @@ export const DataTableRowHeader: React.FC<DataTableRowHeaderProps> = ({
   sortable,
 }) => {
   return (
-    <div style={{ display: "flex", flex: "1" }}>
+    <div style={{ display: "flex", flex: "1" }} role="row">
       {withCheckbox && (
-        <div className="data-table-body-header-checkbox">
+        <div className="data-table-body-header-checkbox" role="columnheader">
           {skeleton ? (
             <Skeleton height="24px" width="24px" />
           ) : (
@@ -67,7 +73,19 @@ export const DataTableRowHeader: React.FC<DataTableRowHeaderProps> = ({
             key={header}
             className={rowClasses}
             style={{ minWidth: columnWidths[index] }}
+            role="columnheader"
+            aria-sort={
+              sortable ? ARIA_SORT[sortStates[index] ?? "default"] : undefined
+            }
+            tabIndex={sortable && !skeleton ? 0 : undefined}
             onClick={() => onSort(index)}
+            onKeyDown={(event) => {
+              if (!sortable || skeleton) return;
+              if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                onSort(index);
+              }
+            }}
           >
             {skeleton ? (
               <Skeleton height="24px" width="80px" />

@@ -1,21 +1,7 @@
 import React from "react";
 import "./Layout.scss";
-export type LayoutColumns = "1" | "2 - Symmetric" | "2 - Asymmetric" | "3 - Symmetric";
-export interface LayoutProps extends React.HTMLAttributes<HTMLDivElement> {
-    /**
-     * Defines the column layout variant.
-     * Each variant maps children to col-X classes in a 12-column flex grid.
-     *
-     * | Variant          | Children mapping         |
-     * |------------------|--------------------------|
-     * | "1"              | col-12 (100%)            |
-     * | "2 - Symmetric"  | col-6 + col-6 (50/50)    |
-     * | "2 - Asymmetric" | col-8 + col-4 (66%/33%)  |
-     * | "3 - Symmetric"  | col-4 + col-4 + col-4    |
-     */
-    columns: LayoutColumns;
-    children: React.ReactNode;
-}
+import type { LayoutColumns, LayoutProps } from "./Layout.types";
+export type { LayoutColumns, LayoutProps };
 /**
  * `Layout` is a row container in a 12-column flexbox grid system.
  *

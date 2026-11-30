@@ -35,6 +35,8 @@ const InputNumber: React.FC<InputNumberProps> = ({
   error = false,
   textError,
   value,
+  decrementLabel = "Diminuir",
+  incrementLabel = "Aumentar",
 }) => {
   const [isAddHover, setIsAddHover] = useState(false);
   const { uid, numero, increment, decrement, handleInputChange } =
@@ -54,7 +56,13 @@ const InputNumber: React.FC<InputNumberProps> = ({
       )}
 
       <div className={`input-number ${disabled ? "disabled" : ""}`}>
-        <button disabled={disabled} className="subtract" onClick={decrement}>
+        <button
+          type="button"
+          disabled={disabled}
+          className="subtract"
+          onClick={decrement}
+          aria-label={decrementLabel}
+        >
           <Icon size="md" icon="remove" />
         </button>
 
@@ -63,6 +71,8 @@ const InputNumber: React.FC<InputNumberProps> = ({
           className={`input ${error ? "error" : ""}`}
           type="number"
           inputMode="numeric"
+          aria-invalid={error || undefined}
+          aria-describedby={error && textError ? `${uid}-error` : undefined}
           placeholder={placeholder}
           value={numero !== undefined ? numero : ""}
           max={max}
@@ -71,15 +81,17 @@ const InputNumber: React.FC<InputNumberProps> = ({
           onChange={handleInputChange}
           style={{
             borderRight: isAddHover
-              ? "var(--s-border-width-hairline) solid var(--s-color-border-default-hover)"
+              ? "var(--s-border-width-hairline) solid var(--s-color-border-control-hover)"
               : "",
           }}
         />
 
         <button
+          type="button"
           disabled={disabled}
           className="add"
           onClick={increment}
+          aria-label={incrementLabel}
           onMouseEnter={() => setIsAddHover(true)}
           onMouseLeave={() => setIsAddHover(false)}
         >
@@ -87,7 +99,11 @@ const InputNumber: React.FC<InputNumberProps> = ({
         </button>
       </div>
 
-      {error && <div className="textError">{textError}</div>}
+      {error && (
+        <div id={`${uid}-error`} className="textError" role="alert">
+          {textError}
+        </div>
+      )}
     </div>
   );
 };

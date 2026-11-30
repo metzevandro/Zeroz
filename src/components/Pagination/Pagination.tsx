@@ -34,13 +34,19 @@ const Pagination: React.FC<PaginationProps> = ({
   disabledRight = false,
   onClickLeft,
   onClickRight,
-  skeleton = false,
+  skeleton: skeletonLegacy = false,
+  isSkeleton,
+  ariaLabel = "Paginação",
+  previousLabel,
+  nextLabel,
 }) => {
+  const skeleton = isSkeleton ?? skeletonLegacy;
   const leftButton = (
     <PaginationArrowButton
       direction="left"
       disabled={disabledLeft}
       onClick={onClickLeft}
+      label={previousLabel}
       skeleton={skeleton}
     />
   );
@@ -50,6 +56,7 @@ const Pagination: React.FC<PaginationProps> = ({
       direction="right"
       disabled={disabledRight}
       onClick={onClickRight}
+      label={nextLabel}
       skeleton={skeleton}
     />
   );
@@ -57,7 +64,7 @@ const Pagination: React.FC<PaginationProps> = ({
   const labelNode = <PaginationLabel label={label} skeleton={skeleton} />;
 
   return (
-    <div className="Pagination">
+    <nav className="Pagination" aria-label={ariaLabel}>
       {variant === "noLabel" && (
         <div className="noLabel">
           {leftButton}
@@ -82,7 +89,7 @@ const Pagination: React.FC<PaginationProps> = ({
           {rightButton}
         </div>
       )}
-    </div>
+    </nav>
   );
 };
 

@@ -2,7 +2,11 @@ import "./ProgressIndicator.scss";
 import React from "react";
 import Icon from "../Icon/Icon";
 import { ProgressIndicatorProps } from "./ProgressIndicator.types";
-import { STATE_ICON, getWidthStyle } from "./utils/progressIndicator.utils";
+import {
+  STATE_ICON,
+  STATE_LABEL,
+  getWidthStyle,
+} from "./utils/progressIndicator.utils";
 
 /**
  * `ProgressIndicator` renders a single step in a multi-step flow.
@@ -30,22 +34,36 @@ const ProgressIndicator: React.FC<ProgressIndicatorProps> = ({
   widthFull = false,
 }) => {
   const icon = STATE_ICON[state];
+  const interactive = Boolean(onClick);
+
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      onClick?.();
+    }
+  };
 
   return (
     <div
       className={`progress-indicator ${direction} ${state}`}
       onClick={onClick}
       style={getWidthStyle(widthFull)}
+      role={interactive ? "button" : undefined}
+      tabIndex={interactive ? (state === "disable" ? -1 : 0) : undefined}
+      onKeyDown={interactive ? handleKeyDown : undefined}
+      aria-current={state === "current" ? "step" : undefined}
+      aria-disabled={state === "disable" ? true : undefined}
     >
       <div className={`header ${state}`}>
         <div>
           <Icon
             icon={icon}
             size="sm"
+            title={STATE_LABEL[state]}
             fill={!["circle", "block", "error"].includes(icon)}
           />
         </div>
-        <h1>{step}</h1>
+        <p className="step">{step}</p>
       </div>
       {description && <p>{description}</p>}
     </div>

@@ -44,19 +44,21 @@ const [selected, setSelected] = useState("a");
       },
     },
     design: {
-     type: 'figma',
-      url: 'https://www.figma.com/design/oxLCV1zqGHyB88OG91z86s/ZeroZ-Design-System?node-id=435-10075',
-     },
+      type: "figma",
+      url: "https://www.figma.com/design/oxLCV1zqGHyB88OG91z86s/ZeroZ-Design-System?node-id=435-10075",
+    },
   },
   argTypes: {
     label: {
       control: "text",
-      description: "Texto do label exibido ao lado do botão. Clicar no label também aciona o botão.",
+      description:
+        "Texto do label exibido ao lado do botão. Clicar no label também aciona o botão.",
       table: { type: { summary: "string" } },
     },
     checked: {
       control: "boolean",
-      description: "Estado controlado. Quando fornecido, sincroniza o estado interno com este valor.",
+      description:
+        "Estado controlado. Quando fornecido, sincroniza o estado interno com este valor.",
       table: {
         defaultValue: { summary: "false" },
         type: { summary: "boolean" },
@@ -72,7 +74,8 @@ const [selected, setSelected] = useState("a");
     },
     onChange: {
       action: "onChange",
-      description: "Callback disparado quando o estado muda. Recebe o novo valor booleano.",
+      description:
+        "Callback disparado quando o estado muda. Recebe o novo valor booleano.",
       table: { type: { summary: "(isChecked: boolean) => void" } },
     },
   },
@@ -145,7 +148,13 @@ export const NoLabel: Story = {
 export const AllStates: Story = {
   name: "Matriz — todos os estados",
   render: () => (
-    <div style={{ display: "flex", flexDirection: "column", gap: "var(--s-spacing-x-small)" }}>
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        gap: "var(--s-spacing-x-small)",
+      }}
+    >
       <RadioButton label="Desmarcado (padrão)" checked={false} />
       <RadioButton label="Marcado" checked={true} />
       <RadioButton label="Desabilitado (desmarcado)" disabled />
@@ -167,7 +176,13 @@ export const ControlledGroup: Story = {
     const options = ["Opção A", "Opção B", "Opção C"];
     const [selected, setSelected] = useState("Opção A");
     return (
-      <div style={{ display: "flex", flexDirection: "column", gap: "var(--s-spacing-x-small)" }}>
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          gap: "var(--s-spacing-x-small)",
+        }}
+      >
         {options.map((opt) => (
           <RadioButton
             key={opt}
@@ -198,7 +213,13 @@ export const GroupWithDisabled: Story = {
       { label: "Empresarial (entre em contato)", disabled: true },
     ];
     return (
-      <div style={{ display: "flex", flexDirection: "column", gap: "var(--s-spacing-x-small)" }}>
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          gap: "var(--s-spacing-x-small)",
+        }}
+      >
         {options.map(({ label, disabled }) => (
           <RadioButton
             key={label}
@@ -229,7 +250,14 @@ export const PlanSelector: Story = {
       { label: "Enterprise", description: "Para grandes organizações" },
     ];
     return (
-      <div style={{ display: "flex", flexDirection: "column", gap: "var(--s-spacing-x-small)", minWidth: "280px" }}>
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          gap: "var(--s-spacing-x-small)",
+          minWidth: "280px",
+        }}
+      >
         {plans.map(({ label, description }) => (
           <div
             key={label}
@@ -249,8 +277,16 @@ export const PlanSelector: Story = {
               checked={plan === label}
               onChange={() => setPlan(label)}
             />
-            <div style={{ display: "flex", flexDirection: "column", gap: "var(--s-spacing-nano)" }}>
-              <small><strong>{label}</strong></small>
+            <div
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                gap: "var(--s-spacing-nano)",
+              }}
+            >
+              <small>
+                <strong>{label}</strong>
+              </small>
               <small>{description}</small>
             </div>
           </div>
@@ -270,7 +306,14 @@ export const PaymentMethod: Story = {
     const [method, setMethod] = useState("Cartão de crédito");
     const methods = ["Cartão de crédito", "PIX", "Boleto bancário"];
     return (
-      <div style={{ display: "flex", flexDirection: "column", gap: "var(--s-spacing-x-small)", minWidth: "280px" }}>
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          gap: "var(--s-spacing-x-small)",
+          minWidth: "280px",
+        }}
+      >
         {methods.map((m) => (
           <div
             key={m}
@@ -279,17 +322,15 @@ export const PaymentMethod: Story = {
               alignItems: "center",
               gap: "var(--s-spacing-x-small)",
               padding: "var(--s-spacing-x-small) var(--s-spacing-small)",
-              border: "var(--s-border-width-hairline) solid var(--s-color-border-default)",
+              border:
+                "var(--s-border-width-hairline) solid var(--s-color-border-default)",
               borderRadius: "var(--s-border-radius-medium)",
               background: "var(--s-color-fill-default)",
               cursor: "pointer",
             }}
             onClick={() => setMethod(m)}
           >
-            <RadioButton
-              checked={method === m}
-              onChange={() => setMethod(m)}
-            />
+            <RadioButton checked={method === m} onChange={() => setMethod(m)} />
             <small>{m}</small>
           </div>
         ))}

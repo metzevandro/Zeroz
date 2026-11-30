@@ -10,6 +10,26 @@ $semantic-shadows: (
   dropdown: (
     0px 3px 6px 0px rgba(14, 21, 36, 0.07),
   ),
+  // Camadas do "bisel" dos controles (Button, ButtonIcon, Checkbox, RadioButton, Switch).
+  // Uso: box-shadow: var(--s-shadow-edge), <anel inset>, var(--s-shadow-bevel), var(--s-shadow-action);
+  edge: (
+    0px -1px 0px 0px rgba(0, 0, 0, 0.2) inset,
+  ),
+  bevel: (
+    0px -1px 2px 0px rgba(0, 0, 0, 0.24) inset,
+    0px 1px 0.5px 0.5px rgba(255, 255, 255, 0.44) inset,
+  ),
+  // Sombra lateral de colunas fixas (DataTable) e de indicadores laterais.
+  sticky: (
+    6px 0px 8px 0px rgba(0, 0, 0, 0.08),
+  ),
+  indicator: (
+    4px 0 0 0 rgba(0, 0, 0, 0.04),
+  ),
+  // Painéis ancorados na base (InputSelect e DatePicker em telas pequenas).
+  sheet: (
+    0 -4px 24px rgba(0, 0, 0, 0.12),
+  ),
   modal: (
     0 24px 38px 3px rgba(12, 12, 12, 0.16),
     0 9px 86px 8px rgba(12, 12, 12, 0.1),

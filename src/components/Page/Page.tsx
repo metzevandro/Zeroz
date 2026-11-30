@@ -45,9 +45,11 @@ const Page: React.FC<PageProps> = ({
   onClickBackButton,
   actions,
   description,
+  backLabel = "Voltar",
 }) => {
   return (
-    <div
+    // `main` is the page's primary landmark (skip-link / screen reader target).
+    <main
       style={{
         display: "flex",
         justifyContent: "center",
@@ -66,6 +68,8 @@ const Page: React.FC<PageProps> = ({
                 size="md"
                 appearance="default"
                 icon="arrow_back"
+                type="button"
+                aria-label={backLabel}
                 variant="secondary"
               />
             )}
@@ -88,7 +92,7 @@ const Page: React.FC<PageProps> = ({
 
         {children}
       </div>
-    </div>
+    </main>
   );
 };
 

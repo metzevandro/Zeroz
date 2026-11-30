@@ -40,7 +40,9 @@ import { useDataTable } from "./hooks/useDataTable";
 const DataTable: React.FC<DataTableProps> = ({
   columns,
   data,
-  skeleton,
+  skeleton: skeletonLegacy,
+  isSkeleton,
+  ariaLabel,
   rowsPerPage = 4,
   withCheckbox = false,
   headerSelectedChildren,
@@ -53,6 +55,7 @@ const DataTable: React.FC<DataTableProps> = ({
   totalItems,
   onPageChange,
 }) => {
+  const skeleton = isSkeleton ?? skeletonLegacy;
   const {
     currentPage,
     currentRows,
@@ -117,14 +120,17 @@ const DataTable: React.FC<DataTableProps> = ({
       <div
         ref={ref}
         className={`data-table-body ${isOverflowed ? "overflowed" : ""}`}
+        role="table"
+        aria-label={ariaLabel}
+        aria-busy={skeleton || undefined}
         style={{
-          height: rowsPerPage * rowHeight +  42,
+          height: rowsPerPage * rowHeight + 42,
           opacity: isRefreshing ? 0.5 : 1,
           pointerEvents: isRefreshing ? "none" : undefined,
           transition: "opacity 0.15s ease",
         }}
       >
-        <div className="data-table-body-header">
+        <div className="data-table-body-header" role="rowgroup">
           <DataTableRowHeader
             skeleton={isInitialLoading}
             headers={columnLabels}

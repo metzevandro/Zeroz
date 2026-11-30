@@ -28,6 +28,7 @@ export default function Skeleton({
 }: SkeletonProps) {
   return (
     <div
+      aria-hidden="true"
       className={`skeleton ${circle ? "circle" : "no-circle"}`}
       style={{
         width,

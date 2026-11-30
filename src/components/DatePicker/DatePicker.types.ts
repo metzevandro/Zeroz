@@ -32,6 +32,12 @@ export interface DatePickerProps {
    * @default false
    */
   skeleton?: boolean;
+
+  /**
+   * Preferred alias of `skeleton` (same behaviour). Takes precedence when both are set.
+   * @default false
+   */
+  isSkeleton?: boolean;
 }
 
 // ─── Calendar ─────────────────────────────────────────────────────────────────

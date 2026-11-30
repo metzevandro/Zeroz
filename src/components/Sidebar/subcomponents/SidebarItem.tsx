@@ -38,7 +38,10 @@ export const SidebarItem: React.FC<SidebarItemProps> = ({
           .filter(Boolean)
           .join(" ")}
         onClick={onClick}
+        role="button"
         tabIndex={0}
+        aria-expanded={hasChildren ? Boolean(isActive) : undefined}
+        aria-current={!hasChildren && isActive ? "page" : undefined}
         onKeyDown={handleKeyDown}
       >
         <div className="Sidebar-item-header">

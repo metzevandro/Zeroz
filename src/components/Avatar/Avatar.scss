@@ -1,4 +1,6 @@
-.avatar label {
+.avatar .avatar-icon,
+.avatar .avatar-letter,
+.avatar .avatar-image {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -15,6 +17,7 @@
 
 .avatar-icon,
 .avatar-letter {
+  font: var(--s-typography-label-medium);
   background-color: var(--s-color-fill-highlight-light);
 
   &.sm {

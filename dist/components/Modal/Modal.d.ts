@@ -10,8 +10,12 @@ import { ModalProps } from "./Modal.types";
  * This ensures the modal works correctly inside Storybook's Docs iframe
  * and in any app context regardless of CSS stacking contexts.
  *
- * When `dismissible` is `true`, a close button appears in the header
- * and clicking the backdrop overlay also fires `hideModal`.
+ * When `dismissible` is `true`, a close button appears in the header,
+ * clicking the backdrop overlay or pressing `Esc` also fires `hideModal`.
+ *
+ * Accessibility: exposes `role="dialog"` + `aria-modal`, labelled by the title and
+ * described by the description. While open, focus moves into the dialog, stays trapped
+ * inside it, background scroll is locked and focus returns to the opener on close.
  *
  * Compose with `<ContentModal>` and `<FooterModal>` for consistent
  * internal layout.

@@ -44,4 +44,16 @@ export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
    * @default false
    */
   skeleton?: boolean;
+
+  /**
+   * Preferred alias of `skeleton` (same behaviour). Takes precedence when both are set.
+   * @default false
+   */
+  isSkeleton?: boolean;
+
+  /**
+   * Accessible label of the show/hide toggle rendered when `type="password"`.
+   * @default "Mostrar senha"
+   */
+  showPasswordLabel?: string;
 }

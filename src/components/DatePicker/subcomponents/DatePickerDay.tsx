@@ -13,6 +13,8 @@ export function DatePickerDay({
 }: DatePickerDayProps) {
   return (
     <button
+      type="button"
+      aria-pressed={isSelected}
       className={[
         "data-picker-day",
         type === "other" ? "other-month" : "",

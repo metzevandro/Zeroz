@@ -1,12 +1,12 @@
 'use strict';
 
-var HeaderProfile = require('../../HeaderProfile-De6Iisx2.js');
+var HeaderProfile = require('../../HeaderProfile-B7tXEm8q.js');
 require('react/jsx-runtime');
-require('../../ButtonIcon-D_zBPQVl.js');
-require('../../Icon-BUoiqqF-.js');
-require('../../Skeleton-CzoMYdQv.js');
+require('../../ButtonIcon-CyPj3C8m.js');
 require('react');
-require('../../Avatar-Bf_sKaks.js');
+require('../../Icon-BuZbM9KD.js');
+require('../../Skeleton-B2099eCz.js');
+require('../../Avatar-CpTHas-M.js');
 
 
 

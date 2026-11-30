@@ -15,7 +15,7 @@ import "./Breadcrumb.scss";
  * - Hidden on mobile viewports via CSS (`max-width: 768px`)
  *
  * ### Accessibility
- * - Wrapped in `<nav aria-label="Breadcrumb">` for landmark navigation
+ * - Wrapped in `<nav>` labelled by `ariaLabel` (default "Trilha de navegação")
  * - Uses `<ol>` (ordered list) — correct semantic element for sequential steps
  * - Last item carries `aria-current="page"` per WCAG 2.1 SC 2.4.8
  *

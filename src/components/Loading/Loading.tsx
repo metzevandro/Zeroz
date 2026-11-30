@@ -2,7 +2,7 @@ import "./Loading.scss";
 import React from "react";
 import Icon from "../Icon/Icon";
 import { LoadingProps } from "./Loading.types";
-import { LOADING_CONFIG } from "./utils/loading.utils";
+import { DEFAULT_LABEL, LOADING_CONFIG } from "./utils/loading.utils";
 
 /**
  * `Loading` renders a status indicator with an optional message.
@@ -21,11 +21,25 @@ import { LOADING_CONFIG } from "./utils/loading.utils";
  * <Loading variant="warning" message="Something went wrong." />
  * ```
  */
-const Loading: React.FC<LoadingProps> = ({ variant, message }) => {
+const Loading: React.FC<LoadingProps> = ({
+  variant,
+  message,
+  label,
+  decorative = false,
+}) => {
   const { spanClass, icon, size, hasMessage } = LOADING_CONFIG[variant];
 
+  // Announces state changes politely (WCAG 4.1.3). When used inside another control
+  // (e.g. the spinner of a loading Button) it is purely decorative.
+  const a11yProps = decorative
+    ? ({ "aria-hidden": true } as const)
+    : ({
+        role: "status",
+        "aria-label": message ? undefined : (label ?? DEFAULT_LABEL[variant]),
+      } as const);
+
   const indicator = (
-    <span className={spanClass}>
+    <span className={spanClass} {...(hasMessage ? {} : a11yProps)}>
       <Icon icon={icon} size={size} />
     </span>
   );
@@ -33,7 +47,7 @@ const Loading: React.FC<LoadingProps> = ({ variant, message }) => {
   if (!hasMessage) return indicator;
 
   return (
-    <div className="loading-with-message">
+    <div className="loading-with-message" {...a11yProps}>
       {indicator}
       {message && <p className="loading-message">{message}</p>}
     </div>

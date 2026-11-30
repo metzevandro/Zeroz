@@ -92,6 +92,8 @@ const ImageUploader: React.FC<ImageUploaderProps> = ({
                     appearance="default"
                     variant="secondary"
                     icon="delete"
+                    type="button"
+                    aria-label={`Remover imagem ${index + 1}`}
                     onClick={() => handleRemoveFile(index)}
                     disabled={disabled}
                   />
@@ -100,7 +102,7 @@ const ImageUploader: React.FC<ImageUploaderProps> = ({
               <img
                 style={{ aspectRatio }}
                 src={imagePreviews[index] ?? ""}
-                alt="Preview"
+                alt={`Pré-visualização da imagem ${index + 1}`}
                 className="image-preview"
               />
             </div>
@@ -124,6 +126,8 @@ const ImageUploader: React.FC<ImageUploaderProps> = ({
             {!isLoading && (
               <div className="uploader-item">
                 <button
+                  type="button"
+                  disabled={disabled}
                   onClick={handleButtonClick}
                   style={{ aspectRatio }}
                   className={`image-uploader-dropzone ${disabled ? "image-uploader-dropzone-disabled" : ""}`}
@@ -136,7 +140,7 @@ const ImageUploader: React.FC<ImageUploaderProps> = ({
 
             {isLoading && (
               <div className="loading-screen">
-                <Loading variant="default" />
+                <Loading variant="default" label="Carregando imagem" />
               </div>
             )}
           </div>
@@ -144,7 +148,9 @@ const ImageUploader: React.FC<ImageUploaderProps> = ({
       </div>
 
       {errorMessage && (
-        <p className="image-uploader-error-message">{errorMessage}</p>
+        <p className="image-uploader-error-message" role="alert">
+          {errorMessage}
+        </p>
       )}
 
       {description && (

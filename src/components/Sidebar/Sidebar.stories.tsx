@@ -4,7 +4,7 @@ import { Sidebar, SidebarItem, SidebarSubItem, SidebarTitle } from "./index";
 import { AppShell } from "../AppShell";
 import { Header, HeaderProfile } from "../Header";
 import { Dropdown, DropdownItem } from "../Dropdown";
-import {Breadcrumb} from "../Breadcrumb";
+import { Breadcrumb } from "../Breadcrumb";
 import { Page } from "../Page";
 import { Button } from "../Button";
 import "../../styles.scss";
@@ -52,8 +52,8 @@ Em viewports \`≤ 768px\` a sidebar muda para modo overlay:
       },
     },
     design: {
-      type: 'figma',
-       url: 'https://www.figma.com/design/oxLCV1zqGHyB88OG91z86s/ZeroZ-Design-System?node-id=435-10079',
+      type: "figma",
+      url: "https://www.figma.com/design/oxLCV1zqGHyB88OG91z86s/ZeroZ-Design-System?node-id=435-10079",
     },
   },
   argTypes: {
@@ -105,20 +105,55 @@ export const Default: Story = {
     const [active, setActive] = useState("dashboard");
     return (
       <div style={{ height: "100vh", position: "relative" }}>
-        <Sidebar brand={LOGO} brandSize="md" toggle={open} setToggleSidebar={setOpen}>
+        <Sidebar
+          brand={LOGO}
+          brandSize="md"
+          toggle={open}
+          setToggleSidebar={setOpen}
+        >
           <SidebarTitle title="Principal" />
-          <SidebarItem title="Dashboard" icon="home" fillIcon={false} onClick={() => setActive("dashboard")} />
-          <SidebarItem title="Analytics" icon="bar_chart" fillIcon={false} onClick={() => setActive("analytics")} />
+          <SidebarItem
+            title="Dashboard"
+            icon="home"
+            fillIcon={false}
+            onClick={() => setActive("dashboard")}
+          />
+          <SidebarItem
+            title="Analytics"
+            icon="bar_chart"
+            fillIcon={false}
+            onClick={() => setActive("analytics")}
+          />
 
           <SidebarTitle title="Configurações" />
           <SidebarItem title="Conta" icon="manage_accounts" fillIcon={false}>
-            <SidebarSubItem title="Perfil" active={active === "perfil"} onClick={() => setActive("perfil")} />
-            <SidebarSubItem title="Segurança" active={active === "seguranca"} onClick={() => setActive("seguranca")} />
-            <SidebarSubItem title="Faturamento" active={active === "faturamento"} onClick={() => setActive("faturamento")} />
+            <SidebarSubItem
+              title="Perfil"
+              active={active === "perfil"}
+              onClick={() => setActive("perfil")}
+            />
+            <SidebarSubItem
+              title="Segurança"
+              active={active === "seguranca"}
+              onClick={() => setActive("seguranca")}
+            />
+            <SidebarSubItem
+              title="Faturamento"
+              active={active === "faturamento"}
+              onClick={() => setActive("faturamento")}
+            />
           </SidebarItem>
           <SidebarItem title="Integrações" icon="extension" fillIcon={false}>
-            <SidebarSubItem title="Chaves de API" active={active === "api"} onClick={() => setActive("api")} />
-            <SidebarSubItem title="Webhooks" active={active === "webhooks"} onClick={() => setActive("webhooks")} />
+            <SidebarSubItem
+              title="Chaves de API"
+              active={active === "api"}
+              onClick={() => setActive("api")}
+            />
+            <SidebarSubItem
+              title="Webhooks"
+              active={active === "webhooks"}
+              onClick={() => setActive("webhooks")}
+            />
           </SidebarItem>
         </Sidebar>
       </div>
@@ -139,13 +174,43 @@ export const FlatNavigation: Story = {
     const [active, setActive] = useState("inicio");
     return (
       <div style={{ height: "100vh", position: "relative" }}>
-        <Sidebar brand={LOGO} brandSize="md" toggle={open} setToggleSidebar={setOpen}>
+        <Sidebar
+          brand={LOGO}
+          brandSize="md"
+          toggle={open}
+          setToggleSidebar={setOpen}
+        >
           <SidebarTitle title="Navegação" />
-          <SidebarItem title="Início" icon="home" fillIcon={active === "inicio"} onClick={() => setActive("inicio")} />
-          <SidebarItem title="Usuários" icon="people" fillIcon={active === "usuarios"} onClick={() => setActive("usuarios")} />
-          <SidebarItem title="Pedidos" icon="shopping_bag" fillIcon={active === "pedidos"} onClick={() => setActive("pedidos")} />
-          <SidebarItem title="Relatórios" icon="description" fillIcon={active === "relatorios"} onClick={() => setActive("relatorios")} />
-          <SidebarItem title="Configurações" icon="settings" fillIcon={active === "configuracoes"} onClick={() => setActive("configuracoes")} />
+          <SidebarItem
+            title="Início"
+            icon="home"
+            fillIcon={active === "inicio"}
+            onClick={() => setActive("inicio")}
+          />
+          <SidebarItem
+            title="Usuários"
+            icon="people"
+            fillIcon={active === "usuarios"}
+            onClick={() => setActive("usuarios")}
+          />
+          <SidebarItem
+            title="Pedidos"
+            icon="shopping_bag"
+            fillIcon={active === "pedidos"}
+            onClick={() => setActive("pedidos")}
+          />
+          <SidebarItem
+            title="Relatórios"
+            icon="description"
+            fillIcon={active === "relatorios"}
+            onClick={() => setActive("relatorios")}
+          />
+          <SidebarItem
+            title="Configurações"
+            icon="settings"
+            fillIcon={active === "configuracoes"}
+            onClick={() => setActive("configuracoes")}
+          />
         </Sidebar>
       </div>
     );
@@ -155,7 +220,12 @@ export const FlatNavigation: Story = {
 // ─── 3. Variações de logo ─────────────────────────────────────────────────────
 
 const SidebarSm = () => (
-  <Sidebar brand={LOGO} brandSize="sm" toggle={true} setToggleSidebar={() => {}}>
+  <Sidebar
+    brand={LOGO}
+    brandSize="sm"
+    toggle={true}
+    setToggleSidebar={() => {}}
+  >
     <SidebarTitle title="brand: sm" />
     <SidebarItem title="Início" icon="home" fillIcon={false} />
     <SidebarItem title="Usuários" icon="people" fillIcon={false} />
@@ -163,7 +233,12 @@ const SidebarSm = () => (
 );
 
 const SidebarMd = () => (
-  <Sidebar brand={LOGO} brandSize="md" toggle={true} setToggleSidebar={() => {}}>
+  <Sidebar
+    brand={LOGO}
+    brandSize="md"
+    toggle={true}
+    setToggleSidebar={() => {}}
+  >
     <SidebarTitle title="brand: md" />
     <SidebarItem title="Início" icon="home" fillIcon={false} />
     <SidebarItem title="Usuários" icon="people" fillIcon={false} />
@@ -171,7 +246,12 @@ const SidebarMd = () => (
 );
 
 const SidebarLg = () => (
-  <Sidebar brand={LOGO} brandSize="lg" toggle={true} setToggleSidebar={() => {}}>
+  <Sidebar
+    brand={LOGO}
+    brandSize="lg"
+    toggle={true}
+    setToggleSidebar={() => {}}
+  >
     <SidebarTitle title="brand: lg" />
     <SidebarItem title="Início" icon="home" fillIcon={false} />
     <SidebarItem title="Usuários" icon="people" fillIcon={false} />
@@ -212,11 +292,7 @@ export const MobileOverlay: Story = {
         <Header
           onClick={() => setToggle((prev) => !prev)}
           breadcrumb={
-            <Breadcrumb
-              items={[
-                { pageName: "Settings", href: "#" },
-              ]}
-            />
+            <Breadcrumb items={[{ pageName: "Settings", href: "#" }]} />
           }
         >
           <HeaderProfile name="Jane Doe" letter="J">
@@ -233,12 +309,15 @@ export const MobileOverlay: Story = {
           setToggleSidebar={setToggle}
         >
           <SidebarTitle title="Principal" />
-          <SidebarItem title="Configurações" icon="settings" fillIcon={false} isActive/>
+          <SidebarItem
+            title="Configurações"
+            icon="settings"
+            fillIcon={false}
+            isActive
+          />
         </Sidebar>
 
-        <Page
-          namePage="Configurações"
-        />
+        <Page namePage="Configurações" />
       </AppShell>
     );
   },
@@ -286,7 +365,11 @@ export const WithAppShell: Story = {
           <SidebarItem title="Configurações" icon="settings" fillIcon={false}>
             <SidebarSubItem title="Perfil" active={false} onClick={() => {}} />
             <SidebarSubItem title="Conta" active={false} onClick={() => {}} />
-            <SidebarSubItem title="Faturamento" active={true} onClick={() => {}} />
+            <SidebarSubItem
+              title="Faturamento"
+              active={true}
+              onClick={() => {}}
+            />
           </SidebarItem>
         </Sidebar>
 

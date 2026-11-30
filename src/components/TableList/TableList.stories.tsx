@@ -3,7 +3,7 @@ import React from "react";
 import { TableList } from "./index";
 import type { TableListSize } from "./TableList.types";
 import Badge from "../Badge/Badge";
-import {ButtonIcon} from "../ButtonIcon";
+import { ButtonIcon } from "../ButtonIcon";
 import { Tooltip } from "../Tooltip";
 import { Pagination } from "../Pagination";
 import "../../styles.scss";
@@ -50,9 +50,9 @@ a primeira coluna fica com \`box-shadow\` lateral para indicar o scroll.
       },
     },
     design: {
-       type: 'figma',
-       url: 'https://www.figma.com/design/oxLCV1zqGHyB88OG91z86s/ZeroZ-Design-System?node-id=435-10082',
-     },
+      type: "figma",
+      url: "https://www.figma.com/design/oxLCV1zqGHyB88OG91z86s/ZeroZ-Design-System?node-id=435-10082",
+    },
   },
   argTypes: {
     size: {
@@ -114,10 +114,26 @@ export const SizeSm: Story = {
 // ─── 2. Conteúdo rico nas células ─────────────────────────────────────────────
 
 const badgeRows: React.ReactNode[][] = [
-  ["Ana Souza", "Engenheira", <Badge label="Ativo" type="light" variant="success" />],
-  ["Carlos Lima", "Designer", <Badge label="Férias" type="light" variant="warning" />],
-  ["Jane Doe", "Gerente de Produto", <Badge label="Inativo" type="light" variant="default" />],
-  ["Pedro Alves", "Engenheiro", <Badge label="Ativo" type="light" variant="success" />],
+  [
+    "Ana Souza",
+    "Engenheira",
+    <Badge label="Ativo" type="light" variant="success" />,
+  ],
+  [
+    "Carlos Lima",
+    "Designer",
+    <Badge label="Férias" type="light" variant="warning" />,
+  ],
+  [
+    "Jane Doe",
+    "Gerente de Produto",
+    <Badge label="Inativo" type="light" variant="default" />,
+  ],
+  [
+    "Pedro Alves",
+    "Engenheiro",
+    <Badge label="Ativo" type="light" variant="success" />,
+  ],
 ];
 
 /**
@@ -135,38 +151,77 @@ export const WithBadges: Story = {
 
 const actionRows: React.ReactNode[][] = [
   [
-    "Ana Souza", "Engenheira",
+    "Ana Souza",
+    "Engenheira",
     <Badge label="Ativo" type="light" variant="success" />,
     <div style={{ display: "flex", gap: "var(--s-spacing-nano)" }}>
       <Tooltip text="Editar" direction="top">
-        <ButtonIcon icon="edit" appearance="plain" variant="secondary" size="sm" aria-label="Editar Ana Souza" />
+        <ButtonIcon
+          icon="edit"
+          appearance="plain"
+          variant="secondary"
+          size="sm"
+          aria-label="Editar Ana Souza"
+        />
       </Tooltip>
       <Tooltip text="Excluir" direction="top">
-        <ButtonIcon icon="delete" appearance="plain" variant="warning" size="sm" aria-label="Excluir Ana Souza" />
+        <ButtonIcon
+          icon="delete"
+          appearance="plain"
+          variant="warning"
+          size="sm"
+          aria-label="Excluir Ana Souza"
+        />
       </Tooltip>
     </div>,
   ],
   [
-    "Carlos Lima", "Designer",
+    "Carlos Lima",
+    "Designer",
     <Badge label="Férias" type="light" variant="warning" />,
     <div style={{ display: "flex", gap: "var(--s-spacing-nano)" }}>
       <Tooltip text="Editar" direction="top">
-        <ButtonIcon icon="edit" appearance="plain" variant="secondary" size="sm" aria-label="Editar Carlos Lima" />
+        <ButtonIcon
+          icon="edit"
+          appearance="plain"
+          variant="secondary"
+          size="sm"
+          aria-label="Editar Carlos Lima"
+        />
       </Tooltip>
       <Tooltip text="Excluir" direction="top">
-        <ButtonIcon icon="delete" appearance="plain" variant="warning" size="sm" aria-label="Excluir Carlos Lima" />
+        <ButtonIcon
+          icon="delete"
+          appearance="plain"
+          variant="warning"
+          size="sm"
+          aria-label="Excluir Carlos Lima"
+        />
       </Tooltip>
     </div>,
   ],
   [
-    "Jane Doe", "Gerente de Produto",
+    "Jane Doe",
+    "Gerente de Produto",
     <Badge label="Inativo" type="light" variant="default" />,
     <div style={{ display: "flex", gap: "var(--s-spacing-nano)" }}>
       <Tooltip text="Editar" direction="top">
-        <ButtonIcon icon="edit" appearance="plain" variant="secondary" size="sm" aria-label="Editar Jane Doe" />
+        <ButtonIcon
+          icon="edit"
+          appearance="plain"
+          variant="secondary"
+          size="sm"
+          aria-label="Editar Jane Doe"
+        />
       </Tooltip>
       <Tooltip text="Excluir" direction="top">
-        <ButtonIcon icon="delete" appearance="plain" variant="warning" size="sm" aria-label="Excluir Jane Doe" />
+        <ButtonIcon
+          icon="delete"
+          appearance="plain"
+          variant="warning"
+          size="sm"
+          aria-label="Excluir Jane Doe"
+        />
       </Tooltip>
     </div>,
   ],
@@ -187,11 +242,43 @@ export const WithActions: Story = {
 
 // ─── 3. Scroll horizontal ─────────────────────────────────────────────────────
 
-const wideColumns = ["Nome", "Cargo", "Departamento", "Localização", "Status", "Admissão", "E-mail"];
+const wideColumns = [
+  "Nome",
+  "Cargo",
+  "Departamento",
+  "Localização",
+  "Status",
+  "Admissão",
+  "E-mail",
+];
 const wideData: React.ReactNode[][] = [
-  ["Ana Souza", "Engenheira", "Produto", "São Paulo, SP", "Ativo", "Jan 2022", "ana@exemplo.com"],
-  ["Carlos Lima", "Designer", "Design", "Rio de Janeiro, RJ", "Ativo", "Mar 2021", "carlos@exemplo.com"],
-  ["Jane Doe", "Gerente", "Produto", "Belo Horizonte, MG", "Férias", "Jun 2020", "jane@exemplo.com"],
+  [
+    "Ana Souza",
+    "Engenheira",
+    "Produto",
+    "São Paulo, SP",
+    "Ativo",
+    "Jan 2022",
+    "ana@exemplo.com",
+  ],
+  [
+    "Carlos Lima",
+    "Designer",
+    "Design",
+    "Rio de Janeiro, RJ",
+    "Ativo",
+    "Mar 2021",
+    "carlos@exemplo.com",
+  ],
+  [
+    "Jane Doe",
+    "Gerente",
+    "Produto",
+    "Belo Horizonte, MG",
+    "Férias",
+    "Jun 2020",
+    "jane@exemplo.com",
+  ],
 ];
 
 /**
@@ -254,12 +341,36 @@ export const UserTable: Story = {
     const [page, setPage] = React.useState(1);
 
     const rows: React.ReactNode[][] = [
-      ["Ana Souza", "Engenheira", <Badge label="Ativo" type="light" variant="success" />],
-      ["Carlos Lima", "Designer", <Badge label="Ativo" type="light" variant="success" />],
-      ["Jane Doe", "Gerente de Produto", <Badge label="Férias" type="light" variant="warning" />],
-      ["Maria Silva", "QA", <Badge label="Ativo" type="light" variant="success" />],
-      ["Pedro Santos", "Dev Backend", <Badge label="Ativo" type="light" variant="success" />],
-      ["Lucas Oliveira", "UX Designer", <Badge label="Férias" type="light" variant="warning" />],
+      [
+        "Ana Souza",
+        "Engenheira",
+        <Badge label="Ativo" type="light" variant="success" />,
+      ],
+      [
+        "Carlos Lima",
+        "Designer",
+        <Badge label="Ativo" type="light" variant="success" />,
+      ],
+      [
+        "Jane Doe",
+        "Gerente de Produto",
+        <Badge label="Férias" type="light" variant="warning" />,
+      ],
+      [
+        "Maria Silva",
+        "QA",
+        <Badge label="Ativo" type="light" variant="success" />,
+      ],
+      [
+        "Pedro Santos",
+        "Dev Backend",
+        <Badge label="Ativo" type="light" variant="success" />,
+      ],
+      [
+        "Lucas Oliveira",
+        "UX Designer",
+        <Badge label="Férias" type="light" variant="warning" />,
+      ],
     ];
 
     const itemsPerPage = 3;
@@ -268,7 +379,7 @@ export const UserTable: Story = {
 
     const paginatedRows = rows.slice(
       (page - 1) * itemsPerPage,
-      page * itemsPerPage
+      page * itemsPerPage,
     );
 
     return (

@@ -11,7 +11,7 @@ interface UseCheckboxReturn {
   checked: boolean;
   uid: string;
   handleChange: () => void;
-  handleKeyDown: (event: React.KeyboardEvent<HTMLLabelElement>) => void;
+  handleKeyDown: (event: React.KeyboardEvent<HTMLInputElement>) => void;
 }
 
 /**
@@ -43,8 +43,9 @@ export function useCheckbox({
     onUpdate?.(newValue);
   };
 
-  const handleKeyDown = (event: React.KeyboardEvent<HTMLLabelElement>) => {
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
     if (event.key === "Enter") {
+      event.preventDefault();
       handleChange();
     }
   };

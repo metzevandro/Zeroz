@@ -21,6 +21,13 @@ export interface DataTableProps {
      */
     columns: DataTableColumn[];
     /**
+     * Accessible name of the table (announced by screen readers).
+     * Prefer a short description of the content, e.g. "Lista de pedidos".
+     */
+    ariaLabel?: string;
+    /** Preferred alias of `skeleton`. Takes precedence when both are set. @default false */
+    isSkeleton?: boolean;
+    /**
      * Dados a serem exibidos. Cada objeto deve ter campos
      * correspondentes às `key`s definidas em `columns`.
      */

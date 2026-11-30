@@ -1,9 +1,9 @@
 'use strict';
 
-var Avatar = require('../../Avatar-Bf_sKaks.js');
+var Avatar = require('../../Avatar-CpTHas-M.js');
 require('react/jsx-runtime');
-require('../../Skeleton-CzoMYdQv.js');
-require('../../Icon-BUoiqqF-.js');
+require('../../Skeleton-B2099eCz.js');
+require('../../Icon-BuZbM9KD.js');
 
 
 

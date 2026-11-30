@@ -1,3 +1,4 @@
+@use "sass:string";
 @use "../../mixins/tokens" as tokens;
 @use "../primitives/colors.scss" as *;
 
@@ -49,6 +50,11 @@ $semantic-color-light: (
   border: (
     default: tokens.getPrimitiveVar($p-color, neutral, 200),
     default-hover: tokens.getPrimitiveVar($p-color, neutral, 400),
+    // Bordas que identificam controles (Input, Select, Checkbox...). WCAG 1.4.11: >= 3:1.
+    control: string.unquote(
+      "color-mix(in srgb, #{tokens.getPrimitiveVar($p-color, neutral, 400)}, #{tokens.getPrimitiveVar($p-color, neutral, 500)})"
+    ),
+    control-hover: tokens.getPrimitiveVar($p-color, neutral, 500),
     highlight: var(--b-color-base),
     highlight-light: var(--b-color-light),
     success: tokens.getPrimitiveVar($p-color, green, 600),
@@ -64,8 +70,9 @@ $semantic-color-light: (
     on-color: tokens.getPrimitiveVar($p-color, white),
     highlight: var(--b-color-base),
     highlight-light: var(--b-color-base),
-    success: tokens.getPrimitiveVar($p-color, green, 600),
-    warning: tokens.getPrimitiveVar($p-color, orange, 600),
+    // 700 garante >= 4.5:1 tambem sobre fill-success-light / fill-warning-light (WCAG 1.4.3).
+    success: tokens.getPrimitiveVar($p-color, green, 700),
+    warning: tokens.getPrimitiveVar($p-color, orange, 700),
   ),
   chart: (
     1: tokens.getPrimitiveVar($p-color, blue, 500),
@@ -105,6 +112,8 @@ $semantic-color-dark: (
   border: (
     default: tokens.getPrimitiveVar($p-color, neutral, 700),
     default-hover: tokens.getPrimitiveVar($p-color, neutral, 500),
+    control: tokens.getPrimitiveVar($p-color, neutral, 500),
+    control-hover: tokens.getPrimitiveVar($p-color, neutral, 400),
     highlight: var(--b-color-soft),
     highlight-light: var(--b-color-medium),
     success: tokens.getPrimitiveVar($p-color, green, 600),

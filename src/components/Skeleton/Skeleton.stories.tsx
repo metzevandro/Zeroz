@@ -28,9 +28,9 @@ antes de ele estar disponível, evitando layout shift e reduzindo o tempo de esp
         `,
       },
     },
-     design: {
-       type: 'figma',
-     url: 'https://www.figma.com/design/oxLCV1zqGHyB88OG91z86s/ZeroZ-Design-System?node-id=5074-179',
+    design: {
+      type: "figma",
+      url: "https://www.figma.com/design/oxLCV1zqGHyB88OG91z86s/ZeroZ-Design-System?node-id=5074-179",
     },
   },
   argTypes: {
@@ -102,7 +102,13 @@ export const FullWidth: Story = {
 export const TextBlock: Story = {
   name: "Composição — bloco de texto",
   render: () => (
-    <div style={{ display: "flex", flexDirection: "column", gap: "var(--s-spacing-nano)" }}>
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        gap: "var(--s-spacing-nano)",
+      }}
+    >
       <Skeleton width="280px" height="14px" />
       <Skeleton width="240px" height="14px" />
       <Skeleton width="200px" height="14px" />
@@ -119,9 +125,21 @@ export const TextBlock: Story = {
 export const UserCard: Story = {
   name: "Composição — card de usuário",
   render: () => (
-    <div style={{ display: "flex", gap: "var(--s-spacing-x-small)", alignItems: "center" }}>
+    <div
+      style={{
+        display: "flex",
+        gap: "var(--s-spacing-x-small)",
+        alignItems: "center",
+      }}
+    >
       <Skeleton width="48px" height="48px" circle />
-      <div style={{ display: "flex", flexDirection: "column", gap: "var(--s-spacing-nano)" }}>
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          gap: "var(--s-spacing-nano)",
+        }}
+      >
         <Skeleton width="140px" height="14px" />
         <Skeleton width="100px" height="12px" />
       </div>
@@ -143,12 +161,19 @@ export const ContentCard: Story = {
         gap: "var(--s-spacing-x-small)",
         width: "280px",
         padding: "var(--s-spacing-small)",
-        border: "var(--s-border-width-hairline) solid var(--s-color-border-default)",
+        border:
+          "var(--s-border-width-hairline) solid var(--s-color-border-default)",
         borderRadius: "var(--s-border-radius-medium)",
       }}
     >
       <Skeleton width="100%" height="140px" />
-      <div style={{ display: "flex", flexDirection: "column", gap: "var(--s-spacing-nano)" }}>
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          gap: "var(--s-spacing-nano)",
+        }}
+      >
         <Skeleton width="80%" height="16px" />
         <Skeleton width="60%" height="12px" />
         <Skeleton width="70%" height="12px" />
@@ -181,7 +206,8 @@ export const TableRow: Story = {
             gap: "var(--s-spacing-small)",
             alignItems: "center",
             padding: "var(--s-spacing-x-small) 0",
-            borderBottom: "var(--s-border-width-hairline) solid var(--s-color-border-default)",
+            borderBottom:
+              "var(--s-border-width-hairline) solid var(--s-color-border-default)",
           }}
         >
           <Skeleton width="24px" height="24px" circle />
@@ -203,7 +229,13 @@ export const TableRow: Story = {
 export const HeightReference: Story = {
   name: "Referência — alturas comuns",
   render: () => (
-    <div style={{ display: "flex", flexDirection: "column", gap: "var(--s-spacing-x-small)" }}>
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        gap: "var(--s-spacing-x-small)",
+      }}
+    >
       {[
         { height: "12px", label: "12px — caption / label sm" },
         { height: "14px", label: "14px — paragraph regular" },
@@ -213,7 +245,14 @@ export const HeightReference: Story = {
         { height: "32px", label: "32px — botão / input" },
         { height: "40px", label: "40px — input md / avatar md" },
       ].map(({ height, label }) => (
-        <div key={height} style={{ display: "flex", alignItems: "center", gap: "var(--s-spacing-x-small)" }}>
+        <div
+          key={height}
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: "var(--s-spacing-x-small)",
+          }}
+        >
           <Skeleton width="200px" height={height} />
           <small>{label}</small>
         </div>

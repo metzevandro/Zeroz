@@ -15,6 +15,11 @@ export interface ModalProps {
      */
     dismissible?: boolean;
     /**
+     * Accessible label of the close button (only rendered when `dismissible`).
+     * @default "Fechar"
+     */
+    closeLabel?: string;
+    /**
      * Controls whether the modal is visible.
      */
     isOpen: boolean;

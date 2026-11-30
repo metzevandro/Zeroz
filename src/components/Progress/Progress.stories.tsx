@@ -69,7 +69,6 @@ Valores fora de \`[0, 100]\` são truncados automaticamente pelo utilitário \`c
       },
     },
   },
-
 };
 
 export default meta;

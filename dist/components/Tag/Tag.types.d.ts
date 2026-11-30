@@ -19,4 +19,8 @@ export interface TagProps {
      * When omitted, the close button is not rendered.
      */
     onClose?: () => void;
+    /**
+     * Accessible name of the close button. Defaults to `"Remover <content>"`.
+     */
+    closeLabel?: string;
 }

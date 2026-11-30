@@ -25,7 +25,11 @@
       box-shadow: none;
 
       &:hover {
-        background-color: rgba(255, 255, 255, 0.16);
+        background-color: color-mix(
+          in srgb,
+          var(--s-color-content-on-color) 16%,
+          transparent
+        );
       }
     }
   }
@@ -48,11 +52,10 @@
       background-color: var(--s-color-fill-highlight);
       border-radius: var(--s-border-radius-medium);
       box-shadow:
-        0px -1px 0px 0px rgba(0, 0, 0, 0.2) inset,
+        var(--s-shadow-edge),
         0px 0px 0px 1px var(--s-color-fill-highlight) inset,
-        0px -1px 2px 0px rgba(0, 0, 0, 0.24) inset,
-        0px 1px 0.5px 0.5px rgba(255, 255, 255, 0.44) inset,
-        0px 1px 2px 0px rgba(14, 21, 36, 0.06);
+        var(--s-shadow-bevel),
+        var(--s-shadow-action);
 
       &:hover {
         background-color: var(--s-color-fill-highlight-hover);
@@ -77,11 +80,10 @@
       background-color: var(--s-color-fill-success);
       border-radius: var(--s-border-radius-medium);
       box-shadow:
-        0px -1px 0px 0px rgba(0, 0, 0, 0.2) inset,
+        var(--s-shadow-edge),
         0px 0px 0px 1px var(--s-color-fill-success) inset,
-        0px -1px 2px 0px rgba(0, 0, 0, 0.24) inset,
-        0px 1px 0.5px 0.5px rgba(255, 255, 255, 0.44) inset,
-        0px 1px 2px 0px rgba(14, 21, 36, 0.06);
+        var(--s-shadow-bevel),
+        var(--s-shadow-action);
 
       &:hover {
         background-color: var(--s-color-fill-success-hover);
@@ -93,11 +95,10 @@
       background-color: var(--s-color-fill-warning);
       border-radius: var(--s-border-radius-medium);
       box-shadow:
-        0px -1px 0px 0px rgba(0, 0, 0, 0.2) inset,
+        var(--s-shadow-edge),
         0px 0px 0px 1px var(--s-color-fill-warning) inset,
-        0px -1px 2px 0px rgba(0, 0, 0, 0.24) inset,
-        0px 1px 0.5px 0.5px rgba(255, 255, 255, 0.44) inset,
-        0px 1px 2px 0px rgba(14, 21, 36, 0.06);
+        var(--s-shadow-bevel),
+        var(--s-shadow-action);
 
       &:hover {
         background-color: var(--s-color-fill-warning-hover);

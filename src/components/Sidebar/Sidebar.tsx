@@ -37,6 +37,8 @@ import { useSidebar } from "./subcomponents/hooks/useSidebar";
 const Sidebar: React.FC<SidebarProps> = ({
   brand,
   brandSize,
+  ariaLabel = "Menu principal",
+  closeLabel = "Fechar menu",
   children,
   toggle,
   setToggleSidebar,
@@ -47,7 +49,10 @@ const Sidebar: React.FC<SidebarProps> = ({
 
   return (
     <>
-      <div className={`Sidebar ${toggle ? "open" : "close"}`}>
+      <nav
+        className={`Sidebar ${toggle ? "open" : "close"}`}
+        aria-label={ariaLabel}
+      >
         <div className="brand">
           <Brand alt="Logo-marca" src={brand} size={brandSize} />
         </div>
@@ -68,13 +73,16 @@ const Sidebar: React.FC<SidebarProps> = ({
             return child;
           })}
         </div>
-      </div>
+      </nav>
 
       <div
         className={`Sidebar-overlay ${toggle ? "open" : "close"}`}
         onClick={closeSidebar}
+        aria-hidden={toggle ? undefined : true}
       >
         <ButtonIcon
+          type="button"
+          aria-label={closeLabel}
           variant="secondary"
           onClick={closeSidebar}
           appearance="default"

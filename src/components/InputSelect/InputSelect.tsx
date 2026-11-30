@@ -50,6 +50,7 @@ const InputSelect: React.FC<InputSelectProps> = ({
   } = useInputSelect({ value, disabled, error, onChange });
 
   const labelId = label ? `${uid}-label` : undefined;
+  const errorId = `${uid}-error`;
 
   return (
     <div className="input-select-root" ref={dropdownRef}>
@@ -67,7 +68,9 @@ const InputSelect: React.FC<InputSelectProps> = ({
           className={getTriggerClass(!!selectedOption, error, disabled)}
           aria-haspopup="listbox"
           aria-expanded={isOpen}
-          aria-labelledby={labelId}
+          // Label + the trigger itself, so screen readers announce the selected value too.
+          aria-labelledby={labelId ? `${labelId} ${uid}` : undefined}
+          aria-describedby={error && errorMessage ? errorId : undefined}
           disabled={disabled || error}
           onClick={isOpen ? close : open}
           onKeyDown={handleKeyDown}
@@ -89,7 +92,9 @@ const InputSelect: React.FC<InputSelectProps> = ({
       </div>
 
       {error && errorMessage && (
-        <p className="input-select-error-message">{errorMessage}</p>
+        <p id={errorId} className="input-select-error-message" role="alert">
+          {errorMessage}
+        </p>
       )}
     </div>
   );

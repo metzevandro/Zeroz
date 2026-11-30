@@ -28,4 +28,6 @@ export interface LinkProps extends React.AnchorHTMLAttributes<HTMLAnchorElement>
      * @default false
      */
     skeleton?: boolean;
+    /** Preferred alias of `skeleton`. Takes precedence when both are set. @default false */
+    isSkeleton?: boolean;
 }

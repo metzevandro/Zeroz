@@ -17,17 +17,18 @@
     align-items: center;
     padding: var(--s-spacing-xx-small) var(--s-spacing-x-small);
     border-radius: var(--s-border-radius-medium);
-    border: var(--s-border-width-hairline) solid var(--s-color-border-default);
+    // Control boundary: needs >= 3:1 against the background (WCAG 1.4.11).
+    border: var(--s-border-width-hairline) solid var(--s-color-border-control);
     background-color: var(--s-color-fill-default);
     color: var(--s-color-content-placeholder);
-    box-shadow: 0px 1px 2px 0px rgba(14, 21, 36, 0.06);
+    box-shadow: var(--s-shadow-action);
 
     &.has-value {
       color: var(--s-color-content-default);
     }
 
     &:hover {
-      border-color: var(--s-color-border-default-hover);
+      border-color: var(--s-color-border-control-hover);
     }
 
     &:focus-within {
@@ -53,7 +54,7 @@
 
         &:-webkit-autofill {
           -webkit-box-shadow: 0 0 0 30px var(--s-color-fill-warning-light) inset;
-          -webkit-text-fill-color: var (--s-color-content-default) !important;
+          -webkit-text-fill-color: var(--s-color-content-default) !important;
         }
       }
 
@@ -138,6 +139,18 @@
   align-items: center;
 }
 
+// <button> reset: keeps the previous look of the clickable icon.
 .toggle-password {
+  display: flex;
+  align-items: center;
+  background: none;
+  color: inherit;
+  font: inherit;
   cursor: pointer;
+  border-radius: var(--s-border-radius-small);
+
+  &:focus-visible {
+    outline: var(--s-border-width-thin) solid var(--s-color-border-highlight);
+    outline-offset: var(--s-border-width-thin);
+  }
 }

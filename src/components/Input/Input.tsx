@@ -39,13 +39,23 @@ const Input: React.FC<InputProps> = ({
   textError,
   value,
   inputRef,
-  skeleton = false,
+  skeleton: skeletonLegacy = false,
+  isSkeleton,
   type,
+  showPasswordLabel = "Mostrar senha",
   ...rest
 }) => {
+  const skeleton = isSkeleton ?? skeletonLegacy;
   // Generates a stable, unique id to associate <label> with <input>.
   // useId() is React 18+; for older versions, replace with a uuid utility.
   const generatedId = useId();
+  // A consumer-provided `id` must also drive <label htmlFor> and the error message id.
+  const inputId = rest.id ?? generatedId;
+  const errorId = `${inputId}-error`;
+  const describedBy =
+    [rest["aria-describedby"], error && textError ? errorId : undefined]
+      .filter(Boolean)
+      .join(" ") || undefined;
 
   const { containerRef, dimensions } = useInputDimensions();
   const { isPasswordVisible, togglePasswordVisibility, resolvedType } =
@@ -64,7 +74,7 @@ const Input: React.FC<InputProps> = ({
             <>
               {/* htmlFor links this label to the input with the matching id,
               enabling click-to-focus and screen reader association. */}
-              <label htmlFor={generatedId}>{label}</label>
+              <label htmlFor={inputId}>{label}</label>
             </>
           )}
         </div>
@@ -82,9 +92,11 @@ const Input: React.FC<InputProps> = ({
             onClick={handleDivClick}
           >
             <input
-              id={generatedId}
               size={0}
               {...rest}
+              id={inputId}
+              aria-invalid={error || undefined}
+              aria-describedby={describedBy}
               value={value}
               disabled={disabled}
               ref={inputRef}
@@ -95,6 +107,7 @@ const Input: React.FC<InputProps> = ({
               <PasswordToggle
                 isVisible={isPasswordVisible}
                 fillIcon={fillIcon}
+                label={showPasswordLabel}
                 onToggle={togglePasswordVisibility}
               />
             ) : (
@@ -102,7 +115,11 @@ const Input: React.FC<InputProps> = ({
             )}
           </div>
 
-          {error && <div className="input-error">{textError}</div>}
+          {error && (
+            <div id={errorId} className="input-error" role="alert">
+              {textError}
+            </div>
+          )}
         </div>
       )}
     </div>

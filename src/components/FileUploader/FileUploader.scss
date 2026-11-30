@@ -17,7 +17,7 @@
     flex-direction: column;
     gap: var(--s-spacing-nano);
 
-    h1 {
+    .file-uploader-title {
       font: var(--s-typography-label-medium);
       color: var(--s-color-content-default);
     }

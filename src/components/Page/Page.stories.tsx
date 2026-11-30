@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react";
 import React from "react";
 import { Page } from "./index";
 import { Button } from "../Button";
-import {ButtonIcon} from "../ButtonIcon";
+import { ButtonIcon } from "../ButtonIcon";
 import "../../styles.scss";
 import { Badge } from "../Badge";
 
@@ -43,9 +43,9 @@ ocultados e substituídos pelos ícones (\`.button-icon-actions\`) para economiz
       },
     },
     design: {
-      type: 'figma',
-      url: 'https://www.figma.com/design/oxLCV1zqGHyB88OG91z86s/ZeroZ-Design-System?node-id=2416-4557',
-     },
+      type: "figma",
+      url: "https://www.figma.com/design/oxLCV1zqGHyB88OG91z86s/ZeroZ-Design-System?node-id=2416-4557",
+    },
   },
   argTypes: {
     namePage: {
@@ -82,7 +82,8 @@ ocultados e substituídos pelos ícones (\`.button-icon-actions\`) para economiz
     },
     children: {
       control: false,
-      description: "Conteúdo principal da página, renderizado abaixo do header.",
+      description:
+        "Conteúdo principal da página, renderizado abaixo do header.",
       table: { type: { summary: "React.ReactNode" } },
     },
   },
@@ -92,7 +93,7 @@ ocultados e substituídos pelos ícones (\`.button-icon-actions\`) para economiz
   },
   decorators: [
     (Story) => (
-      <div style={{ height: '100%', width: '100%' }}>
+      <div style={{ height: "100%", width: "100%" }}>
         <Story />
       </div>
     ),
@@ -105,8 +106,7 @@ type Story = StoryObj<typeof Page>;
 // ─── Fixture compartilhada ────────────────────────────────────────────────────
 
 const PageContent = () => (
-  <div
-  >
+  <div>
     <p>Conteúdo da página</p>
   </div>
 );
@@ -274,8 +274,16 @@ const UserRow = ({
       background: "var(--s-color-fill-default)",
     }}
   >
-    <div style={{ display: "flex", gap: "var(--s-spacing-x-small)", alignItems: "center" }}>
-      <small><strong>{name}</strong></small>
+    <div
+      style={{
+        display: "flex",
+        gap: "var(--s-spacing-x-small)",
+        alignItems: "center",
+      }}
+    >
+      <small>
+        <strong>{name}</strong>
+      </small>
       <small>{role}</small>
     </div>
     <Badge
@@ -306,7 +314,8 @@ export const UserListPage: Story = {
     >
       <div
         style={{
-          border: "var(--s-border-width-hairline) solid var(--s-color-border-default)",
+          border:
+            "var(--s-border-width-hairline) solid var(--s-color-border-default)",
           borderRadius: "var(--s-border-radius-medium)",
           overflow: "hidden",
         }}
@@ -340,7 +349,8 @@ const OrderField = ({ label, value }: { label: string; value: string }) => (
   <div
     style={{
       padding: "var(--s-spacing-small)",
-      border: "var(--s-border-width-hairline) solid var(--s-color-border-default)",
+      border:
+        "var(--s-border-width-hairline) solid var(--s-color-border-default)",
       borderRadius: "var(--s-border-radius-medium)",
       background: "var(--s-color-fill-default)",
     }}
@@ -365,10 +375,14 @@ export const DetailPage: Story = {
       actions={
         <>
           <div style={{ width: "fit-content" }}>
-            <Button variant="secondary" size="md">Cancelar</Button>
+            <Button variant="secondary" size="md">
+              Cancelar
+            </Button>
           </div>
           <div style={{ width: "fit-content" }}>
-            <Button variant="primary" size="md">Salvar</Button>
+            <Button variant="primary" size="md">
+              Salvar
+            </Button>
           </div>
         </>
       }

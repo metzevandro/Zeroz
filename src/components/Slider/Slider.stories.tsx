@@ -215,7 +215,7 @@ export const NoLabel: Story = {
     docs: {
       description: {
         story:
-          "Quando `label` não é fornecida, o handle recebe `aria-label=\"Slider\"` como fallback. Use apenas quando o propósito for visualmente óbvio pelo contexto.",
+          'Quando `label` não é fornecida, o handle recebe `aria-label="Slider"` como fallback. Use apenas quando o propósito for visualmente óbvio pelo contexto.',
       },
     },
   },

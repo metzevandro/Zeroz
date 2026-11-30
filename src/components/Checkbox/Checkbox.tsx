@@ -49,12 +49,7 @@ const Checkbox: React.FC<CheckboxProps> = ({
   const classList = getCheckboxClassList(disabled, noEvents);
 
   return (
-    <label
-      tabIndex={0}
-      className={`ui-form-checkbox ${classList}`}
-      htmlFor={uid}
-      onKeyDown={handleKeyDown}
-    >
+    <label className={`ui-form-checkbox ${classList}`} htmlFor={uid}>
       <input
         type="checkbox"
         id={uid}
@@ -64,7 +59,7 @@ const Checkbox: React.FC<CheckboxProps> = ({
         disabled={disabled}
         checked={checked}
         onChange={handleChange}
-        tabIndex={-1}
+        onKeyDown={handleKeyDown}
         ref={(el) => {
           if (el) el.indeterminate = indeterminate;
         }}

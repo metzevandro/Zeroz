@@ -34,17 +34,16 @@ O **Loading** renderiza um indicador de status com mensagem opcional.
         `,
       },
     },
-     design: {
-      type: 'figma',
-      url: 'https://www.figma.com/design/oxLCV1zqGHyB88OG91z86s/ZeroZ-Design-System?node-id=1237-124',
+    design: {
+      type: "figma",
+      url: "https://www.figma.com/design/oxLCV1zqGHyB88OG91z86s/ZeroZ-Design-System?node-id=1237-124",
     },
   },
   argTypes: {
     variant: {
       control: "select",
       options: ["default", "large", "success", "warning"],
-      description:
-        "Variante visual do indicador de status.",
+      description: "Variante visual do indicador de status.",
       table: {
         type: { summary: '"default" | "large" | "success" | "warning"' },
       },
@@ -52,7 +51,7 @@ O **Loading** renderiza um indicador de status com mensagem opcional.
     message: {
       control: "text",
       description:
-        "Mensagem opcional exibida ao lado do indicador. Ignorada quando `variant` é `\"large\"`.",
+        'Mensagem opcional exibida ao lado do indicador. Ignorada quando `variant` é `"large"`.',
       table: { type: { summary: "string" } },
     },
   },
@@ -131,7 +130,13 @@ export const Warning: Story = {
 export const AllVariants: Story = {
   name: "Matriz — todas as variantes",
   render: () => (
-    <div style={{ display: "flex", flexDirection: "column", gap: "var(--s-spacing-medium)" }}>
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        gap: "var(--s-spacing-medium)",
+      }}
+    >
       <Loading variant="default" message="Carregando dados..." />
       <Loading variant="large" />
       <Loading variant="success" message="Salvo com sucesso." />
@@ -158,19 +163,25 @@ export const TransitionToSuccess: Story = {
     };
 
     return (
-      <div style={{ display: "flex", flexDirection: "column", gap: "var(--s-spacing-x-small)", minWidth: "260px" }}>
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          gap: "var(--s-spacing-x-small)",
+          minWidth: "260px",
+        }}
+      >
         {state === "idle" && (
           <div style={{ width: "fit-content" }}>
-            <Button
-              onClick={handleSave}
-              
-            >
-              Salvar alterações
-            </Button>
+            <Button onClick={handleSave}>Salvar alterações</Button>
           </div>
         )}
-        {state === "loading" && <Loading variant="default" message="Salvando alterações..." />}
-        {state === "success" && <Loading variant="success" message="Alterações salvas com sucesso." />}
+        {state === "loading" && (
+          <Loading variant="default" message="Salvando alterações..." />
+        )}
+        {state === "success" && (
+          <Loading variant="success" message="Alterações salvas com sucesso." />
+        )}
       </div>
     );
   },
@@ -192,19 +203,29 @@ export const TransitionToWarning: Story = {
     };
 
     return (
-      <div style={{ display: "flex", flexDirection: "column", gap: "var(--s-spacing-x-small)", minWidth: "260px", alignItems: 'left' }}>
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          gap: "var(--s-spacing-x-small)",
+          minWidth: "260px",
+          alignItems: "left",
+        }}
+      >
         {state === "idle" && (
           <div style={{ width: "fit-content" }}>
-            <Button
-              onClick={handleSubmit}
-              
-            >
-              Enviar formulário
-            </Button>
+            <Button onClick={handleSubmit}>Enviar formulário</Button>
           </div>
         )}
-        {state === "loading" && <Loading variant="default" message="Enviando formulário..." />}
-        {state === "warning" && <Loading variant="warning" message="Enviado com avisos. Verifique os campos destacados." />}
+        {state === "loading" && (
+          <Loading variant="default" message="Enviando formulário..." />
+        )}
+        {state === "warning" && (
+          <Loading
+            variant="warning"
+            message="Enviado com avisos. Verifique os campos destacados."
+          />
+        )}
       </div>
     );
   },
@@ -221,7 +242,8 @@ export const InlineTableRow: Story = {
     <div
       style={{
         width: "400px",
-        border: "var(--s-border-width-hairline) solid var(--s-color-border-default)",
+        border:
+          "var(--s-border-width-hairline) solid var(--s-color-border-default)",
         borderRadius: "var(--s-border-radius-medium)",
         overflow: "hidden",
       }}
@@ -234,7 +256,8 @@ export const InlineTableRow: Story = {
             justifyContent: "space-between",
             alignItems: "center",
             padding: "var(--s-spacing-x-small) var(--s-spacing-small)",
-            borderBottom: "var(--s-border-width-hairline) solid var(--s-color-border-default)",
+            borderBottom:
+              "var(--s-border-width-hairline) solid var(--s-color-border-default)",
           }}
         >
           <small>{label}</small>

@@ -56,6 +56,9 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
   /**
    * Accessible label for the button, used by screen readers.
    * Required when the button contains only an icon or a non-descriptive label.
+   *
+   * @deprecated Use the native `aria-label` attribute instead. Both are supported;
+   * `ariaLabel` takes precedence when both are provided.
    */
   ariaLabel?: string;
 }

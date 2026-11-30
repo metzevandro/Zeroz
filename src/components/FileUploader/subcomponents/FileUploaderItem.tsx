@@ -34,21 +34,27 @@ export function FileUploaderItem({
         className={`file-uploaded ${fileObj.hasError ? "file-uploaded-error" : ""}`}
       >
         <p style={fileNameStyle}>{fileObj.file.name}</p>
-        <p className="file-uploaded-icon">
+        <div className="file-uploaded-icon">
           <div className="file-uploader-icon-error">
-            {fileObj.hasError && <Icon icon="error_outline" size="sm" />}
+            {fileObj.hasError && (
+              <Icon icon="error_outline" size="sm" title="Arquivo inválido" />
+            )}
           </div>
           <ButtonIcon
             variant="primary"
             appearance="plain"
             size="sm"
             icon="close"
+            type="button"
+            aria-label={`Remover ${fileObj.file.name}`}
             onClick={() => onRemove(fileObj.id)}
           />
-        </p>
+        </div>
       </div>
       {fileObj.hasError && fileObj.errorMessage && (
-        <p className="file-uploader-error">{fileObj.errorMessage}</p>
+        <p className="file-uploader-error" role="alert">
+          {fileObj.errorMessage}
+        </p>
       )}
     </li>
   );

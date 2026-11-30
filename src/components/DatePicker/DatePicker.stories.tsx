@@ -40,10 +40,10 @@ longos intervalos de tempo.
         `,
       },
     },
-     design: {
-       type: 'figma',
-      url: 'https://www.figma.com/design/oxLCV1zqGHyB88OG91z86s/ZeroZ-Design-System?node-id=1320-551',
-   },
+    design: {
+      type: "figma",
+      url: "https://www.figma.com/design/oxLCV1zqGHyB88OG91z86s/ZeroZ-Design-System?node-id=1320-551",
+    },
   },
   argTypes: {
     label: {
@@ -67,8 +67,7 @@ longos intervalos de tempo.
     },
     skeleton: {
       control: "boolean",
-      description:
-        "Renderiza o campo em estado de skeleton/carregamento.",
+      description: "Renderiza o campo em estado de skeleton/carregamento.",
       table: {
         defaultValue: { summary: "false" },
         type: { summary: "boolean" },
@@ -162,9 +161,21 @@ export const Controlled: Story = {
   render: () => {
     const [date, setDate] = useState("01/01/2025");
     return (
-      <div style={{ display: "flex", flexDirection: "column", gap: "var(--s-spacing-x-small)" }}>
-        <DatePicker label="Data do agendamento" value={date} onChange={setDate} />
-        <small>Valor atual: <strong>{date}</strong></small>
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          gap: "var(--s-spacing-x-small)",
+        }}
+      >
+        <DatePicker
+          label="Data do agendamento"
+          value={date}
+          onChange={setDate}
+        />
+        <small>
+          Valor atual: <strong>{date}</strong>
+        </small>
       </div>
     );
   },
@@ -182,9 +193,21 @@ export const WithValidation: Story = {
   render: () => {
     const [date, setDate] = useState("");
     return (
-      <div style={{ display: "flex", flexDirection: "column", gap: "var(--s-spacing-x-small)" }}>
-        <DatePicker label="Data de vencimento" value={date} onChange={setDate} />
-        <small>Tente digitar: <strong>31/02/2025</strong></small>
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          gap: "var(--s-spacing-x-small)",
+        }}
+      >
+        <DatePicker
+          label="Data de vencimento"
+          value={date}
+          onChange={setDate}
+        />
+        <small>
+          Tente digitar: <strong>31/02/2025</strong>
+        </small>
       </div>
     );
   },
@@ -210,7 +233,13 @@ export const DateRange: Story = {
     const [start, setStart] = useState("");
     const [end, setEnd] = useState("");
     return (
-      <div style={{ display: "flex", flexDirection: "column", gap: "var(--s-spacing-x-small)" }}>
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          gap: "var(--s-spacing-x-small)",
+        }}
+      >
         <div style={{ display: "flex", gap: "var(--s-spacing-medium)" }}>
           <DatePicker label="Data inicial" value={start} onChange={setStart} />
           <DatePicker label="Data final" value={end} onChange={setEnd} />
@@ -235,7 +264,14 @@ export const InForm: Story = {
     const [birthdate, setBirthdate] = useState("");
     const [submitted, setSubmitted] = useState(false);
     return (
-      <div style={{ display: "flex", flexDirection: "column", gap: "var(--s-spacing-x-small)", maxWidth: "320px" }}>
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          gap: "var(--s-spacing-x-small)",
+          maxWidth: "320px",
+        }}
+      >
         <DatePicker
           label="Data de nascimento"
           value={birthdate}
@@ -247,15 +283,18 @@ export const InForm: Story = {
             disabled={!birthdate || birthdate.length < 10}
             style={{
               padding: "var(--s-spacing-xx-small) var(--s-spacing-x-small)",
-              background: !birthdate || birthdate.length < 10
-                ? "var(--s-color-fill-disable)"
-                : "var(--s-color-fill-highlight)",
-              color: !birthdate || birthdate.length < 10
-                ? "var(--s-color-content-disable)"
-                : "var(--s-color-content-on-color)",
+              background:
+                !birthdate || birthdate.length < 10
+                  ? "var(--s-color-fill-disable)"
+                  : "var(--s-color-fill-highlight)",
+              color:
+                !birthdate || birthdate.length < 10
+                  ? "var(--s-color-content-disable)"
+                  : "var(--s-color-content-on-color)",
               border: "none",
               borderRadius: "var(--s-border-radius-medium)",
-              cursor: !birthdate || birthdate.length < 10 ? "not-allowed" : "pointer",
+              cursor:
+                !birthdate || birthdate.length < 10 ? "not-allowed" : "pointer",
               font: "var(--s-typography-label-medium)",
             }}
           >
@@ -263,7 +302,9 @@ export const InForm: Story = {
           </button>
         </div>
         {submitted && (
-          <small>Nascimento registrado: <strong>{birthdate}</strong></small>
+          <small>
+            Nascimento registrado: <strong>{birthdate}</strong>
+          </small>
         )}
       </div>
     );

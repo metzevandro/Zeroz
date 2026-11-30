@@ -9,6 +9,16 @@ export interface SidebarProps {
      */
     brandSize: "sm" | "md" | "lg";
     /**
+     * Accessible name of the navigation landmark.
+     * @default "Menu principal"
+     */
+    ariaLabel?: string;
+    /**
+     * Accessible name of the close button shown on mobile.
+     * @default "Fechar menu"
+     */
+    closeLabel?: string;
+    /**
      * Sidebar navigation content — typically composed of
      * `<SidebarTitle>`, `<SidebarItem>`, and `<SidebarSubItem>`.
      */

@@ -1,5 +1,5 @@
-export { I as InputSelect } from '../../InputSelect-CDRQOUZ8.js';
+export { I as InputSelect } from '../../InputSelect-VzyeJ0wV.js';
 import 'react/jsx-runtime';
-import '../../Icon-93G3RH-i.js';
+import '../../Icon-gMsUJ-p1.js';
 import 'react';
 import 'react-dom';

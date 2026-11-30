@@ -13,9 +13,9 @@
     display: flex;
     align-items: center;
     border-radius: var(--s-border-radius-medium);
-    border: solid var(--s-border-width-hairline) var(--s-color-border-default);
+    border: solid var(--s-border-width-hairline) var(--s-color-border-control);
     background-color: var(--s-color-fill-default);
-    box-shadow: 0px 1px 2px 0px rgba(14, 21, 36, 0.06);
+    box-shadow: var(--s-shadow-action);
 
     textarea {
       width: 100%;
@@ -49,7 +49,7 @@
     }
 
     &:hover {
-      border: 1px solid var(--s-color-border-default-hover);
+      border: 1px solid var(--s-color-border-control-hover);
     }
 
     &:focus-within {

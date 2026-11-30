@@ -1,5 +1,5 @@
-export { P as Pagination } from '../../Pagination-CoW_TpLg.js';
+export { P as Pagination } from '../../Pagination-ChISGFbO.js';
 import 'react/jsx-runtime';
-import '../../Icon-93G3RH-i.js';
-import '../../Skeleton-CvObjom8.js';
+import '../../Icon-gMsUJ-p1.js';
+import '../../Skeleton-C_0g1VO9.js';
 import 'react';

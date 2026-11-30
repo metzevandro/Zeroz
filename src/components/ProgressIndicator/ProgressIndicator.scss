@@ -63,13 +63,14 @@
       align-items: center;
     }
 
-    h1 {
+    .step {
+      padding-left: 0;
       font: var(--s-typography-paragraph-regular);
       color: var(--s-color-content-default);
     }
 
     &.default span {
-      color: var(--s-color-border-default);
+      color: var(--s-color-border-control);
     }
 
     &.error span {
@@ -77,7 +78,7 @@
     }
 
     &.disable span,
-    &.disable h1 {
+    &.disable .step {
       color: var(--s-color-content-light);
     }
 

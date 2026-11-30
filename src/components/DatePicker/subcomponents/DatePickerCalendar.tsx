@@ -42,7 +42,7 @@ export function DatePickerCalendar({
   const yearRange = buildYearRange(currentRealYear);
 
   return (
-    <div className="data-picker-calendar">
+    <div className="data-picker-calendar" role="group" aria-label="Calendário">
       {/* ── Header ── */}
       <div className="data-picker-header">
         <div
@@ -55,6 +55,9 @@ export function DatePickerCalendar({
             variant="secondary"
             icon="keyboard_arrow_right"
             size="sm"
+            type="button"
+            aria-label="Selecionar mês e ano"
+            aria-expanded={isMonthYearPickerOpen}
           />
         </div>
         <div
@@ -65,6 +68,8 @@ export function DatePickerCalendar({
             size="sm"
             icon="keyboard_arrow_left"
             appearance="plain"
+            type="button"
+            aria-label="Mês anterior"
             onClick={handlePrevMonth}
           />
           <ButtonIcon
@@ -72,6 +77,8 @@ export function DatePickerCalendar({
             appearance="plain"
             size="sm"
             icon="keyboard_arrow_right"
+            type="button"
+            aria-label="Próximo mês"
             onClick={handleNextMonth}
           />
         </div>
@@ -90,6 +97,8 @@ export function DatePickerCalendar({
                 ref={(el) => {
                   monthRefs.current[index] = el;
                 }}
+                type="button"
+                aria-pressed={month === index}
                 className={`months ${month === index ? "selected" : ""}`}
                 onClick={() => handleSelectMonth(index)}
               >
@@ -104,6 +113,8 @@ export function DatePickerCalendar({
                 ref={(el) => {
                   yearRefs.current[index] = el;
                 }}
+                type="button"
+                aria-pressed={year === yearValue}
                 className={`years ${year === yearValue ? "selected" : ""}`}
                 onClick={() => handleSelectYear(yearValue)}
               >
@@ -145,10 +156,10 @@ export function DatePickerCalendar({
 
       {/* ── Footer ── */}
       <div className="data-picker-footer">
-        <Button size="sm" variant="secondary" onClick={onRevert}>
+        <Button type="button" size="sm" variant="secondary" onClick={onRevert}>
           Reset
         </Button>
-        <Button size="sm" variant="primary" onClick={onClose}>
+        <Button type="button" size="sm" variant="primary" onClick={onClose}>
           Done
         </Button>
       </div>

@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import React, { useState } from "react";
 
-import { Button, FileUploader } from '../../index'
+import { Button, FileUploader } from "../../index";
 import "../../styles.scss";
 import { Card } from "../Card";
 
@@ -289,7 +289,7 @@ export const Disabled: Story = {
     docs: {
       description: {
         story:
-          "O `Button` do Zeroz recebe `disabled` e exibe o estado visual correto. O `<input type=\"file\">` oculto também é desabilitado, impedindo qualquer abertura de seletor.",
+          'O `Button` do Zeroz recebe `disabled` e exibe o estado visual correto. O `<input type="file">` oculto também é desabilitado, impedindo qualquer abertura de seletor.',
       },
     },
   },
@@ -382,7 +382,12 @@ export const ControlledClear: Story = {
           onChange={(files) => console.log("onChange", files)}
         />
         <div>
-          <Button style={{width: 'fit-content'}} variant="secondary" size='sm' onClick={handleClear}>
+          <Button
+            style={{ width: "fit-content" }}
+            variant="secondary"
+            size="sm"
+            onClick={handleClear}
+          >
             Limpar arquivos
           </Button>
         </div>
@@ -417,7 +422,7 @@ export const OnChangeLiveLog: Story = {
         return;
       }
       const entries = Array.from(fileList).map(
-        (f) => `• ${f.name} (${(f.size / 1024).toFixed(1)} KB)`
+        (f) => `• ${f.name} (${(f.size / 1024).toFixed(1)} KB)`,
       );
       setLog([
         `onChange — ${fileList.length} arquivo(s) válido(s):`,
@@ -431,38 +436,33 @@ export const OnChangeLiveLog: Story = {
           display: "flex",
           flexDirection: "column",
           gap: "var(--s-spacing-small)",
-          width: 'fit-content'
+          width: "fit-content",
         }}
       >
         <Card>
           <Card.Content>
-              <FileUploader
-                title="Teste de validação"
-                description="Imagens, máx. 1 MB. Arquivos grandes mostram erro mas não entram no onChange."
-                buttonLabel="Selecionar arquivos"
-                typeIconButton="upload"
-                multiple
-                accept="image/*"
-                maxFileSize={1}
-                onChange={handleChange}
-              />
+            <FileUploader
+              title="Teste de validação"
+              description="Imagens, máx. 1 MB. Arquivos grandes mostram erro mas não entram no onChange."
+              buttonLabel="Selecionar arquivos"
+              typeIconButton="upload"
+              multiple
+              accept="image/*"
+              maxFileSize={1}
+              onChange={handleChange}
+            />
           </Card.Content>
         </Card>
 
         {log.length > 0 && (
           <Card>
             <Card.Header>
-                <small
-                 
-                >
-                  Payload do onChange
-                </small>
+              <small>Payload do onChange</small>
             </Card.Header>
             <Card.Content>
-              
-                {log.map((line, i) => (
-                  <small key={i}>{line}</small>
-                ))}
+              {log.map((line, i) => (
+                <small key={i}>{line}</small>
+              ))}
             </Card.Content>
           </Card>
         )}

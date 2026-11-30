@@ -1,2 +1,2 @@
-export { P as Progress } from '../../Progress-C6p1sVTR.js';
+export { P as Progress } from '../../Progress-DUBIBMUE.js';
 import 'react/jsx-runtime';

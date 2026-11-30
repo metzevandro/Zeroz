@@ -6,6 +6,7 @@
   height: min-content;
   color: var(--s-color-content-on-color);
   display: flex;
+  white-space: nowrap;
 
   &.default {
     color: var(--s-color-content-default);

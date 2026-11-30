@@ -31,8 +31,10 @@ export const HeaderProfile: React.FC<HeaderProfileProps> = ({
   children,
   avatar_src,
   letter,
-  skeleton,
+  skeleton: skeletonLegacy,
+  isSkeleton,
 }) => {
+  const skeleton = isSkeleton ?? skeletonLegacy;
   const { isOpen, dropdownRef, toggle } = useDropdownToggle();
 
   const state = isOpen ? "open" : "close";
@@ -47,8 +49,11 @@ export const HeaderProfile: React.FC<HeaderProfileProps> = ({
   return (
     <div ref={dropdownRef} className="profile-root">
       <button
+        type="button"
         className="profile"
         tabIndex={0}
+        aria-haspopup="menu"
+        aria-expanded={isOpen}
         onClick={toggle}
         disabled={skeleton}
       >
@@ -64,10 +69,10 @@ export const HeaderProfile: React.FC<HeaderProfileProps> = ({
         {skeleton ? (
           <Skeleton height="24px" width="70px" />
         ) : (
-          <h1 className="name">{name}</h1>
+          <p className="name">{name}</p>
         )}
 
-        <div className={`icon ${state}`}>
+        <div className={`icon ${state}`} aria-hidden="true">
           <Icon size="sm" icon="keyboard_arrow_down" />
         </div>
       </button>

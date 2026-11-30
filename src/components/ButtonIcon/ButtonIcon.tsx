@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import Icon from "../Icon/Icon";
 import Skeleton from "../Skeleton/Skeleton";
 import { useButtonDimensions } from "./hooks/useButtonDimensions";
@@ -51,10 +51,28 @@ const ButtonIcon: React.FC<ButtonIconProps> = ({
   icon,
   variant,
   disabled,
-  skeleton,
+  skeleton: skeletonLegacy,
+  isSkeleton,
   ...rest
 }) => {
+  const skeleton = isSkeleton ?? skeletonLegacy;
   const [buttonRef, dimensions] = useButtonDimensions();
+
+  // An icon-only button has no visible text: it MUST have an accessible name (WCAG 4.1.2).
+  const hasAccessibleName = Boolean(
+    rest["aria-label"] || rest["aria-labelledby"] || rest.title,
+  );
+  useEffect(() => {
+    if (
+      process.env.NODE_ENV !== "production" &&
+      !skeleton &&
+      !hasAccessibleName
+    ) {
+      console.warn(
+        `[ButtonIcon] The "${icon}" button has no accessible name. Add \`aria-label\`.`,
+      );
+    }
+  }, [skeleton, hasAccessibleName, icon]);
 
   return (
     <>

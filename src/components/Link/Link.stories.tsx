@@ -34,15 +34,16 @@ são repassados ao elemento subjacente via rest spread.
         `,
       },
     },
-     design: {
-       type: 'figma',
-      url: 'https://www.figma.com/design/oxLCV1zqGHyB88OG91z86s/ZeroZ-Design-System?node-id=435-10077',
+    design: {
+      type: "figma",
+      url: "https://www.figma.com/design/oxLCV1zqGHyB88OG91z86s/ZeroZ-Design-System?node-id=435-10077",
     },
   },
   argTypes: {
     href: {
       control: "text",
-      description: "URL de destino. Repassado diretamente ao atributo `href` do `<a>` nativo.",
+      description:
+        "URL de destino. Repassado diretamente ao atributo `href` do `<a>` nativo.",
       table: { type: { summary: "string" } },
     },
     target: {
@@ -110,7 +111,7 @@ export const Disabled: Story = {
  * Estado skeleton — renderiza um placeholder de carregamento.
  * Mede automaticamente o tamanho real do Link e aplica ao Skeleton.
  * Use `disabled={true}` para bloquear interações enquanto carrega.
- * Em produção, sempre combine com `onClick={(e) => e.preventDefault()}` 
+ * Em produção, sempre combine com `onClick={(e) => e.preventDefault()}`
  * para garantir o bloqueio completo da navegação.
  */
 export const Skeleton: Story = {
@@ -197,6 +198,7 @@ export const LongLabel: Story = {
   name: "Edge case — label longo",
   args: {
     href: "/relatorio",
-    children: "Baixar relatório completo de vendas do terceiro trimestre de 2025",
+    children:
+      "Baixar relatório completo de vendas do terceiro trimestre de 2025",
   },
 };

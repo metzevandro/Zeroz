@@ -238,8 +238,9 @@ export const CommonIcons: Story = {
     return (
       <div
         style={{
-          display: "flex",
-          flexWrap: "wrap",
+          display: "grid",
+          gridTemplateColumns: "repeat(auto-fill, minmax(140px, 1fr))",
+          gridAutoRows: "100px",
           gap: "var(--s-spacing-small)",
         }}
       >
@@ -250,16 +251,24 @@ export const CommonIcons: Story = {
               display: "flex",
               flexDirection: "column",
               alignItems: "center",
+              justifyContent: "center",
               gap: "var(--s-spacing-nano)",
               padding: "var(--s-spacing-x-small)",
-              minWidth: '120px',
               border:
                 "var(--s-border-width-hairline) solid var(--s-color-border-default)",
               borderRadius: "var(--s-border-radius-medium)",
+              boxSizing: "border-box",
+              overflow: "hidden",
             }}
           >
             <Icon icon={name} size="md" />
-            <small style={{ textAlign: "center", wordBreak: "break-all" }}>
+            <small
+              style={{
+                textAlign: "center",
+                wordBreak: "break-all",
+                lineHeight: 1.2,
+              }}
+            >
               {name}
             </small>
           </div>

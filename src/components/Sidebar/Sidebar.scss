@@ -50,7 +50,7 @@
       outline: var(--s-border-width-hairline) solid
         var(--s-color-border-default);
       outline-offset: -1px;
-      box-shadow: 0px 1px 2px 0px rgba(14, 21, 36, 0.06);
+      box-shadow: var(--s-shadow-action);
     }
   }
 
@@ -122,7 +122,7 @@
           var(--s-color-border-default);
         outline-offset: -1px;
 
-        box-shadow: 0px 1px 2px 0px rgba(14, 21, 36, 0.06);
+        box-shadow: var(--s-shadow-action);
 
         div:first-child {
           opacity: 1;
@@ -195,7 +195,11 @@
     z-index: 999;
     position: fixed;
     display: flex;
-    transition: 0.5s;
+    // Off-screen content must leave the tab order (WCAG 2.4.3 / 2.4.11).
+    visibility: hidden;
+    transition:
+      left 0.5s,
+      visibility 0s linear 0.5s;
   }
 
   .Sidebar.open {
@@ -229,8 +233,12 @@
   }
 
   .Sidebar-overlay.close {
-    transition: 0.3s;
+    transition:
+      opacity 0.3s,
+      visibility 0s linear 0.3s;
     opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
   }
 
   .Sidebar-overlay.open {

@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import React from "react";
 import { Tabs } from "./index";
-import  {Badge} from '../Badge/index'
+import { Badge } from "../Badge/index";
 import "../../styles.scss";
 
 const meta: Meta<typeof Tabs> = {
@@ -47,8 +47,8 @@ centralizada na área visível via scroll suave.
       },
     },
     design: {
-      type: 'figma',
-       url: 'https://www.figma.com/design/oxLCV1zqGHyB88OG91z86s/ZeroZ-Design-System?node-id=435-10080',
+      type: "figma",
+      url: "https://www.figma.com/design/oxLCV1zqGHyB88OG91z86s/ZeroZ-Design-System?node-id=435-10080",
     },
   },
   argTypes: {
@@ -75,11 +75,19 @@ type Story = StoryObj<typeof Tabs>;
 
 // ─── Helper de painel ─────────────────────────────────────────────────────────
 
-const Panel = ({ title, description }: { title: string; description?: string }) => (
+const Panel = ({
+  title,
+  description,
+}: {
+  title: string;
+  description?: string;
+}) => (
   <div style={{ padding: "var(--s-spacing-x-small) 0" }}>
     <p style={{ font: "var(--s-typography-paragraph-strong)" }}>{title}</p>
     {description && (
-      <p style={{ font: "var(--s-typography-paragraph-regular)" }}>{description}</p>
+      <p style={{ font: "var(--s-typography-paragraph-regular)" }}>
+        {description}
+      </p>
     )}
   </div>
 );
@@ -95,9 +103,33 @@ export const Default: Story = {
   render: () => (
     <Tabs
       tabs={[
-        { label: "Visão geral", content: <Panel title="Visão geral" description="Resumo consolidado das informações do registro." /> },
-        { label: "Detalhes", content: <Panel title="Detalhes" description="Informações completas e campos detalhados." /> },
-        { label: "Histórico", content: <Panel title="Histórico" description="Registro cronológico de todas as alterações." /> },
+        {
+          label: "Visão geral",
+          content: (
+            <Panel
+              title="Visão geral"
+              description="Resumo consolidado das informações do registro."
+            />
+          ),
+        },
+        {
+          label: "Detalhes",
+          content: (
+            <Panel
+              title="Detalhes"
+              description="Informações completas e campos detalhados."
+            />
+          ),
+        },
+        {
+          label: "Histórico",
+          content: (
+            <Panel
+              title="Histórico"
+              description="Registro cronológico de todas as alterações."
+            />
+          ),
+        },
       ]}
     />
   ),
@@ -115,9 +147,33 @@ export const WidthFull: Story = {
     <Tabs
       widthFull
       tabs={[
-        { label: "Visão geral", content: <Panel title="Visão geral" description="Resumo consolidado das informações do registro." /> },
-        { label: "Detalhes", content: <Panel title="Detalhes" description="Informações completas e campos detalhados." /> },
-        { label: "Histórico", content: <Panel title="Histórico" description="Registro cronológico de todas as alterações." /> },
+        {
+          label: "Visão geral",
+          content: (
+            <Panel
+              title="Visão geral"
+              description="Resumo consolidado das informações do registro."
+            />
+          ),
+        },
+        {
+          label: "Detalhes",
+          content: (
+            <Panel
+              title="Detalhes"
+              description="Informações completas e campos detalhados."
+            />
+          ),
+        },
+        {
+          label: "Histórico",
+          content: (
+            <Panel
+              title="Histórico"
+              description="Registro cronológico de todas as alterações."
+            />
+          ),
+        },
       ]}
     />
   ),
@@ -129,9 +185,17 @@ export const WidthFull: Story = {
 export const WidthComparison: Story = {
   name: "Comparativo — largura automática vs. total",
   render: () => (
-    <div style={{ display: "flex", flexDirection: "column", gap: "var(--s-spacing-large)" }}>
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        gap: "var(--s-spacing-large)",
+      }}
+    >
       <div>
-        <small style={{ display: "block", marginBottom: "var(--s-spacing-nano)" }}>
+        <small
+          style={{ display: "block", marginBottom: "var(--s-spacing-nano)" }}
+        >
           widthFull: false (padrão)
         </small>
         <Tabs
@@ -143,7 +207,9 @@ export const WidthComparison: Story = {
         />
       </div>
       <div>
-        <small style={{ display: "block", marginBottom: "var(--s-spacing-nano)" }}>
+        <small
+          style={{ display: "block", marginBottom: "var(--s-spacing-nano)" }}
+        >
           widthFull: true
         </small>
         <Tabs
@@ -171,8 +237,21 @@ export const TwoTabs: Story = {
     <Tabs
       widthFull
       tabs={[
-        { label: "Ativos", content: <Panel title="Ativos" description="Registros ativos no sistema." /> },
-        { label: "Arquivados", content: <Panel title="Arquivados" description="Registros arquivados e inativados." /> },
+        {
+          label: "Ativos",
+          content: (
+            <Panel title="Ativos" description="Registros ativos no sistema." />
+          ),
+        },
+        {
+          label: "Arquivados",
+          content: (
+            <Panel
+              title="Arquivados"
+              description="Registros arquivados e inativados."
+            />
+          ),
+        },
       ]}
     />
   ),
@@ -198,7 +277,9 @@ export const ManyTabs: Story = {
         "Suporte",
       ].map((label) => ({
         label,
-        content: <Panel title={label} description={`Conteúdo da aba ${label}.`} />,
+        content: (
+          <Panel title={label} description={`Conteúdo da aba ${label}.`} />
+        ),
       }))}
     />
   ),
@@ -218,7 +299,14 @@ export const RichContent: Story = {
         {
           label: "Resumo",
           content: (
-            <div style={{ display: "flex", flexDirection: "column", gap: "var(--s-spacing-x-small)", padding: "var(--s-spacing-x-small) 0" }}>
+            <div
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                gap: "var(--s-spacing-x-small)",
+                padding: "var(--s-spacing-x-small) 0",
+              }}
+            >
               <div style={{ display: "flex", gap: "var(--s-spacing-nano)" }}>
                 <Badge label="Ativo" type="light" variant="success" />
                 <Badge label="Pro" type="default" variant="primary" />
@@ -232,9 +320,23 @@ export const RichContent: Story = {
         {
           label: "Membros",
           content: (
-            <div style={{ display: "flex", flexDirection: "column", gap: "var(--s-spacing-x-small)", padding: "var(--s-spacing-x-small) 0" }}>
+            <div
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                gap: "var(--s-spacing-x-small)",
+                padding: "var(--s-spacing-x-small) 0",
+              }}
+            >
               {["Ana Souza", "Carlos Lima", "Jane Doe"].map((name) => (
-                <div key={name} style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                <div
+                  key={name}
+                  style={{
+                    display: "flex",
+                    justifyContent: "space-between",
+                    alignItems: "center",
+                  }}
+                >
                   <small>{name}</small>
                   <Badge label="Editor" type="light" variant="default" />
                 </div>
@@ -245,7 +347,14 @@ export const RichContent: Story = {
         {
           label: "Atividade",
           content: (
-            <div style={{ display: "flex", flexDirection: "column", gap: "var(--s-spacing-nano)", padding: "var(--s-spacing-x-small) 0" }}>
+            <div
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                gap: "var(--s-spacing-nano)",
+                padding: "var(--s-spacing-x-small) 0",
+              }}
+            >
               {[
                 "Registro atualizado por Ana Souza — hoje às 14:32",
                 "Novo membro adicionado — ontem às 09:15",
@@ -276,9 +385,24 @@ export const MobileLayout: Story = {
     <Tabs
       widthFull
       tabs={[
-        { label: "Visão geral", content: <Panel title="Visão geral" description="Resumo das informações." /> },
-        { label: "Detalhes", content: <Panel title="Detalhes" description="Informações detalhadas." /> },
-        { label: "Histórico", content: <Panel title="Histórico" description="Registro de alterações." /> },
+        {
+          label: "Visão geral",
+          content: (
+            <Panel title="Visão geral" description="Resumo das informações." />
+          ),
+        },
+        {
+          label: "Detalhes",
+          content: (
+            <Panel title="Detalhes" description="Informações detalhadas." />
+          ),
+        },
+        {
+          label: "Histórico",
+          content: (
+            <Panel title="Histórico" description="Registro de alterações." />
+          ),
+        },
       ]}
     />
   ),
@@ -295,9 +419,18 @@ export const LongLabels: Story = {
   render: () => (
     <Tabs
       tabs={[
-        { label: "Informações gerais", content: <Panel title="Informações gerais" /> },
-        { label: "Configurações avançadas", content: <Panel title="Configurações avançadas" /> },
-        { label: "Histórico de alterações", content: <Panel title="Histórico de alterações" /> },
+        {
+          label: "Informações gerais",
+          content: <Panel title="Informações gerais" />,
+        },
+        {
+          label: "Configurações avançadas",
+          content: <Panel title="Configurações avançadas" />,
+        },
+        {
+          label: "Histórico de alterações",
+          content: <Panel title="Histórico de alterações" />,
+        },
       ]}
     />
   ),
@@ -312,7 +445,15 @@ export const SingleTab: Story = {
   render: () => (
     <Tabs
       tabs={[
-        { label: "Visão geral", content: <Panel title="Visão geral" description="Apenas uma aba disponível." /> },
+        {
+          label: "Visão geral",
+          content: (
+            <Panel
+              title="Visão geral"
+              description="Apenas uma aba disponível."
+            />
+          ),
+        },
       ]}
     />
   ),

@@ -1,6 +1,7 @@
 import "./Modal.scss";
-import React from "react";
+import React, { useId } from "react";
 import ReactDOM from "react-dom";
+import { useFocusTrap } from "../../hooks/useFocusTrap";
 import { ModalProps } from "./Modal.types";
 import { ModalHeader } from "./subcomponents/ModalHeader";
 import { getModalClass } from "./utils/modal.utils";
@@ -14,8 +15,12 @@ import { getModalClass } from "./utils/modal.utils";
  * This ensures the modal works correctly inside Storybook's Docs iframe
  * and in any app context regardless of CSS stacking contexts.
  *
- * When `dismissible` is `true`, a close button appears in the header
- * and clicking the backdrop overlay also fires `hideModal`.
+ * When `dismissible` is `true`, a close button appears in the header,
+ * clicking the backdrop overlay or pressing `Esc` also fires `hideModal`.
+ *
+ * Accessibility: exposes `role="dialog"` + `aria-modal`, labelled by the title and
+ * described by the description. While open, focus moves into the dialog, stays trapped
+ * inside it, background scroll is locked and focus returns to the opener on close.
  *
  * Compose with `<ContentModal>` and `<FooterModal>` for consistent
  * internal layout.
@@ -50,15 +55,35 @@ const Modal: React.FC<ModalProps> = ({
   hideModal,
   isOpen,
   dismissible = false,
+  closeLabel = "Fechar",
 }) => {
+  const uid = useId();
+  const titleId = `${uid}-title`;
+  const descriptionId = `${uid}-description`;
+  const dialogRef = useFocusTrap<HTMLDivElement>({
+    active: isOpen,
+    onEscape: dismissible ? hideModal : undefined,
+  });
+
   const node = (
     <>
-      <div className={getModalClass("modal-root", isOpen)}>
+      <div
+        ref={dialogRef}
+        className={getModalClass("modal-root", isOpen)}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={titleId}
+        aria-describedby={descriptionId}
+        tabIndex={-1}
+      >
         <ModalHeader
           title={title}
           description={description}
           dismissible={dismissible}
           onClose={hideModal}
+          titleId={titleId}
+          descriptionId={descriptionId}
+          closeLabel={closeLabel}
         />
         {content}
         {footer}
@@ -66,6 +91,7 @@ const Modal: React.FC<ModalProps> = ({
 
       <div
         className={getModalClass("modal-ghost", isOpen)}
+        aria-hidden="true"
         onClick={dismissible ? hideModal : undefined}
       />
     </>

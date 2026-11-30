@@ -15,6 +15,15 @@ export const STATE_ICON: Record<ProgressIndicatorState, string> = {
  * Returns the inline style object for `widthFull` behaviour.
  * Returns `undefined` when `widthFull` is false to avoid setting an empty style.
  */
+/** Screen-reader text for the state icon (pt-BR). `current` is exposed via `aria-current`. */
+export const STATE_LABEL: Record<ProgressIndicatorState, string | undefined> = {
+  default: undefined,
+  current: undefined,
+  error: "Com erro",
+  completed: "Concluída",
+  disable: undefined,
+};
+
 export function getWidthStyle(
   widthFull: boolean,
 ): React.CSSProperties | undefined {

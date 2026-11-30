@@ -16,5 +16,5 @@ import { TagProps } from "./Tag.types";
  * <Tag content="React" variant="secondary" onClose={() => removeTag("React")} />
  * ```
  */
-declare function Tag({ content, variant, onClose }: TagProps): import("react/jsx-runtime").JSX.Element | null;
+declare function Tag({ content, variant, onClose, closeLabel }: TagProps): import("react/jsx-runtime").JSX.Element | null;
 export default Tag;

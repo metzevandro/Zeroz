@@ -43,4 +43,14 @@ export interface InputNumberProps {
      * When provided, the component syncs its internal state to this value.
      */
     value?: number;
+    /**
+     * Accessible label of the "minus" stepper button.
+     * @default "Diminuir"
+     */
+    decrementLabel?: string;
+    /**
+     * Accessible label of the "plus" stepper button.
+     * @default "Aumentar"
+     */
+    incrementLabel?: string;
 }

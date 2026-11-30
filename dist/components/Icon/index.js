@@ -1,2 +1,2 @@
-export { I as Icon } from '../../Icon-93G3RH-i.js';
+export { I as Icon } from '../../Icon-gMsUJ-p1.js';
 import 'react/jsx-runtime';

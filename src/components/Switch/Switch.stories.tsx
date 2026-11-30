@@ -36,10 +36,10 @@ satisfazendo o WCAG 2.1 SC 1.3.1.
         `,
       },
     },
-   design: {
-     type: 'figma',
-       url: 'https://www.figma.com/design/oxLCV1zqGHyB88OG91z86s/ZeroZ-Design-System?node-id=435-10076',
-     },
+    design: {
+      type: "figma",
+      url: "https://www.figma.com/design/oxLCV1zqGHyB88OG91z86s/ZeroZ-Design-System?node-id=435-10076",
+    },
   },
   argTypes: {
     label: {
@@ -176,7 +176,13 @@ export const NoLabel: Story = {
 export const AllStates: Story = {
   name: "Matriz — todos os estados",
   render: () => (
-    <div style={{ display: "flex", flexDirection: "column", gap: "var(--s-spacing-x-small)" }}>
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        gap: "var(--s-spacing-x-small)",
+      }}
+    >
       <Switch label="Desligado (padrão)" modelValue={false} />
       <Switch label="Ligado" modelValue={true} />
       <Switch label="Desabilitado (desligado)" disabled />
@@ -196,9 +202,17 @@ export const Controlled: Story = {
   render: () => {
     const [on, setOn] = useState(false);
     return (
-      <div style={{ display: "flex", flexDirection: "column", gap: "var(--s-spacing-nano)" }}>
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          gap: "var(--s-spacing-nano)",
+        }}
+      >
         <Switch label="Modo escuro" modelValue={on} onUpdate={setOn} />
-        <small>Valor atual: <strong>{on ? "ligado" : "desligado"}</strong></small>
+        <small>
+          Valor atual: <strong>{on ? "ligado" : "desligado"}</strong>
+        </small>
       </div>
     );
   },
@@ -225,7 +239,14 @@ export const SettingsPanel: Story = {
       setSettings((prev) => ({ ...prev, [key]: !prev[key] }));
 
     return (
-      <div style={{ display: "flex", flexDirection: "column", gap: "var(--s-spacing-x-small)", minWidth: "260px" }}>
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          gap: "var(--s-spacing-x-small)",
+          minWidth: "260px",
+        }}
+      >
         <Switch
           label="Notificações por e-mail"
           modelValue={settings.notificacoes}
@@ -266,14 +287,23 @@ export const FeatureFlag: Story = {
           justifyContent: "space-between",
           alignItems: "center",
           padding: "var(--s-spacing-x-small) var(--s-spacing-small)",
-          border: "var(--s-border-width-hairline) solid var(--s-color-border-default)",
+          border:
+            "var(--s-border-width-hairline) solid var(--s-color-border-default)",
           borderRadius: "var(--s-border-radius-medium)",
           background: "var(--s-color-fill-default)",
           width: "320px",
         }}
       >
-        <div style={{ display: "flex", flexDirection: "column", gap: "var(--s-spacing-nano)" }}>
-          <small><strong>Novo painel de relatórios</strong></small>
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            gap: "var(--s-spacing-nano)",
+          }}
+        >
+          <small>
+            <strong>Novo painel de relatórios</strong>
+          </small>
           <small>Acesso antecipado à nova experiência</small>
         </div>
         <Switch modelValue={enabled} onUpdate={setEnabled} />

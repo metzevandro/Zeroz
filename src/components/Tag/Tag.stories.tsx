@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react";
 import React, { useState } from "react";
 import Tag from "./Tag";
 import "../../styles.scss";
-import {Button} from '../Button/index'
+import { Button } from "../Button/index";
 
 // ─── Meta ─────────────────────────────────────────────────────────────────────
 
@@ -176,11 +176,7 @@ export const LongContent: Story = {
   name: "Long content (max-width edge case)",
   render: () => (
     <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
-      <Tag
-        content="Texto curto"
-        variant="primary"
-        onClose={() => {}}
-      />
+      <Tag content="Texto curto" variant="primary" onClose={() => {}} />
       <Tag
         content="Texto médio para validar"
         variant="secondary"
@@ -233,7 +229,7 @@ export const DismissAnimation: Story = {
             />
           ) : (
             <Button
-              style={{width: 'fit-content'}}
+              style={{ width: "fit-content" }}
               size="sm"
               variant="secondary"
               onClick={() => {

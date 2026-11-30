@@ -21,6 +21,13 @@ export interface AvatarProps {
      * Useful for async states while user data is being fetched.
      */
     skeleton?: boolean;
+    /** Preferred alias of `skeleton`. Takes precedence when both are set. @default false */
+    isSkeleton?: boolean;
+    /**
+     * Accessible description of the avatar (e.g. the person's name).
+     * Leave empty when the name is already rendered next to it (decorative).
+     */
+    alt?: string;
     /**
      * Name or text used to generate the avatar initials.
      * - Full name (e.g. "John Smith") → displays "JS"

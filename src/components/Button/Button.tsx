@@ -116,11 +116,12 @@ const ButtonComponent = forwardRef<HTMLButtonElement, ButtonProps>(
         }}
         className={buttonClassName}
         disabled={disabled || isLoading}
-        aria-label={ariaLabel}
+        // A native `aria-label` passed through props must not be overwritten by the legacy `ariaLabel`.
+        aria-label={ariaLabel ?? rest["aria-label"]}
         aria-busy={isLoading}
         aria-disabled={disabled}
       >
-        {isLoading && <Loading variant="default" />}
+        {isLoading && <Loading variant="default" decorative />}
         {icon && <Icon icon={icon} size="sm" />}
         {children}
       </button>

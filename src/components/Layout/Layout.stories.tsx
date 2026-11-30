@@ -36,9 +36,9 @@ Em telas \`≤ 768px\` todas as colunas colapsam para \`width: 100%\` (empilhada
       },
     },
     design: {
-     type: 'figma',
-      url: 'https://www.figma.com/design/oxLCV1zqGHyB88OG91z86s/ZeroZ-Design-System?node-id=2416-4556',
-     },
+      type: "figma",
+      url: "https://www.figma.com/design/oxLCV1zqGHyB88OG91z86s/ZeroZ-Design-System?node-id=2416-4556",
+    },
   },
   argTypes: {
     columns: {
@@ -51,11 +51,16 @@ Em telas \`≤ 768px\` todas as colunas colapsam para \`width: 100%\` (empilhada
       ] satisfies LayoutColumns[],
       description:
         "Variant de colunas. Mapeia cada filho para uma classe `col-X` do grid de 12 colunas.",
-      table: { type: { summary: '"1" | "2 - Symmetric" | "2 - Asymmetric" | "3 - Symmetric"' } },
+      table: {
+        type: {
+          summary: '"1" | "2 - Symmetric" | "2 - Asymmetric" | "3 - Symmetric"',
+        },
+      },
     },
     children: {
       control: false,
-      description: "Conteúdo de cada slot. O número de filhos deve corresponder ao número de colunas.",
+      description:
+        "Conteúdo de cada slot. O número de filhos deve corresponder ao número de colunas.",
       table: { type: { summary: "React.ReactNode" } },
     },
   },
@@ -189,7 +194,13 @@ export const ThreeSymmetric: Story = {
 export const MultipleRows: Story = {
   name: "Múltiplas linhas (row break)",
   render: () => (
-    <div style={{ display: "flex", flexDirection: "column", gap: "var(--s-spacing-x-small)" }}>
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        gap: "var(--s-spacing-x-small)",
+      }}
+    >
       <Layout columns="3 - Symmetric">
         <Slot col="col-4" />
         <Slot col="col-4" />
@@ -208,22 +219,38 @@ export const MultipleRows: Story = {
 
 // ─── 4. Matriz completa ───────────────────────────────────────────────────────
 
-const variantConfig: { columns: LayoutColumns; slots: { label: string; col: string }[] }[] = [
+const variantConfig: {
+  columns: LayoutColumns;
+  slots: { label: string; col: string }[];
+}[] = [
   {
     columns: "1",
-    slots: [{ label: "Conteúdo", col: "col-12" }, { label: "Conteúdo", col: "col-12" }],
+    slots: [
+      { label: "Conteúdo", col: "col-12" },
+      { label: "Conteúdo", col: "col-12" },
+    ],
   },
   {
     columns: "2 - Symmetric",
-    slots: [{ label: "Esquerda", col: "col-6" }, { label: "Direita", col: "col-6" }],
+    slots: [
+      { label: "Esquerda", col: "col-6" },
+      { label: "Direita", col: "col-6" },
+    ],
   },
   {
     columns: "2 - Asymmetric",
-    slots: [{ label: "Principal", col: "col-8" }, { label: "Sidebar", col: "col-4" }],
+    slots: [
+      { label: "Principal", col: "col-8" },
+      { label: "Sidebar", col: "col-4" },
+    ],
   },
   {
     columns: "3 - Symmetric",
-    slots: [{ label: "A", col: "col-4" }, { label: "B", col: "col-4" }, { label: "C", col: "col-4" }],
+    slots: [
+      { label: "A", col: "col-4" },
+      { label: "B", col: "col-4" },
+      { label: "C", col: "col-4" },
+    ],
   },
 ];
 
@@ -235,7 +262,14 @@ const VariantRow = ({
   slots: { label: string; col: string }[];
 }) => (
   <div>
-    <p style={{ fontFamily: "monospace", fontSize: "12px", marginBottom: "var(--s-spacing-nano)", color: "var(--s-color-content-default)" }}>
+    <p
+      style={{
+        fontFamily: "monospace",
+        fontSize: "12px",
+        marginBottom: "var(--s-spacing-nano)",
+        color: "var(--s-color-content-default)",
+      }}
+    >
       columns="{columns}"
     </p>
     <Layout columns={columns}>
@@ -253,7 +287,13 @@ const VariantRow = ({
 export const AllVariants: Story = {
   name: "Matriz — todas as variantes",
   render: () => (
-    <div style={{ display: "flex", flexDirection: "column", gap: "var(--s-spacing-large)" }}>
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        gap: "var(--s-spacing-large)",
+      }}
+    >
       {variantConfig.map((v) => (
         <VariantRow key={v.columns} columns={v.columns} slots={v.slots} />
       ))}
@@ -273,7 +313,13 @@ export const MobileCollapse: Story = {
     viewport: { value: "mobile5", isRotated: false },
   },
   render: () => (
-    <div style={{ display: "flex", flexDirection: "column", gap: "var(--s-spacing-x-small)" }}>
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        gap: "var(--s-spacing-x-small)",
+      }}
+    >
       <Layout columns="3 - Symmetric">
         <Slot col="col-4 → col-12 no mobile" />
         <Slot col="col-4 → col-12 no mobile" />
@@ -296,13 +342,14 @@ export const SettingsPage: Story = {
       <div
         style={{
           background: "var(--s-color-fill-default)",
-          border: "var(--s-border-width-hairline) solid var(--s-color-border-default)",
+          border:
+            "var(--s-border-width-hairline) solid var(--s-color-border-default)",
           borderRadius: "var(--s-border-radius-medium)",
           padding: "var(--s-spacing-small)",
           display: "flex",
           flexDirection: "column",
-          gap: "var(--s-spacing-nano)",              height: '100%'
-
+          gap: "var(--s-spacing-nano)",
+          height: "100%",
         }}
       >
         {["Perfil", "Segurança", "Faturamento", "Notificações"].map((item) => (
@@ -311,11 +358,21 @@ export const SettingsPage: Story = {
             style={{
               padding: "var(--s-spacing-xx-small) var(--s-spacing-x-small)",
               borderRadius: "var(--s-border-radius-small)",
-              background: item === "Perfil" ? "var(--s-color-fill-highlight-light)" : "transparent",
+              background:
+                item === "Perfil"
+                  ? "var(--s-color-fill-highlight-light)"
+                  : "transparent",
               cursor: "pointer",
             }}
           >
-            <small style={{ color: item === "Perfil" ? "var(--s-color-content-highlight)" : "var(--s-color-content-default)" }}>
+            <small
+              style={{
+                color:
+                  item === "Perfil"
+                    ? "var(--s-color-content-highlight)"
+                    : "var(--s-color-content-default)",
+              }}
+            >
               {item}
             </small>
           </div>
@@ -324,7 +381,8 @@ export const SettingsPage: Story = {
       <div
         style={{
           background: "var(--s-color-fill-default)",
-          border: "var(--s-border-width-hairline) solid var(--s-color-border-default)",
+          border:
+            "var(--s-border-width-hairline) solid var(--s-color-border-default)",
           borderRadius: "var(--s-border-radius-medium)",
           padding: "var(--s-spacing-medium)",
           display: "flex",
@@ -332,7 +390,9 @@ export const SettingsPage: Story = {
           gap: "var(--s-spacing-small)",
         }}
       >
-        <p style={{ font: "var(--s-typography-paragraph-strong)" }}>Informações do perfil</p>
+        <p style={{ font: "var(--s-typography-paragraph-strong)" }}>
+          Informações do perfil
+        </p>
         <Slot col="campo de formulário" />
         <Slot col="campo de formulário" />
       </div>
@@ -347,7 +407,13 @@ export const SettingsPage: Story = {
 export const DashboardGrid: Story = {
   name: "Contexto real — dashboard com métricas",
   render: () => (
-    <div style={{ display: "flex", flexDirection: "column", gap: "var(--s-spacing-x-small)" }}>
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        gap: "var(--s-spacing-x-small)",
+      }}
+    >
       <Layout columns="3 - Symmetric">
         {[
           { label: "Receita", value: "R$ 48.290", badge: "+12,4%" },
@@ -358,7 +424,8 @@ export const DashboardGrid: Story = {
             key={label}
             style={{
               background: "var(--s-color-fill-default)",
-              border: "var(--s-border-width-hairline) solid var(--s-color-border-default)",
+              border:
+                "var(--s-border-width-hairline) solid var(--s-color-border-default)",
               borderRadius: "var(--s-border-radius-medium)",
               padding: "var(--s-spacing-small)",
               display: "flex",
@@ -367,8 +434,17 @@ export const DashboardGrid: Story = {
             }}
           >
             <small>{label}</small>
-            <p style={{ font: "var(--s-typography-paragraph-strong)", fontSize: "24px" }}>{value}</p>
-            <small style={{ color: "var(--s-color-content-success)" }}>{badge}</small>
+            <p
+              style={{
+                font: "var(--s-typography-paragraph-strong)",
+                fontSize: "24px",
+              }}
+            >
+              {value}
+            </p>
+            <small style={{ color: "var(--s-color-content-success)" }}>
+              {badge}
+            </small>
           </div>
         ))}
       </Layout>

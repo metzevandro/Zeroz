@@ -44,6 +44,7 @@ const Switch: React.FC<SwitchProps> = ({
     <label className={getSwitchClassList(disabled, noEvents)} htmlFor={uid}>
       <input
         type="checkbox"
+        role="switch"
         id={uid}
         value={value}
         name={name}

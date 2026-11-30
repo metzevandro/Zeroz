@@ -1,8 +1,8 @@
 'use strict';
 
-var Image = require('../../Image-Dy1RKLhe.js');
+var Image = require('../../Image-BvpB8yR0.js');
 require('react/jsx-runtime');
-require('../../Skeleton-CzoMYdQv.js');
+require('../../Skeleton-B2099eCz.js');
 
 
 

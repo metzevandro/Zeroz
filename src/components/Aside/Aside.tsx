@@ -1,4 +1,5 @@
 import React from "react";
+import { useFocusTrap } from "../../hooks/useFocusTrap";
 import ButtonIcon from "../ButtonIcon/ButtonIcon";
 import { AsideProps } from "./Aside.types";
 import "./Aside.scss";
@@ -7,12 +8,14 @@ interface AsideHeaderProps {
   title: string;
   description?: string;
   onClose: () => void;
+  closeLabel: string;
 }
 
 const AsideHeader: React.FC<AsideHeaderProps> = ({
   title,
   description,
   onClose,
+  closeLabel,
 }) => (
   <div className="aside-header">
     <div className="aside-title">
@@ -23,7 +26,8 @@ const AsideHeader: React.FC<AsideHeaderProps> = ({
         icon="close"
         size="md"
         onClick={onClose}
-        aria-label="Close panel"
+        type="button"
+        aria-label={closeLabel}
       />
     </div>
     {description && <p className="aside-description">{description}</p>}
@@ -39,7 +43,14 @@ const Aside: React.FC<AsideProps> = ({
   toggleAside,
   content,
   footer,
+  closeLabel = "Fechar painel",
 }) => {
+  // Focus trap, Esc to close, scroll lock and focus return while the panel is open.
+  const panelRef = useFocusTrap<HTMLDivElement>({
+    active: isOpen,
+    onEscape: toggleAside,
+  });
+
   return (
     <>
       <div
@@ -48,16 +59,19 @@ const Aside: React.FC<AsideProps> = ({
         aria-hidden="true"
       />
       <div
+        ref={panelRef}
         className={`aside-root ${isOpen ? "open" : ""}`}
         role="dialog"
         aria-modal="true"
         aria-label={title}
+        tabIndex={-1}
       >
         <div className="aside">
           <AsideHeader
             title={title}
             description={description}
             onClose={toggleAside}
+            closeLabel={closeLabel}
           />
           <div className="aside-children">{content}</div>
           {footer && <div className="aside-footer">{footer}</div>}

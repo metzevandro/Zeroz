@@ -51,9 +51,9 @@ const q = params.get("q") ?? "";
       },
     },
     design: {
-      type: 'figma',
-      url: 'https://www.figma.com/design/oxLCV1zqGHyB88OG91z86s/ZeroZ-Design-System?node-id=435-10074',
-     },
+      type: "figma",
+      url: "https://www.figma.com/design/oxLCV1zqGHyB88OG91z86s/ZeroZ-Design-System?node-id=435-10074",
+    },
   },
   argTypes: {
     placeholder: {
@@ -156,7 +156,13 @@ export const EnterTrigger: Story = {
     const [lastSearch, setLastSearch] = useState("");
     const [count, setCount] = useState(0);
     return (
-      <div style={{ display: "flex", flexDirection: "column", gap: "var(--s-spacing-x-small)" }}>
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          gap: "var(--s-spacing-x-small)",
+        }}
+      >
         <InputSearch
           placeholder="Digite e pressione Enter..."
           onChange={(val) => {
@@ -164,8 +170,12 @@ export const EnterTrigger: Story = {
             setCount((c) => c + 1);
           }}
         />
-        <small>Buscas realizadas: <strong>{count}</strong></small>
-        <small>Último termo: <strong>{lastSearch || "—"}</strong></small>
+        <small>
+          Buscas realizadas: <strong>{count}</strong>
+        </small>
+        <small>
+          Último termo: <strong>{lastSearch || "—"}</strong>
+        </small>
       </div>
     );
   },
@@ -182,25 +192,44 @@ export const LocalFilter: Story = {
   name: "Padrão — filtragem local (Enter)",
   render: () => {
     const items = [
-      "Abacaxi", "Banana", "Cereja", "Damasco",
-      "Framboesa", "Goiaba", "Laranja", "Manga",
-      "Pêssego", "Uva",
+      "Abacaxi",
+      "Banana",
+      "Cereja",
+      "Damasco",
+      "Framboesa",
+      "Goiaba",
+      "Laranja",
+      "Manga",
+      "Pêssego",
+      "Uva",
     ];
     const [filter, setFilter] = useState("");
     const filtered = items.filter((i) =>
       i.toLowerCase().includes(filter.toLowerCase()),
     );
     return (
-      <div style={{ display: "flex", flexDirection: "column", gap: "var(--s-spacing-x-small)" }}>
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          gap: "var(--s-spacing-x-small)",
+        }}
+      >
         <InputSearch
           placeholder="Buscar frutas... (Enter)"
           onChange={setFilter}
         />
         <ul style={{ paddingLeft: "var(--s-spacing-medium)" }}>
           {filtered.length > 0 ? (
-            filtered.map((item) => <li key={item}><small>{item}</small></li>)
+            filtered.map((item) => (
+              <li key={item}>
+                <small>{item}</small>
+              </li>
+            ))
           ) : (
-            <li><small>Nenhum resultado</small></li>
+            <li>
+              <small>Nenhum resultado</small>
+            </li>
           )}
         </ul>
       </div>
@@ -220,13 +249,21 @@ export const InitializedFromUrl: Story = {
   render: () => {
     const [query, setQuery] = useState("react");
     return (
-      <div style={{ display: "flex", flexDirection: "column", gap: "var(--s-spacing-x-small)" }}>
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          gap: "var(--s-spacing-x-small)",
+        }}
+      >
         <InputSearch
           placeholder="Buscar..."
           value={query}
           onChange={setQuery}
         />
-        <small>URL seria: <code>?q={query || ""}</code></small>
+        <small>
+          URL seria: <code>?q={query || ""}</code>
+        </small>
       </div>
     );
   },
@@ -254,12 +291,25 @@ export const UserTableFilter: Story = {
       u.name.toLowerCase().includes(filter.toLowerCase()),
     );
     return (
-      <div style={{ display: "flex", flexDirection: "column", gap: "var(--s-spacing-x-small)", width: "400px" }}>
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          gap: "var(--s-spacing-x-small)",
+          width: "400px",
+        }}
+      >
         <InputSearch
           placeholder="Buscar usuário... (Enter)"
           onChange={setFilter}
         />
-        <div style={{ border: "var(--s-border-width-hairline) solid var(--s-color-border-default)", borderRadius: "var(--s-border-radius-medium)" }}>
+        <div
+          style={{
+            border:
+              "var(--s-border-width-hairline) solid var(--s-color-border-default)",
+            borderRadius: "var(--s-border-radius-medium)",
+          }}
+        >
           {filtered.length > 0 ? (
             filtered.map(({ name, role }, i) => (
               <div
@@ -268,9 +318,10 @@ export const UserTableFilter: Story = {
                   display: "flex",
                   justifyContent: "space-between",
                   padding: "var(--s-spacing-x-small) var(--s-spacing-small)",
-                  borderBottom: i < filtered.length - 1
-                    ? "var(--s-border-width-hairline) solid var(--s-color-border-default)"
-                    : "none",
+                  borderBottom:
+                    i < filtered.length - 1
+                      ? "var(--s-border-width-hairline) solid var(--s-color-border-default)"
+                      : "none",
                 }}
               >
                 <small>{name}</small>
@@ -278,7 +329,9 @@ export const UserTableFilter: Story = {
               </div>
             ))
           ) : (
-            <div style={{ padding: "var(--s-spacing-small)", textAlign: "center" }}>
+            <div
+              style={{ padding: "var(--s-spacing-small)", textAlign: "center" }}
+            >
               <small>Nenhum usuário encontrado</small>
             </div>
           )}

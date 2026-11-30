@@ -18,7 +18,7 @@
     justify-content: space-between;
     width: 100%;
     color: var(--s-color-content-default);
-    box-shadow: 0px 1px 2px 0px rgba(14, 21, 36, 0.06);
+    box-shadow: var(--s-shadow-action);
 
     &.disabled {
       border-color: var(--s-color-border-default);
@@ -49,12 +49,12 @@
     }
 
     .add:hover ~ input {
-      border-right: var(--s-color-border-default-hover)
+      border-right: var(--s-color-border-control-hover)
         var(--s-border-width-hairline) solid;
     }
 
     .subtract:hover ~ input {
-      border-left: var(--s-color-border-default-hover)
+      border-left: var(--s-color-border-control-hover)
         var(--s-border-width-hairline) solid;
     }
 
@@ -67,7 +67,7 @@
       border-radius: 0 var(--s-border-radius-medium)
         var(--s-border-radius-medium) 0;
       z-index: 2;
-      border: 1px solid var(--s-color-border-default);
+      border: 1px solid var(--s-color-border-control);
       border-left: none;
 
       &:active {
@@ -78,7 +78,7 @@
       }
 
       &:hover {
-        border: 1px solid var(--s-color-border-default-hover);
+        border: 1px solid var(--s-color-border-control-hover);
         border-left: none;
       }
     }
@@ -93,7 +93,7 @@
       z-index: 2;
       border-radius: var(--s-border-radius-medium) 0 0
         var(--s-border-radius-medium);
-      border: 1px solid var(--s-color-border-default);
+      border: 1px solid var(--s-color-border-control);
       border-right: none;
 
       &:active {
@@ -104,7 +104,7 @@
       }
 
       &:hover {
-        border: 1px solid var(--s-color-border-default-hover);
+        border: 1px solid var(--s-color-border-control-hover);
         border-right: none;
       }
     }
@@ -132,7 +132,7 @@
         cursor: auto;
 
         &:hover {
-          border-color: var(--s-color-border-default);
+          border-color: var(--s-color-border-control);
         }
       }
     }
@@ -154,11 +154,11 @@
       font: var(--s-typography-paragraph-regular);
       width: 100%;
       padding: var(--s-spacing-xx-small);
-      border: 1px solid var(--s-color-border-default);
+      border: 1px solid var(--s-color-border-control);
       background-color: var(--s-color-fill-default);
 
       &:hover {
-        border-color: var(--s-color-border-default-hover);
+        border-color: var(--s-color-border-control-hover);
       }
 
       &:focus-visible {

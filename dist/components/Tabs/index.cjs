@@ -1,6 +1,6 @@
 'use strict';
 
-var Tabs = require('../../Tabs-DoI-MzVJ.js');
+var Tabs = require('../../Tabs-CzSQnQTQ.js');
 require('react/jsx-runtime');
 require('react');
 

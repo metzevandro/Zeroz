@@ -30,8 +30,10 @@ function DatePicker({
   onChange,
   label,
   disabled = false,
-  skeleton = false,
+  skeleton: skeletonLegacy = false,
+  isSkeleton,
 }: DatePickerProps) {
+  const skeleton = isSkeleton ?? skeletonLegacy;
   const [selectedDate, setSelectedDate] = useState<Date | null>(new Date());
   const [isCalendarOpen, setIsCalendarOpen] = useState(false);
   const [isMobileScreen, setIsMobileScreen] = useState(false);
@@ -74,7 +76,13 @@ function DatePicker({
   };
 
   return (
-    <div style={{ display: "flex", flexDirection: "column" }}>
+    <div
+      style={{ display: "flex", flexDirection: "column" }}
+      onKeyDown={(event) => {
+        // Esc closes the calendar without losing the user's place (WCAG 2.1.1).
+        if (event.key === "Escape" && isCalendarOpen) setIsCalendarOpen(false);
+      }}
+    >
       <Input
         label={label}
         onClick={() => setIsCalendarOpen((prev) => !prev)}
@@ -84,6 +92,8 @@ function DatePicker({
         onChange={handleInputChange}
         onKeyDown={handleKeyDown}
         icon="calendar_month"
+        aria-haspopup="dialog"
+        aria-expanded={isCalendarOpen}
         fillIcon
         disabled={disabled}
         skeleton={skeleton}
@@ -103,7 +113,11 @@ function DatePicker({
       {isMobileScreen && (
         <>
           {isCalendarOpen && (
-            <div className="data-picker-modal-overlay" onClick={handleCloseModal} />
+            <div
+              className="data-picker-modal-overlay"
+              aria-hidden="true"
+              onClick={handleCloseModal}
+            />
           )}
           <div className={`data-picker-modal ${isCalendarOpen ? "open" : ""}`}>
             <div className="data-picker-modal-content">

@@ -22,7 +22,7 @@ const ANIMATION_DURATION = 200;
  * <Tag content="React" variant="secondary" onClose={() => removeTag("React")} />
  * ```
  */
-function Tag({ content, variant, onClose }: TagProps) {
+function Tag({ content, variant, onClose, closeLabel }: TagProps) {
   const { isDismissed, isClosing, handleClose } = useTagDismiss({
     animationDuration: ANIMATION_DURATION,
     onClose,
@@ -43,6 +43,8 @@ function Tag({ content, variant, onClose }: TagProps) {
             appearance="plain"
             size="sm"
             icon="close"
+            type="button"
+            aria-label={closeLabel ?? `Remover ${content}`}
             variant={variant === "secondary" ? "primary" : "on-color"}
             onClick={handleClose}
           />

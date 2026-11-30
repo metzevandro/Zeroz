@@ -1,4 +1,4 @@
-export { A as Avatar } from '../../Avatar-DF79Ko41.js';
+export { A as Avatar } from '../../Avatar-CQtUHHuO.js';
 import 'react/jsx-runtime';
-import '../../Skeleton-CvObjom8.js';
-import '../../Icon-93G3RH-i.js';
+import '../../Skeleton-C_0g1VO9.js';
+import '../../Icon-gMsUJ-p1.js';

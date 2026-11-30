@@ -20,4 +20,10 @@ export interface ProgressProps {
    * @default false
    */
   indeterminate?: boolean;
+
+  /**
+   * Accessible name of the progress bar (what is progressing).
+   * @default "Progresso"
+   */
+  label?: string;
 }

@@ -5,7 +5,7 @@ import { getDividerStyle } from "../utils/descriptionList.utils";
 /**
  * Renders a single label/value row within a `DescriptionList`.
  * Applies a bottom divider when `hasDivider` is true.
- * 
+ *
  * @param title - The label displayed on the leading side
  * @param description - The value or content. Can be string, number, or React component.
  *                      Defaults to "—" if omitted.

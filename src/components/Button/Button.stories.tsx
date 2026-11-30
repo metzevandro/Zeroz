@@ -1,6 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { Button } from "./index";
-import { Modal, FooterModal, ContentModal } from "../Modal/index.ts";
 import "../../styles.scss";
 
 const meta: Meta<typeof Button> = {
@@ -426,51 +425,6 @@ export const PrimarySecondaryPair: Story = {
         <Button variant="secondary">Cancelar</Button>
       </div>
     </div>
-  ),
-};
-
-/**
- * Rodapé de modal com ação de confirmação e cancelamento.
- * Demonstra o uso do Button em composição com outros elementos.
- */
-export const ModalFooter: Story = {
-  name: "Contexto real — rodapé de modal",
-  parameters: {
-    layout: "fullscreen",
-  },
-  decorators: [
-    (Story) => (
-      <div
-        style={{
-          height: "400px",
-        }}
-      >
-        <Story />
-      </div>
-    ),
-  ],
-  render: () => (
-    <Modal
-      hideModal={() => {}}
-      isOpen
-      dismissible={true}
-      footer={
-        <FooterModal>
-          <div
-            style={{
-              width: "fit-content",
-              display: "flex",
-              gap: "var(--s-spacing-xx-small)",
-            }}
-          >
-            <Button variant="warning">Excluir</Button>
-            <Button variant="secondary">Cancelar</Button>
-          </div>
-        </FooterModal>
-      }
-      title="Excluir registro"
-      description="Esta ação não pode ser desfeita. Tem certeza que deseja continuar?"
-    />
   ),
 };
 

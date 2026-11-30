@@ -58,6 +58,7 @@ const Notification: React.FC<NotificationProps> = ({
   buttonLabel,
   onClickButton,
   onClose,
+  closeLabel = "Fechar notificação",
 }) => {
   if (type === "inline" && !isOpen) return null;
 
@@ -72,6 +73,8 @@ const Notification: React.FC<NotificationProps> = ({
   return (
     <div
       className={getNotificationClass(variant, type, dismissible, isExiting)}
+      // `warning` is urgent (assertive); other variants are announced politely (WCAG 4.1.3).
+      role={variant === "warning" ? "alert" : "status"}
     >
       <div className={`notification-title ${variant}`}>
         <Icon icon={icon} size="md" />
@@ -83,6 +86,8 @@ const Notification: React.FC<NotificationProps> = ({
             icon="close"
             appearance="plain"
             onClick={onClose}
+            type="button"
+            aria-label={closeLabel}
           />
         )}
       </div>
@@ -94,6 +99,7 @@ const Notification: React.FC<NotificationProps> = ({
             <div className="notification-with-action">
               <Button
                 size="md"
+                type="button"
                 variant={variant}
                 disabled={disableButton}
                 onClick={onClickButton}

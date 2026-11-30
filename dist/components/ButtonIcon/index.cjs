@@ -1,10 +1,10 @@
 'use strict';
 
-var ButtonIcon = require('../../ButtonIcon-D_zBPQVl.js');
+var ButtonIcon = require('../../ButtonIcon-CyPj3C8m.js');
 require('react/jsx-runtime');
-require('../../Icon-BUoiqqF-.js');
-require('../../Skeleton-CzoMYdQv.js');
 require('react');
+require('../../Icon-BuZbM9KD.js');
+require('../../Skeleton-B2099eCz.js');
 
 
 

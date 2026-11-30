@@ -28,24 +28,31 @@ const Header: React.FC<HeaderProps> = ({
   children,
   onClick,
   breadcrumb,
-  skeleton,
-}) => (
-  <header className="header-root">
-    <div>
-      <div className="header-action">
-        <ButtonIcon
-          variant="primary"
-          appearance="plain"
-          size="md"
-          icon="menu"
-          onClick={onClick}
-          skeleton={skeleton}
-        />
+  skeleton: skeletonLegacy,
+  isSkeleton,
+  menuLabel = "Abrir menu",
+}) => {
+  const skeleton = isSkeleton ?? skeletonLegacy;
+  return (
+    <header className="header-root">
+      <div>
+        <div className="header-action">
+          <ButtonIcon
+            variant="primary"
+            appearance="plain"
+            size="md"
+            icon="menu"
+            type="button"
+            aria-label={menuLabel}
+            onClick={onClick}
+            isSkeleton={skeleton}
+          />
+        </div>
+        <div className="header-breadcrumb">{breadcrumb}</div>
       </div>
-      <div className="header-breadcrumb">{breadcrumb}</div>
-    </div>
-    {children}
-  </header>
-);
+      {children}
+    </header>
+  );
+};
 
 export default Header;

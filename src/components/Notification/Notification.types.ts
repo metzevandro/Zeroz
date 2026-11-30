@@ -28,6 +28,11 @@ export interface NotificationProps {
   buttonLabel?: string;
   onClickButton?: () => void;
   onClose?: () => void;
+  /**
+   * Accessible label of the close button (only rendered when `dismissible`).
+   * @default "Fechar notificação"
+   */
+  closeLabel?: string;
 }
 
 export interface NotificationEntry extends Omit<

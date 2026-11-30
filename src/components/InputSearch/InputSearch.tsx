@@ -50,6 +50,7 @@ const InputSearch: React.FC<InputSearchProps> = ({
   debounceMs = 300,
   value,
   isSkeleton,
+  clearLabel = "Limpar busca",
   ...rest
 }) => {
   const { ref: containerRef, dimensions } =
@@ -83,6 +84,8 @@ const InputSearch: React.FC<InputSearchProps> = ({
         <Icon size="md" icon="search" />
         <input
           {...rest}
+          // The icon is decorative and a placeholder is not a label: always provide a name.
+          aria-label={rest["aria-label"] ?? placeholder ?? "Buscar"}
           ref={inputRef}
           type="text"
           size={1000}
@@ -93,17 +96,18 @@ const InputSearch: React.FC<InputSearchProps> = ({
           onBlur={handleBlur}
         />
         {inputValue && (
-          <button
-            className="input-search-button-close visible"
-            onClick={handleClear}
-          >
+          // Was a <button> wrapping another <button> (invalid and unnamed).
+          <span className="input-search-button-close visible">
             <ButtonIcon
+              type="button"
               variant="primary"
               icon="close"
               appearance="plain"
               size="sm"
+              onClick={handleClear}
+              aria-label={clearLabel}
             />
-          </button>
+          </span>
         )}
       </div>
     </div>

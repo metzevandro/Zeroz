@@ -33,10 +33,10 @@ o foco ao \`<textarea>\` interno ao receber \`Enter\` ou \`Space\`.
         `,
       },
     },
-     design: {
-       type: 'figma',
-      url: 'https://www.figma.com/design/oxLCV1zqGHyB88OG91z86s/ZeroZ-Design-System?node-id=435-10072',
-     },
+    design: {
+      type: "figma",
+      url: "https://www.figma.com/design/oxLCV1zqGHyB88OG91z86s/ZeroZ-Design-System?node-id=435-10072",
+    },
   },
   argTypes: {
     label: {
@@ -168,7 +168,13 @@ export const Controlled: Story = {
     const [text, setText] = useState("Valor inicial");
     const limit = 200;
     return (
-      <div style={{ display: "flex", flexDirection: "column", gap: "var(--s-spacing-nano)" }}>
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          gap: "var(--s-spacing-nano)",
+        }}
+      >
         <TextArea
           {...args}
           value={text}
@@ -224,7 +230,14 @@ export const ReviewForm: Story = {
     const minLength = 20;
 
     return (
-      <div style={{ display: "flex", flexDirection: "column", gap: "var(--s-spacing-x-small)", maxWidth: "480px" }}>
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          gap: "var(--s-spacing-x-small)",
+          maxWidth: "480px",
+        }}
+      >
         <TextArea
           label="Sua avaliação"
           placeholder="Descreva sua experiência em pelo menos 20 caracteres..."
@@ -235,11 +248,21 @@ export const ReviewForm: Story = {
             if (e.target.value.length <= limit) setText(e.target.value);
             if (error && e.target.value.length >= minLength) setError(false);
           }}
-          onBlur={() => setError(text.trim().length < minLength && text.length > 0)}
+          onBlur={() =>
+            setError(text.trim().length < minLength && text.length > 0)
+          }
         />
         <div style={{ display: "flex", justifyContent: "space-between" }}>
-          <small>{error ? "" : text.length >= minLength ? "✓ Mínimo atingido" : `Mínimo: ${minLength} caracteres`}</small>
-          <small>{text.length} / {limit}</small>
+          <small>
+            {error
+              ? ""
+              : text.length >= minLength
+                ? "✓ Mínimo atingido"
+                : `Mínimo: ${minLength} caracteres`}
+          </small>
+          <small>
+            {text.length} / {limit}
+          </small>
         </div>
       </div>
     );

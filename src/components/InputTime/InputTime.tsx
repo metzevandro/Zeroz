@@ -55,13 +55,22 @@ const InputTime: React.FC<InputTimeProps> = ({
   useClickOutside(modalRef, closePicker);
 
   return (
-    <div className="input-time" ref={modalRef}>
+    <div
+      className="input-time"
+      ref={modalRef}
+      onKeyDown={(event) => {
+        // Esc closes the picker (WCAG 2.1.1).
+        if (event.key === "Escape" && isOpen) closePicker();
+      }}
+    >
       <Input
         label={label}
         type="text"
         value={displayValue}
         placeholder={placeholder}
         icon="schedule"
+        aria-haspopup="dialog"
+        aria-expanded={isOpen}
         disabled={disabled}
         onClick={togglePicker}
         onChange={handleInputChange}
@@ -73,7 +82,11 @@ const InputTime: React.FC<InputTimeProps> = ({
       />
 
       {isOpen && (
-        <div className="input-time-modal">
+        <div
+          className="input-time-modal"
+          role="group"
+          aria-label="Selecionar horário"
+        >
           <div className="modal-section">
             <TimeColumn
               values={HOURS}

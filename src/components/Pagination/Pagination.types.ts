@@ -45,6 +45,18 @@ export interface PaginationProps {
    * @default false
    */
   skeleton?: boolean;
+
+  /** Preferred alias of `skeleton`. Takes precedence when both are set. @default false */
+  isSkeleton?: boolean;
+
+  /** Accessible name of the `<nav>` landmark. @default "Paginação" */
+  ariaLabel?: string;
+
+  /** Accessible name of the previous button. @default "Página anterior" */
+  previousLabel?: string;
+
+  /** Accessible name of the next button. @default "Próxima página" */
+  nextLabel?: string;
 }
 
 export interface PaginationArrowButtonProps {
@@ -56,6 +68,9 @@ export interface PaginationArrowButtonProps {
 
   /** Callback fired on click. */
   onClick?: () => void;
+
+  /** Accessible name of the button. */
+  label?: string;
 
   /**
    * When `true`, replaces the button with a skeleton placeholder

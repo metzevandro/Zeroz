@@ -20,6 +20,14 @@ interface LoadingConfig {
  * Centralises the variant → (icon, size, class) mapping so the component
  * contains no conditional logic.
  */
+/** Screen-reader label used when no `message`/`label` is provided (pt-BR). */
+export const DEFAULT_LABEL: Record<LoadingVariant, string> = {
+  default: "Carregando",
+  large: "Carregando",
+  success: "Concluído",
+  warning: "Atenção",
+};
+
 export const LOADING_CONFIG: Record<LoadingVariant, LoadingConfig> = {
   default: {
     spanClass: "loading",

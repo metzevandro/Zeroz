@@ -20,6 +20,13 @@ export interface HeaderProps {
      * @default false
      */
     skeleton?: boolean;
+    /** Preferred alias of `skeleton`. Takes precedence when both are set. @default false */
+    isSkeleton?: boolean;
+    /**
+     * Accessible name of the menu button.
+     * @default "Abrir menu"
+     */
+    menuLabel?: string;
 }
 export interface HeaderProfileProps {
     /**
@@ -45,4 +52,6 @@ export interface HeaderProfileProps {
      * @default false
      */
     skeleton?: boolean;
+    /** Preferred alias of `skeleton`. Takes precedence when both are set. @default false */
+    isSkeleton?: boolean;
 }

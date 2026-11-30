@@ -2,7 +2,10 @@ import type { Meta, StoryObj } from "@storybook/react";
 import React, { useState } from "react";
 import Notification from "./Notification";
 import { NotificationContainer } from "./subcomponents/NotificationContainer";
-import type { NotificationEntry, NotificationVariant } from "./Notification.types";
+import type {
+  NotificationEntry,
+  NotificationVariant,
+} from "./Notification.types";
 import { Button } from "../Button";
 import "../../styles.scss";
 
@@ -59,9 +62,9 @@ const remover = (id: string) =>
         `,
       },
     },
-     design: {
-      type: 'figma',
-     url: 'https://www.figma.com/design/oxLCV1zqGHyB88OG91z86s/ZeroZ-Design-System?node-id=942-8970',
+    design: {
+      type: "figma",
+      url: "https://www.figma.com/design/oxLCV1zqGHyB88OG91z86s/ZeroZ-Design-System?node-id=942-8970",
     },
   },
   argTypes: {
@@ -82,9 +85,16 @@ const remover = (id: string) =>
     },
     variant: {
       control: "select",
-      options: ["primary", "secondary", "warning", "success"] satisfies NotificationVariant[],
+      options: [
+        "primary",
+        "secondary",
+        "warning",
+        "success",
+      ] satisfies NotificationVariant[],
       description: "Intenção semântica de cor do cabeçalho.",
-      table: { type: { summary: '"primary" | "secondary" | "warning" | "success"' } },
+      table: {
+        type: { summary: '"primary" | "secondary" | "warning" | "success"' },
+      },
     },
     type: {
       control: "radio",
@@ -96,18 +106,27 @@ const remover = (id: string) =>
     isOpen: {
       control: "boolean",
       description: "Controla a visibilidade da notificação.",
-      table: { defaultValue: { summary: "false" }, type: { summary: "boolean" } },
+      table: {
+        defaultValue: { summary: "false" },
+        type: { summary: "boolean" },
+      },
     },
     dismissible: {
       control: "boolean",
       description:
         "Exibe o botão de fechar. Quando `false`, o float desaparece automaticamente após ~5s.",
-      table: { defaultValue: { summary: "false" }, type: { summary: "boolean" } },
+      table: {
+        defaultValue: { summary: "false" },
+        type: { summary: "boolean" },
+      },
     },
     withAction: {
       control: "boolean",
       description: "Exibe um botão de ação dentro do corpo da notificação.",
-      table: { defaultValue: { summary: "false" }, type: { summary: "boolean" } },
+      table: {
+        defaultValue: { summary: "false" },
+        type: { summary: "boolean" },
+      },
     },
     buttonLabel: {
       control: "text",
@@ -117,7 +136,10 @@ const remover = (id: string) =>
     disableButton: {
       control: "boolean",
       description: "Desativa o botão de ação.",
-      table: { defaultValue: { summary: "false" }, type: { summary: "boolean" } },
+      table: {
+        defaultValue: { summary: "false" },
+        type: { summary: "boolean" },
+      },
     },
     onClose: {
       action: "onClose",
@@ -213,14 +235,44 @@ export const InlineSecondary: Story = {
 
 // ─── 2. Matriz inline ─────────────────────────────────────────────────────────
 
-const inlineVariants: { variant: NotificationVariant; icon: string; title: string; description: string }[] = [
-  { variant: "primary", icon: "info", title: "Informação", description: "Texto de suporte informativo." },
-  { variant: "secondary", icon: "campaign", title: "Aviso de sistema", description: "Texto de suporte secundário." },
-  { variant: "warning", icon: "warning", title: "Atenção necessária", description: "Texto de suporte de alerta." },
-  { variant: "success", icon: "check_circle", title: "Operação concluída", description: "Texto de suporte de sucesso." },
+const inlineVariants: {
+  variant: NotificationVariant;
+  icon: string;
+  title: string;
+  description: string;
+}[] = [
+  {
+    variant: "primary",
+    icon: "info",
+    title: "Informação",
+    description: "Texto de suporte informativo.",
+  },
+  {
+    variant: "secondary",
+    icon: "campaign",
+    title: "Aviso de sistema",
+    description: "Texto de suporte secundário.",
+  },
+  {
+    variant: "warning",
+    icon: "warning",
+    title: "Atenção necessária",
+    description: "Texto de suporte de alerta.",
+  },
+  {
+    variant: "success",
+    icon: "check_circle",
+    title: "Operação concluída",
+    description: "Texto de suporte de sucesso.",
+  },
 ];
 
-const InlineVariantItem = ({ variant, icon, title, description }: typeof inlineVariants[0]) => (
+const InlineVariantItem = ({
+  variant,
+  icon,
+  title,
+  description,
+}: (typeof inlineVariants)[0]) => (
   <Notification
     isOpen
     type="inline"
@@ -238,7 +290,13 @@ const InlineVariantItem = ({ variant, icon, title, description }: typeof inlineV
 export const AllInlineVariants: Story = {
   name: "Inline — todas as variantes",
   render: () => (
-    <div style={{ display: "flex", flexDirection: "column", gap: "var(--s-spacing-x-small)" }}>
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        gap: "var(--s-spacing-x-small)",
+      }}
+    >
       {inlineVariants.map((v) => (
         <InlineVariantItem key={v.variant} {...v} />
       ))}
@@ -249,14 +307,62 @@ export const AllInlineVariants: Story = {
 // ─── 3. Float — toast ─────────────────────────────────────────────────────────
 
 const TEMPLATES: Omit<NotificationEntry, "id">[] = [
-  { variant: "success", icon: "check_circle", title: "Arquivo enviado", description: "relatorio_q3.pdf foi salvo.", dismissible: true },
-  { variant: "warning", icon: "warning", title: "Erro de validação", description: "Revise os campos destacados.", dismissible: true },
-  { variant: "primary", icon: "info", title: "Atualização disponível", description: "Nova versão pronta para instalar.", dismissible: true },
-  { variant: "secondary", icon: "campaign", title: "Manutenção hoje", description: "Sistema indisponível 02:00–04:00 UTC.", dismissible: true },
-  { variant: "success", icon: "cloud_done", title: "Sincronização completa", description: "Todas as alterações foram salvas.", dismissible: true },
-  { variant: "warning", icon: "schedule", title: "Prazo se aproximando", description: "Tarefa vence em 30 minutos.", dismissible: true },
-  { variant: "primary", icon: "person_add", title: "Novo membro", description: "Ana entrou no seu workspace.", dismissible: true },
-  { variant: "success", icon: "payment", title: "Pagamento recebido", description: "Fatura #1042 foi paga.", dismissible: true },
+  {
+    variant: "success",
+    icon: "check_circle",
+    title: "Arquivo enviado",
+    description: "relatorio_q3.pdf foi salvo.",
+    dismissible: true,
+  },
+  {
+    variant: "warning",
+    icon: "warning",
+    title: "Erro de validação",
+    description: "Revise os campos destacados.",
+    dismissible: true,
+  },
+  {
+    variant: "primary",
+    icon: "info",
+    title: "Atualização disponível",
+    description: "Nova versão pronta para instalar.",
+    dismissible: true,
+  },
+  {
+    variant: "secondary",
+    icon: "campaign",
+    title: "Manutenção hoje",
+    description: "Sistema indisponível 02:00–04:00 UTC.",
+    dismissible: true,
+  },
+  {
+    variant: "success",
+    icon: "cloud_done",
+    title: "Sincronização completa",
+    description: "Todas as alterações foram salvas.",
+    dismissible: true,
+  },
+  {
+    variant: "warning",
+    icon: "schedule",
+    title: "Prazo se aproximando",
+    description: "Tarefa vence em 30 minutos.",
+    dismissible: true,
+  },
+  {
+    variant: "primary",
+    icon: "person_add",
+    title: "Novo membro",
+    description: "Ana entrou no seu workspace.",
+    dismissible: true,
+  },
+  {
+    variant: "success",
+    icon: "payment",
+    title: "Pagamento recebido",
+    description: "Fatura #1042 foi paga.",
+    dismissible: true,
+  },
 ];
 
 /**
@@ -267,19 +373,28 @@ export const FloatSingle: Story = {
   name: "Float — toast único (dismissível)",
   render: () => {
     const [toasts, setToasts] = useState<NotificationEntry[]>([]);
-    const remover = (id: string) => setToasts((p) => p.filter((t) => t.id !== id));
+    const remover = (id: string) =>
+      setToasts((p) => p.filter((t) => t.id !== id));
     return (
       <>
         <div style={{ width: "fit-content" }}>
           <Button
             variant="primary"
-            onClick={() => setToasts((p) => [...p, { ...TEMPLATES[0], id: crypto.randomUUID() }])}
+            onClick={() =>
+              setToasts((p) => [
+                ...p,
+                { ...TEMPLATES[0], id: crypto.randomUUID() },
+              ])
+            }
           >
             Exibir toast
           </Button>
         </div>
         <NotificationContainer
-          notifications={toasts.map((t) => ({ ...t, onClose: () => remover(t.id) }))}
+          notifications={toasts.map((t) => ({
+            ...t,
+            onClose: () => remover(t.id),
+          }))}
         />
       </>
     );
@@ -294,7 +409,8 @@ export const FloatAutoDismiss: Story = {
   name: "Float — auto-dismiss (5s)",
   render: () => {
     const [toasts, setToasts] = useState<NotificationEntry[]>([]);
-    const remover = (id: string) => setToasts((p) => p.filter((t) => t.id !== id));
+    const remover = (id: string) =>
+      setToasts((p) => p.filter((t) => t.id !== id));
     return (
       <>
         <div style={{ width: "fit-content" }}>
@@ -318,7 +434,10 @@ export const FloatAutoDismiss: Story = {
           </Button>
         </div>
         <NotificationContainer
-          notifications={toasts.map((t) => ({ ...t, onClose: () => remover(t.id) }))}
+          notifications={toasts.map((t) => ({
+            ...t,
+            onClose: () => remover(t.id),
+          }))}
         />
       </>
     );
@@ -334,7 +453,8 @@ export const FloatStacked: Story = {
   name: "Float — stack com reordenação",
   render: () => {
     const [toasts, setToasts] = useState<NotificationEntry[]>([]);
-    const remover = (id: string) => setToasts((p) => p.filter((t) => t.id !== id));
+    const remover = (id: string) =>
+      setToasts((p) => p.filter((t) => t.id !== id));
     const adicionarAleatorio = () => {
       const t = TEMPLATES[Math.floor(Math.random() * TEMPLATES.length)];
       setToasts((p) => [...p, { ...t, id: crypto.randomUUID() }]);
@@ -344,7 +464,13 @@ export const FloatStacked: Story = {
 
     return (
       <>
-        <div style={{ display: "flex", gap: "var(--s-spacing-xx-small)", flexWrap: "wrap" }}>
+        <div
+          style={{
+            display: "flex",
+            gap: "var(--s-spacing-xx-small)",
+            flexWrap: "wrap",
+          }}
+        >
           <div style={{ width: "fit-content" }}>
             <Button variant="primary" onClick={adicionarAleatorio}>
               Adicionar aleatório
@@ -361,11 +487,16 @@ export const FloatStacked: Story = {
             </Button>
           </div>
         </div>
-        <small style={{ display: "block", paddingTop: "var(--s-spacing-nano)" }}>
+        <small
+          style={{ display: "block", paddingTop: "var(--s-spacing-nano)" }}
+        >
           Adicione todos e dispense o 5º — os demais colapsam suavemente.
         </small>
         <NotificationContainer
-          notifications={toasts.map((t) => ({ ...t, onClose: () => remover(t.id) }))}
+          notifications={toasts.map((t) => ({
+            ...t,
+            onClose: () => remover(t.id),
+          }))}
         />
       </>
     );

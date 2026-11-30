@@ -3,7 +3,7 @@ import React, { useState } from "react";
 
 import "../../styles.scss";
 
-import { Button, Input, InputNumber, Page } from '../../index'
+import { Button, Input, InputNumber, Page } from "../../index";
 import Card from "../Card";
 
 // ─── Meta ─────────────────────────────────────────────────────────────────────
@@ -370,10 +370,20 @@ export const ControlledReset: Story = {
           onChange={setValue}
         />
         <div style={{ display: "flex", gap: "8px" }}>
-          <Button style={{width: 'fit-content'}} size='sm' variant="secondary" onClick={() => setValue(DEFAULT)}>
+          <Button
+            style={{ width: "fit-content" }}
+            size="sm"
+            variant="secondary"
+            onClick={() => setValue(DEFAULT)}
+          >
             Resetar para {DEFAULT}
           </Button>
-          <Button style={{width: 'fit-content'}} size='sm' variant="warning" onClick={() => setValue(undefined)}>
+          <Button
+            style={{ width: "fit-content" }}
+            size="sm"
+            variant="warning"
+            onClick={() => setValue(undefined)}
+          >
             Limpar campo
           </Button>
         </div>
@@ -417,8 +427,3 @@ export const MultipleSteppers: Story = {
     },
   },
 };
-
-
-
-
-
