@@ -17,8 +17,8 @@ export interface TagProps {
   variant: TagVariant;
 
   /**
-   * Callback fired after the tag finishes its exit animation and
-   * is fully removed from the DOM.
+   * Callback fired after the exit animation. Remove the tag from your list here;
+   * otherwise it shows up again.
    * When omitted, the close button is not rendered.
    */
   onClose?: () => void;

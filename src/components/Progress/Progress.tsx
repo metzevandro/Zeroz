@@ -37,7 +37,7 @@ const Progress: React.FC<ProgressProps> = ({
 
   return (
     <div
-      className="progress"
+      className="zz-progress"
       role="progressbar"
       aria-label={label}
       aria-valuemin={0}

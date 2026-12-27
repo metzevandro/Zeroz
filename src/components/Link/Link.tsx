@@ -9,6 +9,7 @@ const Link: React.FC<LinkProps> = ({
   children,
   skeleton: skeletonLegacy,
   isSkeleton,
+  className,
   style,
   onClick,
   rel,
@@ -49,7 +50,9 @@ const Link: React.FC<LinkProps> = ({
     <>
       <a
         ref={linkRef}
-        className={`link ${disabled ? "disabled" : ""}`}
+        className={["zz-link", disabled && "disabled", className]
+          .filter(Boolean)
+          .join(" ")}
         style={{
           position: skeleton ? "fixed" : "static",
           visibility: skeleton ? "hidden" : "visible",

@@ -29,7 +29,7 @@ export const ContentModal: React.FC<ModalSlotProps> = ({ children }) => (
  * <Modal
  *   footer={
  *     <FooterModal>
- *       <Button variant="secondary" onClick={hideModal}>Cancel</Button>
+ *       <Button variant="secondary" onClick={onClose}>Cancel</Button>
  *       <Button variant="primary" onClick={handleConfirm}>Confirm</Button>
  *     </FooterModal>
  *   }

@@ -1,12 +1,12 @@
 $arrow-size: 6px;
 $gap: calc(100% + $arrow-size + 4px);
 
-.tooltip-root {
+.zz-tooltip-root {
   position: relative;
   display: inline-flex;
 }
 
-.tooltip-container {
+.zz-tooltip-container {
   position: absolute;
   padding: var(--s-spacing-xx-small) var(--s-spacing-x-small);
   border-radius: var(--s-border-radius-medium);
@@ -46,7 +46,7 @@ $gap: calc(100% + $arrow-size + 4px);
   }
 }
 
-.tooltip-root.top .tooltip-container {
+.zz-tooltip-root.top .zz-tooltip-container {
   bottom: $gap;
   left: 50%;
   transform: translateX(-50%) scale(0.92);
@@ -62,7 +62,7 @@ $gap: calc(100% + $arrow-size + 4px);
   }
 }
 
-.tooltip-root.bottom .tooltip-container {
+.zz-tooltip-root.bottom .zz-tooltip-container {
   top: $gap;
   left: 50%;
   transform: translateX(-50%) scale(0.92);
@@ -78,7 +78,7 @@ $gap: calc(100% + $arrow-size + 4px);
   }
 }
 
-.tooltip-root.right .tooltip-container {
+.zz-tooltip-root.right .zz-tooltip-container {
   top: 50%;
   left: $gap;
   transform: translateY(-50%) scale(0.92);
@@ -94,7 +94,7 @@ $gap: calc(100% + $arrow-size + 4px);
   }
 }
 
-.tooltip-root.left .tooltip-container {
+.zz-tooltip-root.left .zz-tooltip-container {
   top: 50%;
   right: $gap;
   transform: translateY(-50%) scale(0.92);

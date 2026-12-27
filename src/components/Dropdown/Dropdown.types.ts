@@ -11,9 +11,11 @@ export interface DropdownProps {
 
   /**
    * Controls the visibility of the dropdown menu.
-   * When `false`, the menu is not rendered into the DOM.
+   * When `false`, the menu stays in the DOM, hidden.
+   * Inside `HeaderProfile` leave it out: the profile button controls it.
+   * @default false
    */
-  visible: boolean;
+  visible?: boolean;
 
   /**
    * Controls which edge of the trigger the menu panel is anchored to.

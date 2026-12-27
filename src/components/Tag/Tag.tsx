@@ -10,8 +10,8 @@ const ANIMATION_DURATION = 200;
  * `Tag` is a compact label with an optional dismiss button.
  *
  * When `onClose` is provided, a close button is rendered. Clicking it
- * triggers a smooth exit animation (fade + scale) before removing the tag
- * from the DOM and firing `onClose`.
+ * plays an exit animation and then fires `onClose`. Removing the tag is up to the
+ * parent: if it stays in the list, it shows up again.
  *
  * @example
  * ```tsx
@@ -23,22 +23,20 @@ const ANIMATION_DURATION = 200;
  * ```
  */
 function Tag({ content, variant, onClose, closeLabel }: TagProps) {
-  const { isDismissed, isClosing, handleClose } = useTagDismiss({
+  const { isClosing, handleClose } = useTagDismiss({
     animationDuration: ANIMATION_DURATION,
     onClose,
   });
 
-  if (isDismissed) return null;
-
   return (
     <div
-      className={["tag-root", variant, isClosing && "tag-closing"]
+      className={["zz-tag-root", variant, isClosing && "tag-closing"]
         .filter(Boolean)
         .join(" ")}
     >
-      {content}
+      <span className="tag-content">{content}</span>
       {onClose && (
-        <span>
+        <span className="tag-close">
           <ButtonIcon
             appearance="plain"
             size="sm"

@@ -9,6 +9,8 @@ import {
   LabelList,
 } from "recharts";
 
+import { useIsClient } from "../../hooks/useIsClient";
+import { usePrefersReducedMotion } from "../../hooks/usePrefersReducedMotion";
 import CustomTooltip from "../Tooltip/Tooltip";
 import CustomCaption from "../Caption/Caption";
 import { useSkeletonData } from "./LineChart.hooks";
@@ -63,13 +65,17 @@ const LineChart: React.FC<LineChartProps> = ({
   tooltipFormatter,
   xAxisFormatter,
 }) => {
-  const skeletonData = useSkeletonData();
+  const skeletonData = useSkeletonData(skeleton);
+  const reducedMotion = usePrefersReducedMotion();
+  const isClient = useIsClient();
   const displayData = skeleton ? skeletonData : data;
 
   if (!displayData || displayData.length === 0) return null;
 
   const seriesKeys = extractSeriesKeys(displayData[0]);
   if (seriesKeys.length === 0) return null;
+
+  if (!isClient) return <div style={{ width, height }} />;
 
   return (
     <RechartsLineChart
@@ -101,15 +107,17 @@ const LineChart: React.FC<LineChartProps> = ({
         />
       )}
 
-      {seriesKeys.map((key) => {
+      {seriesKeys.map((key, index) => {
         const color = skeleton
           ? SKELETON_LINE_COLOR
-          : (seriesStyles[key]?.color ?? "black");
+          : (seriesStyles[key]?.color ??
+            `var(--s-color-chart-${(index % 10) + 1})`);
 
         return (
           <Line
             key={key}
             dataKey={key}
+            isAnimationActive={!reducedMotion}
             type={curveType}
             stroke={color}
             strokeWidth={2}

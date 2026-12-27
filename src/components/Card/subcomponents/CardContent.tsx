@@ -10,8 +10,15 @@ import type { CardContentProps } from "../Card.types";
  *   <p>Some descriptive content here.</p>
  * </CardContent>
  */
-const CardContent: React.FC<CardContentProps> = ({ children, ...rest }) => (
-  <div className="card-content" {...rest}>
+const CardContent: React.FC<CardContentProps> = ({
+  children,
+  className,
+  ...rest
+}) => (
+  <div
+    {...rest}
+    className={["card-content", className].filter(Boolean).join(" ")}
+  >
     {children}
   </div>
 );

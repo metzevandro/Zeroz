@@ -11,7 +11,6 @@ interface UseTextAreaReturn {
   textareaRef: React.RefObject<HTMLTextAreaElement>;
   handleChange: React.ChangeEventHandler<HTMLTextAreaElement>;
   handleContainerClick: () => void;
-  handleContainerKeyDown: React.KeyboardEventHandler<HTMLDivElement>;
 }
 
 /**
@@ -42,21 +41,10 @@ export function useTextArea({
     textareaRef.current?.focus();
   }, []);
 
-  const handleContainerKeyDown = useCallback(
-    (event: React.KeyboardEvent<HTMLDivElement>) => {
-      if (event.key === "Enter") {
-        event.preventDefault();
-        textareaRef.current?.focus();
-      }
-    },
-    [],
-  );
-
   return {
     internalValue,
     textareaRef,
     handleChange,
     handleContainerClick,
-    handleContainerKeyDown,
   };
 }

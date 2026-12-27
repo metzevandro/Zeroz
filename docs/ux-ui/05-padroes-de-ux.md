@@ -6,7 +6,7 @@ Como combinar os componentes para resolver situações recorrentes. Cada padrão
 
 - **Uma** ação primária (`Button variant="primary"`) por contexto (página, modal, card).
 - Ações de apoio (Cancelar, Voltar) → `secondary`.
-- Confirmações positivas → `success`. Cuidado/destruição → `warning` (até existir `danger`, ver [08 · UX-01](08-auditoria-inicial.md)).
+- Confirmações positivas → `success`. Cautela → `warning`. Destruição → `danger`.
 - Ordem em rodapés de modal/formulário: **secundária à esquerda, primária à direita**, alinhadas à direita (`FooterModal`).
 - Rótulo = **verbo + objeto**: "Salvar alterações", "Excluir projeto". Evite "OK", "Sim", "Enviar" soltos.
 - Ação indisponível: prefira explicar o motivo (texto de apoio ou `Tooltip` **mais** texto acessível) a só desabilitar.
@@ -62,7 +62,7 @@ Três tipos de vazio: **primeiro uso** (convide a criar), **sem resultados** (su
 
 1. Rótulo explícito: "Excluir projeto" (não "Confirmar").
 2. `Modal` de confirmação **nomeando o que será perdido** e se é irreversível.
-3. Botão destrutivo (`warning`/futuro `danger`) à direita; **foco inicial no botão seguro** (Cancelar).
+3. Botão destrutivo (`danger`) à direita; **foco inicial no botão seguro** (Cancelar).
 4. Prefira **desfazer** (toast com ação) quando tecnicamente viável.
 
 ## 5. Navegação

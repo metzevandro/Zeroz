@@ -29,7 +29,7 @@ const FileUploader: React.FC<FileUploaderProps> = ({
   const { containerRef, fileNameMaxWidth } = useContainerWidth();
 
   return (
-    <div className="file-uploader" ref={containerRef}>
+    <div className="zz-file-uploader" ref={containerRef}>
       <div className="file-uploader-header">
         <span className="file-uploader-title">{title}</span>
         <div className="file-uploader-button">

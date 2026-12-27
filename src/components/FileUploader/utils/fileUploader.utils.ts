@@ -21,7 +21,7 @@ export function validateFile(
     file,
     hasError,
     errorMessage: hasError
-      ? `File "${file.name}" exceeds the ${maxFileSizeMb} MB size limit.`
+      ? `"${file.name}" passa do limite de ${maxFileSizeMb} MB. Escolha um arquivo menor.`
       : null,
   };
 
@@ -30,7 +30,9 @@ export function validateFile(
 
 export function toFileList(files: UploadedFile[]): FileList | null {
   const dt = new DataTransfer();
-  files.forEach(({ file }) => dt.items.add(file));
+  files
+    .filter(({ hasError }) => !hasError)
+    .forEach(({ file }) => dt.items.add(file));
   const result = dt.files.length > 0 ? dt.files : null;
   return result;
 }

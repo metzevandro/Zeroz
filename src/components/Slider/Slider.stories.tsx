@@ -129,7 +129,9 @@ export const SteppedValues: Story = {
           value={val}
           onChange={setVal}
         />
-        <small style={{ color: "gray" }}>Valor atual: {val}</small>
+        <small style={{ color: "var(--s-color-content-default)" }}>
+          Valor atual: {val}
+        </small>
       </div>
     );
   },
@@ -230,7 +232,7 @@ export const SettingsPanel: Story = {
   render: () => {
     const [volume, setVolume] = useState(70);
     const [brightness, setBrightness] = useState(50);
-    const [bass, setBass] = useState(30);
+    const [bass, setBass] = useState(3);
     return (
       <div
         style={{

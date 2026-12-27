@@ -8,8 +8,8 @@ import { toPercent } from "./utils/slider.utils";
  * `Slider` is a range input with a custom drag handle, track fill,
  * min/max labels, and a companion numeric input.
  *
- * Interaction is supported via mouse drag, touch drag, arrow keys,
- * and direct numeric input. All values are snapped to `step` and
+ * Interaction is supported via mouse, touch and pen drag, keyboard (arrows,
+ * `Home`, `End`, `PageUp`, `PageDown`) and direct numeric input. All values are snapped to `step` and
  * clamped within `[min, max]`.
  *
  * `value` and `onChange` use `number` — no string parsing needed on
@@ -40,9 +40,15 @@ const Slider: React.FC<SliderProps> = ({
   const {
     uid,
     trackRef,
-    handleTrackInteraction,
+    thumbRef,
+    inputText,
+    handlePointerDown,
+    handlePointerMove,
+    handlePointerEnd,
     handleKeyDown,
     handleInputChange,
+    handleInputKeyDown,
+    commitInput,
   } = useSlider({ value, step, min, max, onChange });
 
   const percent = toPercent(value, min, max);
@@ -53,7 +59,7 @@ const Slider: React.FC<SliderProps> = ({
   const labelId = label ? `${uid}-label` : undefined;
 
   return (
-    <div className="slider">
+    <div className="zz-slider">
       {label && (
         <label id={labelId} className="slider-label" htmlFor={uid}>
           {label}
@@ -67,13 +73,17 @@ const Slider: React.FC<SliderProps> = ({
           <div
             ref={trackRef}
             className="slider-background"
-            onMouseDown={handleTrackInteraction}
+            onPointerDown={handlePointerDown}
+            onPointerMove={handlePointerMove}
+            onPointerUp={handlePointerEnd}
+            onPointerCancel={handlePointerEnd}
           >
             <div
               className="slider-progress-bar"
               style={{ width: `${percent}%` }}
             />
             <div
+              ref={thumbRef}
               className="slider-button"
               role="slider"
               tabIndex={0}
@@ -94,13 +104,15 @@ const Slider: React.FC<SliderProps> = ({
           id={uid}
           className="slider-input"
           type="number"
-          inputMode="numeric"
+          inputMode="decimal"
           min={min}
           max={max}
           step={step}
-          value={value}
+          value={inputText}
           aria-label={label ? undefined : "Valor"}
           onChange={handleInputChange}
+          onKeyDown={handleInputKeyDown}
+          onBlur={commitInput}
         />
       </div>
     </div>

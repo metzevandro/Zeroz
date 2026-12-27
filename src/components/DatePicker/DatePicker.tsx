@@ -1,9 +1,9 @@
 import "./DatePicker.scss";
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useId } from "react";
 import Input from "../Input/Input";
 import { DatePickerProps } from "./DatePicker.types";
 import { useDateInput } from "./hooks/useDateInput";
-import { formatDate } from "./utils/datePicker.utils";
+import { formatDate, parseDate } from "./utils/datePicker.utils";
 import { DatePickerCalendar } from "./subcomponents/DatePickerCalendar";
 
 /**
@@ -29,27 +29,27 @@ function DatePicker({
   value,
   onChange,
   label,
+  name,
+  error: errorProp = false,
+  textError,
   disabled = false,
   skeleton: skeletonLegacy = false,
   isSkeleton,
 }: DatePickerProps) {
   const skeleton = isSkeleton ?? skeletonLegacy;
-  const [selectedDate, setSelectedDate] = useState<Date | null>(new Date());
+  const [selectedDate, setSelectedDate] = useState<Date | null>(() =>
+    value ? parseDate(value) : null,
+  );
+  const calendarId = `date-picker-${useId()}`;
   const [isCalendarOpen, setIsCalendarOpen] = useState(false);
   const [isMobileScreen, setIsMobileScreen] = useState(false);
 
-  const {
-    inputValue,
-    error,
-    errorMessage,
-    handleInputChange,
-    handleKeyDown,
-    syncFromDate,
-  } = useDateInput({
-    value,
-    onChange,
-    onDateChange: setSelectedDate,
-  });
+  const { inputValue, error, errorMessage, handleInputChange, syncFromDate } =
+    useDateInput({
+      value,
+      onChange,
+      onDateChange: setSelectedDate,
+    });
 
   useEffect(() => {
     const checkScreenSize = () => {
@@ -85,14 +85,19 @@ function DatePicker({
     >
       <Input
         label={label}
+        name={name}
         onClick={() => setIsCalendarOpen((prev) => !prev)}
-        error={error}
-        textError={errorMessage}
+        error={error || errorProp}
+        textError={error ? errorMessage : textError}
         value={inputValue}
         onChange={handleInputChange}
-        onKeyDown={handleKeyDown}
+        placeholder="DD/MM/AAAA"
+        inputMode="numeric"
+        autoComplete="off"
         icon="calendar_month"
+        role="combobox"
         aria-haspopup="dialog"
+        aria-controls={calendarId}
         aria-expanded={isCalendarOpen}
         fillIcon
         disabled={disabled}
@@ -100,7 +105,12 @@ function DatePicker({
       />
 
       {!isMobileScreen && (
-        <div className={`data-picker ${isCalendarOpen ? "open" : ""}`}>
+        <div
+          id={calendarId}
+          role="dialog"
+          aria-label={`Calendário: ${label}`}
+          className={`zz-data-picker ${isCalendarOpen ? "open" : ""}`}
+        >
           <DatePickerCalendar
             selectedDate={selectedDate}
             onSelectDate={handleSelectDate}
@@ -114,12 +124,17 @@ function DatePicker({
         <>
           {isCalendarOpen && (
             <div
-              className="data-picker-modal-overlay"
+              className="zz-data-picker-modal-overlay"
               aria-hidden="true"
               onClick={handleCloseModal}
             />
           )}
-          <div className={`data-picker-modal ${isCalendarOpen ? "open" : ""}`}>
+          <div
+            id={calendarId}
+            role="dialog"
+            aria-label={`Calendário: ${label}`}
+            className={`zz-data-picker-modal ${isCalendarOpen ? "open" : ""}`}
+          >
             <div className="data-picker-modal-content">
               <DatePickerCalendar
                 selectedDate={selectedDate}

@@ -157,6 +157,7 @@ export const Interactive: Story = {
             <strong>Descrição</strong>
           </small>
           <textarea
+            aria-label="Descrição"
             value={draft}
             onChange={(e) => setDraft(e.target.value)}
             rows={4}

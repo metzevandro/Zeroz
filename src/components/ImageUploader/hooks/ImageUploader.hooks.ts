@@ -19,6 +19,7 @@ interface UseImageUploaderOptions {
   onChange: ImageUploaderProps["onChange"];
   maxFileSize: ImageUploaderProps["maxFileSize"];
   multiple: ImageUploaderProps["multiple"];
+  disabled: ImageUploaderProps["disabled"];
 }
 
 interface UseImageUploaderReturn {
@@ -44,6 +45,7 @@ export function useImageUploader({
   onChange,
   maxFileSize,
   multiple,
+  disabled,
 }: UseImageUploaderOptions): UseImageUploaderReturn {
   const [selectedFiles, setSelectedFiles] = useState<FileList | null>(
     value ?? null,
@@ -84,6 +86,26 @@ export function useImageUploader({
     [onChange],
   );
 
+  const validateFiles = useCallback(
+    (files: File[]): File[] =>
+      files.filter((file) => {
+        if (!file.type.startsWith("image/")) {
+          setErrorMessage(
+            `"${file.name}" não é uma imagem. Escolha outro arquivo.`,
+          );
+          return false;
+        }
+        if (maxFileSizeBytes && file.size > maxFileSizeBytes) {
+          setErrorMessage(
+            `"${file.name}" passa do limite de ${maxFileSize} MB. Escolha um arquivo menor.`,
+          );
+          return false;
+        }
+        return true;
+      }),
+    [maxFileSize, maxFileSizeBytes],
+  );
+
   const handleButtonClick = useCallback(() => {
     fileInputRef.current?.click();
   }, []);
@@ -97,25 +119,18 @@ export function useImageUploader({
       setErrorMessage(null);
 
       try {
-        const validFiles = incoming.filter((file) => {
-          if (maxFileSizeBytes && file.size > maxFileSizeBytes) {
-            setErrorMessage(
-              `File ${file.name} exceeds the maximum file size limit.`,
-            );
-            return false;
-          }
-          return true;
-        });
-
-        applyFiles(mergeFileLists(selectedFiles, validFiles));
+        const validFiles = validateFiles(incoming);
+        if (validFiles.length) {
+          applyFiles(mergeFileLists(selectedFiles, validFiles));
+        }
         event.target.value = "";
       } catch {
-        setErrorMessage("Error handling files.");
+        setErrorMessage("Não foi possível ler os arquivos. Tente de novo.");
       } finally {
         setIsLoading(false);
       }
     },
-    [selectedFiles, maxFileSizeBytes, applyFiles],
+    [selectedFiles, validateFiles, applyFiles],
   );
 
   const handleRemoveFile = useCallback(
@@ -132,6 +147,7 @@ export function useImageUploader({
   const handleDrop = useCallback(
     async (event: DragEvent<HTMLDivElement>) => {
       event.preventDefault();
+      if (disabled) return;
       const incoming = Array.from(event.dataTransfer.files);
       if (!incoming.length) return;
 
@@ -140,14 +156,19 @@ export function useImageUploader({
 
       try {
         const filesToAdd = multiple ? incoming : [incoming[0]];
-        applyFiles(mergeFileLists(selectedFiles, filesToAdd));
+        const validFiles = validateFiles(filesToAdd);
+        if (validFiles.length) {
+          applyFiles(
+            mergeFileLists(multiple ? selectedFiles : null, validFiles),
+          );
+        }
       } catch {
-        setErrorMessage("Error handling dropped files.");
+        setErrorMessage("Não foi possível ler os arquivos. Tente de novo.");
       } finally {
         setIsLoading(false);
       }
     },
-    [selectedFiles, multiple, applyFiles],
+    [selectedFiles, multiple, disabled, validateFiles, applyFiles],
   );
 
   return {

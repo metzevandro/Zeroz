@@ -1,6 +1,7 @@
 import React from "react";
 import ButtonIcon from "../../ButtonIcon/ButtonIcon";
 import Button from "../../Button/Button";
+import Icon from "../../Icon/Icon";
 import { DatePickerCalendarProps } from "../DatePicker.types";
 import { useDatePickerCalendar } from "../hooks/useDatePickerCalendar";
 import { DatePickerDay } from "./DatePickerDay";
@@ -45,21 +46,18 @@ export function DatePickerCalendar({
     <div className="data-picker-calendar" role="group" aria-label="Calendário">
       {/* ── Header ── */}
       <div className="data-picker-header">
-        <div
+        <button
+          type="button"
           onClick={toggleMonthYearPicker}
+          aria-expanded={isMonthYearPickerOpen}
+          aria-label={`${MONTH_NAMES[month]} ${year}, selecionar mês e ano`}
           className={`data-picker-header-date ${isMonthYearPickerOpen ? "open" : ""}`}
         >
           {`${MONTH_NAMES[month]} ${year}`}
-          <ButtonIcon
-            appearance="plain"
-            variant="secondary"
-            icon="keyboard_arrow_right"
-            size="sm"
-            type="button"
-            aria-label="Selecionar mês e ano"
-            aria-expanded={isMonthYearPickerOpen}
-          />
-        </div>
+          <span className="data-picker-header-icon">
+            <Icon icon="keyboard_arrow_right" size="sm" />
+          </span>
+        </button>
         <div
           className={`data-picker-header-buttons ${isMonthYearPickerOpen ? "hidden" : ""}`}
         >
@@ -130,7 +128,12 @@ export function DatePickerCalendar({
         >
           <div className="data-picker-weekdays">
             {WEEKDAY_LABELS.map((label) => (
-              <div translate="no" key={label} className="data-picker-week-day">
+              <div
+                translate="no"
+                key={label}
+                className="data-picker-week-day"
+                title={label}
+              >
                 {label[0]}
               </div>
             ))}
@@ -157,10 +160,10 @@ export function DatePickerCalendar({
       {/* ── Footer ── */}
       <div className="data-picker-footer">
         <Button type="button" size="sm" variant="secondary" onClick={onRevert}>
-          Reset
+          Hoje
         </Button>
         <Button type="button" size="sm" variant="primary" onClick={onClose}>
-          Done
+          Concluir
         </Button>
       </div>
     </div>

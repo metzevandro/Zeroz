@@ -260,7 +260,7 @@ export const WithServerSideSearch: Story = {
 
     return (
       <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-        <p style={{ fontSize: 12, color: "#666" }}>
+        <p style={{ fontSize: 12, color: "var(--s-color-content-default)" }}>
           Query atual: <strong>"{query}"</strong> — {filtered.length}{" "}
           resultado(s)
         </p>
@@ -316,7 +316,7 @@ export const WithServerSideSort: Story = {
 
     return (
       <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-        <p style={{ fontSize: 12, color: "#666" }}>
+        <p style={{ fontSize: 12, color: "var(--s-color-content-default)" }}>
           {sortState
             ? `Ordenando por coluna ${sortState.columnIndex} (${DEFAULT_COLUMNS[sortState.columnIndex]?.label}) — ${directionLabel[sortState.direction]}`
             : "Clique em um cabeçalho de coluna para ordenar"}
@@ -414,7 +414,7 @@ export const WithCheckboxAndBulkActions: Story = {
 
     return (
       <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-        <p style={{ fontSize: 12, color: "#666" }}>
+        <p style={{ fontSize: 12, color: "var(--s-color-content-default)" }}>
           IDs selecionados:{" "}
           <strong>[{selectedIds.join(", ") || "nenhum"}]</strong>
         </p>
@@ -510,7 +510,7 @@ export const FullExample: Story = {
         />
 
         {selectedIds.length > 0 && (
-          <p style={{ fontSize: 12, color: "#666" }}>
+          <p style={{ fontSize: 12, color: "var(--s-color-content-default)" }}>
             Selecionados: <strong>[{selectedIds.join(", ")}]</strong>
           </p>
         )}

@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback, useRef } from "react";
 import { DataTableProps, SortDirection } from "../DataTable.types";
+import { nextSortDirection } from "../utils/sort.utils";
 
 interface UseDataTableOptions {
   data: DataTableProps["data"];
@@ -135,23 +136,21 @@ export function useDataTable({
 
   const handleSort = useCallback(
     (columnIndex: number) => {
-      setSortStates((prev) => {
-        const next = [...prev];
-        const current = next[columnIndex];
-        const cycle: SortDirection[] = ["default", "asc", "desc"];
-        const nextDirection =
-          cycle[(cycle.indexOf(current) + 1) % cycle.length];
-        next[columnIndex] = nextDirection;
-        onSort?.({ columnIndex, direction: nextDirection });
-        return next;
-      });
+      if (!onSort) return;
+      const direction = nextSortDirection(sortStates[columnIndex] ?? "default");
+      setSortStates(
+        columns.map((_, index) =>
+          index === columnIndex ? direction : "default",
+        ),
+      );
+      onSort({ columnIndex, direction });
       if (isControlled) {
         onPageChange?.(1);
       } else {
         setInternalPage(1);
       }
     },
-    [onSort, isControlled, onPageChange],
+    [onSort, sortStates, columns, isControlled, onPageChange],
   );
 
   const visibleData = isControlled

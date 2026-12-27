@@ -45,7 +45,7 @@ const ProgressIndicator: React.FC<ProgressIndicatorProps> = ({
 
   return (
     <div
-      className={`progress-indicator ${direction} ${state}`}
+      className={`zz-progress-indicator ${direction} ${state}`}
       onClick={onClick}
       style={getWidthStyle(widthFull)}
       role={interactive ? "button" : undefined}

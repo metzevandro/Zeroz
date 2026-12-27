@@ -54,10 +54,11 @@ export const HeaderProfile: React.FC<HeaderProfileProps> = ({
         tabIndex={0}
         aria-haspopup="menu"
         aria-expanded={isOpen}
+        aria-label={skeleton ? "Carregando perfil" : undefined}
         onClick={toggle}
         disabled={skeleton}
       >
-        <div className="avatar">
+        <div className="zz-avatar">
           <Avatar
             skeleton={skeleton}
             size="md"

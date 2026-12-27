@@ -26,7 +26,7 @@ export interface FileUploaderProps {
 
   /**
    * Maximum allowed file size in **megabytes**.
-   * Files exceeding this limit are shown with an error message.
+   * Files exceeding this limit are listed with an error message and left out of `onChange`.
    * When omitted, no size validation is applied.
    */
   maxFileSize?: number;
@@ -57,7 +57,7 @@ export interface FileUploaderProps {
 
   /**
    * Callback fired whenever the file list changes (add or remove).
-   * Receives the current `FileList`, or `null` when all files are removed.
+   * Receives the current `FileList`, or `null` when there is no valid file.
    */
   onChange: (files: FileList | null) => void;
 

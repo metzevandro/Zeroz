@@ -47,7 +47,7 @@ const Loading: React.FC<LoadingProps> = ({
   if (!hasMessage) return indicator;
 
   return (
-    <div className="loading-with-message" {...a11yProps}>
+    <div className="zz-loading-with-message" {...a11yProps}>
       {indicator}
       {message && <p className="loading-message">{message}</p>}
     </div>

@@ -46,7 +46,7 @@ Status: `Observada` (já é assim no código) · `Proposta` (aguarda aprovação
 - **Alternativas:** escurecer `border-default` (afeta cards/divisores, visual pesado).
 
 ### ADR-006 · Semânticas `danger` e `info`
-- **Data:** 2026-11-27 · **Status:** Proposta _(aprovar)_
+- **Data:** 2026-11-27 · **Status:** Aprovada e implementada em 2026-12-27
 - **Contexto:** `warning` cobre erro, cautela e destruição.
 - **Decisão:** novos tokens `fill/border/content-danger` (vermelho) e `-info` (azul) com `-hover`/`-light`; novas variantes `danger` em `Button`/`ButtonIcon`/`Notification` e `info` em `Notification`; `error` do `Input` passa a usar `danger`.
 - **Consequências:** mudança visual no erro de campos → anunciar no changelog; `warning` continua válido para cautela.
@@ -66,6 +66,38 @@ Status: `Observada` (já é assim no código) · `Proposta` (aguarda aprovação
 ### ADR-010 · Tokens de sombra de bisel e superfície
 - **Data:** 2026-11-30 · **Status:** Observada (implementada)
 - **Decisão:** `--s-shadow-edge`, `-bevel`, `-sticky`, `-indicator`, `-sheet` substituem literais; `transition: all` removido; `prefers-reduced-motion` global.
+
+### ADR-011 · Estilos entregues junto com os componentes
+- **Data:** 2026-12-27 · **Status:** Observada (implementada)
+- **Contexto:** importar o CSS à mão falhava na 0.3.96 e era o primeiro obstáculo de quem instala.
+- **Decisão:** o build gera `dist/auto/`, usado pelos empacotadores, que importa `styles.css` e reexporta o componente. Node recebe os arquivos sem CSS. Os arquivos com componentes levam `"use client"`. A marca `zeroz` passa a ser o padrão.
+- **Consequências:** o CSS inteiro (cerca de 15 kB comprimidos) entra mesmo com um só componente.
+
+### ADR-012 · Classes com prefixo `zz-` e reset opcional
+- **Data:** 2026-12-27 · **Status:** Aprovada e implementada
+- **Contexto:** o pacote zerava margens da página inteira e usava nomes como `.button` e `.loading`, que colidiam com o CSS de quem instala.
+- **Decisão:** classes raiz e `@keyframes` levam `zz-`. O reset vale só dentro dos componentes. O reset global vira `design-system-zeroz/reset.css`.
+- **Consequências:** quem sobrescrevia as classes antigas precisa trocar o nome. Fora dos componentes, títulos e parágrafos voltam ao estilo do navegador sem o `reset.css`.
+
+### ADR-013 · Valor recebido manda no componente
+- **Data:** 2026-12-27 · **Status:** Aprovada e implementada
+- **Contexto:** `Checkbox`, `Switch`, `RadioButton` e `Tag` mudavam sozinhos e ficavam diferentes do estado do projeto.
+- **Decisão:** com `checked`, o componente mostra sempre o valor recebido. `Tag` só some quando o pai a remove. `DatePicker` sem `value` começa vazio.
+- **Consequências:** passar `checked` sem atualizar no `onChange` trava o controle.
+
+### ADR-014 · Nomes únicos de callback e de erro
+- **Data:** 2026-12-27 · **Status:** Aprovada e implementada
+- **Decisão:** `onChange`, `onClose` e `textError` em todos. Os nomes antigos (`modelValue`, `onUpdate`, `hideModal`, `toggleAside`, `errorMessage`) funcionam com aviso no console até a `1.0.0`.
+
+### ADR-015 · Padrões do `Button` e componente `RadioGroup`
+- **Data:** 2026-12-27 · **Status:** Aprovada e implementada
+- **Decisão:** `Button` e `ButtonIcon` com `type="button"`; `Button` com a largura do conteúdo e `isFullWidth`. `RadioGroup` usa `<input type="radio">` nativo, o que dá setas e envio de formulário sem código próprio.
+
+### ADR-016 · `dist` fora do Git
+- **Data:** 2026-12-27 · **Status:** Aprovada e implementada
+- **Decisão:** `dist` é gerado por `prepublishOnly` ao publicar.
+- **Consequências:** instalar direto do repositório Git deixa de funcionar; use o npm.
+
 
 ## Aprendizados para os docs/IA
 _(Registre aqui quando uma IA ou pessoa errou por ambiguidade de regra e o que foi esclarecido.)_

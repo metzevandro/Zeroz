@@ -13,7 +13,7 @@ export function getNotificationClass(
   isExiting: boolean,
 ): string {
   return [
-    "notification",
+    "zz-notification",
     variant,
     type,
     "open",

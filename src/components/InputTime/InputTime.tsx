@@ -1,5 +1,5 @@
 import "./InputTime.scss";
-import React, { useRef } from "react";
+import React, { useId, useRef } from "react";
 import Input from "../Input/Input";
 import { InputTimeProps } from "./InputTime.types";
 import { useInputTime } from "./hooks/useInputTime";
@@ -54,9 +54,11 @@ const InputTime: React.FC<InputTimeProps> = ({
 
   useClickOutside(modalRef, closePicker);
 
+  const pickerId = `input-time-${useId()}`;
+
   return (
     <div
-      className="input-time"
+      className="zz-input-time"
       ref={modalRef}
       onKeyDown={(event) => {
         // Esc closes the picker (WCAG 2.1.1).
@@ -69,8 +71,10 @@ const InputTime: React.FC<InputTimeProps> = ({
         value={displayValue}
         placeholder={placeholder}
         icon="schedule"
+        role="combobox"
         aria-haspopup="dialog"
         aria-expanded={isOpen}
+        aria-controls={isOpen ? pickerId : undefined}
         disabled={disabled}
         onClick={togglePicker}
         onChange={handleInputChange}
@@ -83,8 +87,9 @@ const InputTime: React.FC<InputTimeProps> = ({
 
       {isOpen && (
         <div
+          id={pickerId}
           className="input-time-modal"
-          role="group"
+          role="dialog"
           aria-label="Selecionar horário"
         >
           <div className="modal-section">

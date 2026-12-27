@@ -1,7 +1,7 @@
 export interface RadioButtonProps {
   /**
    * Label text rendered next to the radio button.
-   * Clicking the label also toggles the button.
+   * Clicking the label also selects the button.
    */
   label?: string;
 
@@ -13,13 +13,16 @@ export interface RadioButtonProps {
 
   /**
    * Controlled checked state.
-   * When provided, the component syncs its internal state to this value.
+   * When given, the radio always shows this value.
    */
   checked?: boolean;
 
   /**
-   * Callback fired when the checked state changes.
-   * Receives the new boolean value.
+   * Callback fired when the option gets selected (always with `true`).
+   * Clicking an option that is already selected does nothing, like a native radio.
    */
   onChange?: (isChecked: boolean) => void;
+
+  /** Accessible name. Required when there is no `label`. */
+  "aria-label"?: string;
 }

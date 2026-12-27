@@ -9,7 +9,7 @@ interface TabContentProps {
  */
 export function TabContent({ content }: TabContentProps) {
   return (
-    <div className="tab-root">
+    <div className="zz-tab-root">
       <div>{content}</div>
     </div>
   );

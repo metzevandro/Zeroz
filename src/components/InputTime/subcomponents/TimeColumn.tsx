@@ -26,7 +26,7 @@ export function TimeColumn({ values, selected, onSelect }: TimeColumnProps) {
 
   return (
     <div
-      className="time-column"
+      className="zz-time-column"
       style={{ height: columnHeight, position: "relative" }}
     >
       {/* Selection highlight overlay */}
@@ -61,7 +61,7 @@ export function TimeColumn({ values, selected, onSelect }: TimeColumnProps) {
             type="button"
             key={index}
             aria-pressed={value === selected}
-            className={`input-time-buttons ${value === selected ? "selected" : ""}`}
+            className={`zz-input-time-buttons ${value === selected ? "selected" : ""}`}
             style={{
               height: ITEM_HEIGHT,
               display: "flex",

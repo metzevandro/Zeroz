@@ -39,16 +39,23 @@ const InputNumber: React.FC<InputNumberProps> = ({
   incrementLabel = "Aumentar",
 }) => {
   const [isAddHover, setIsAddHover] = useState(false);
-  const { uid, numero, increment, decrement, handleInputChange } =
-    useInputNumber({
-      min,
-      max,
-      value,
-      onChange,
-    });
+  const {
+    uid,
+    text,
+    increment,
+    decrement,
+    handleInputChange,
+    handleKeyDown,
+    commit,
+  } = useInputNumber({
+    min,
+    max,
+    value,
+    onChange,
+  });
 
   return (
-    <div className="input-number-root">
+    <div className="zz-input-number-root">
       {label && (
         <label className="input-number-label" htmlFor={uid}>
           {label}
@@ -74,11 +81,13 @@ const InputNumber: React.FC<InputNumberProps> = ({
           aria-invalid={error || undefined}
           aria-describedby={error && textError ? `${uid}-error` : undefined}
           placeholder={placeholder}
-          value={numero !== undefined ? numero : ""}
+          value={text}
           max={max}
           min={min}
           disabled={disabled}
           onChange={handleInputChange}
+          onKeyDown={handleKeyDown}
+          onBlur={commit}
           style={{
             borderRight: isAddHover
               ? "var(--s-border-width-hairline) solid var(--s-color-border-control-hover)"

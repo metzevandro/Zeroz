@@ -30,13 +30,13 @@ export const DEFAULT_LABEL: Record<LoadingVariant, string> = {
 
 export const LOADING_CONFIG: Record<LoadingVariant, LoadingConfig> = {
   default: {
-    spanClass: "loading",
+    spanClass: "zz-loading",
     icon: "progress_activity",
     size: "sm",
     hasMessage: true,
   },
   large: {
-    spanClass: "loading",
+    spanClass: "zz-loading",
     icon: "progress_activity",
     size: "lg",
     hasMessage: false,

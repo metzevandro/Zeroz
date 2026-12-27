@@ -42,16 +42,16 @@ Pontos fortes confirmados: arquitetura de tokens em 3 camadas; tema claro/escuro
 | UI-03 | Baixa | 13 `!important` (Switch 2, Pagination 2, DatePicker 1, ButtonIcon 3, Aside 2, Input 3) | `grep` em `components/**/*.scss` | Refatorar especificidade | Em andamento |
 | UI-04 | Baixa | `transition: all` em 11 lugares; durações variam 0,01–0,5 s | `grep transition` | Propriedades específicas; tokens de duração | Resolvido |
 | UI-05 | Baixa | Breakpoints dispersos (768/590/490/425/424) e `$breakpoint-mobile` duplicado | `Layout.scss`, `Savebar.scss` | `constants/breakpoints.scss` | Aberto |
-| UI-06 | Baixa | Geração de variáveis duplicada em `styles.scss` (`:root`) e `tokens/tokens.scss` (`body`); classe utilitária `.aleatory` com `!important` em `styles.scss` | arquivos citados | Unificar e remover utilitário de demo | Aberto |
+| UI-06 | Baixa | Geração de variáveis duplicada em `styles.scss` (`:root`) e `tokens/tokens.scss` (`body`); a classe utilitária `.aleatory` com `!important` em `styles.scss` | arquivos citados | Unificar. O utilitário já foi removido | Em andamento |
 
 ## UX / API
 
 | ID | Sev. | Problema | Evidência | Correção | Status |
 |---|---|---|---|---|---|
-| UX-01 | Alta | Falta token/variante **danger** e **info**: `warning` (laranja) serve a erro de validação, cautela e destruição; `Notification` só tem `primary/secondary/warning/success` | `colors.scss`, `Input.scss`, `Notification.types.ts` | Adicionar `danger` (vermelho 600/700) e `info` (azul) em tokens, `Button`, `Notification`, `Input` | Aberto |
+| UX-01 | Alta | Falta token/variante **danger** e **info**: `warning` (laranja) serve a erro de validação, cautela e destruição; `Notification` só tem `primary/secondary/warning/success` | `colors.scss`, `Input.scss`, `Notification.types.ts` | Adicionar `danger` (vermelho 600/700) e `info` (azul) em tokens, `Button`, `Notification`, `Input` | Resolvido |
 | API-01 | Média | `Button` descarta `aria-label` nativo: `{...rest}` vem antes de `aria-label={ariaLabel}`, sobrescrevendo-o com `undefined` | `Button.tsx` | Usar `aria-label={ariaLabel ?? rest["aria-label"]}`; depreciar `ariaLabel` | Resolvido |
 | API-02 | Baixa | Nomes inconsistentes: `skeleton` (Input) × `isSkeleton` (Button); `hideModal` × `onClose` | tipos | Aliases + depreciação ([07 §3](07-processo-de-evolucao.md#3-versionamento-e-depreciação)) | Em andamento |
-| API-03 | Baixa | README lista `DataPicker`; o componente é `DatePicker` | `README.md` | Corrigir nome | Aberto |
+| API-03 | Baixa | README lista `DataPicker`; o componente é `DatePicker` | `README.md` | Corrigir nome | Resolvido |
 | DOC-01 | Baixa | `addon-a11y` instalado, mas sem configuração para falhar CI; sem stylelint/scripts de contraste | `.storybook/main.ts`, `package.json` | Ver [06 §5](06-ia-no-design-system.md#5-verificação-automática-guardrails-recomendados) | Aberto |
 
 ## Revisão de padronização (2026-11-30)
@@ -63,13 +63,15 @@ Itens abertos ou decisões pendentes encontrados na revisão:
 | ID | Sev. | Item | Status |
 |---|---|---|---|
 | L10N-01 | Média | Textos visíveis padrão em inglês: DatePicker (meses, "Reset"/"Done"), Savebar/SavebarTrigger, InputSelect ("Select an option") | Aberto |
-| A11Y-15 | Média | `RadioButton` sem grupo/setas (propor `RadioGroup`) | Aberto |
+| A11Y-15 | Média | `RadioButton` sem grupo/setas (propor `RadioGroup`) | Resolvido com o `RadioGroup` |
 | A11Y-16 | Média | `Notification` flutuante some em 5 s (2.2.1) | Aberto |
 | A11Y-17 | Baixa | `TableList`/`DescriptionList` sem estrutura semântica; títulos fixos (`Page` h1, `EmptyState` h3) | Aberto |
 | A11Y-18 | Baixa | `Tooltip`: conteúdo sem `pointer-events` não é hoverable (1.4.13) | Aberto |
-| API-04 | Média | `Button`/`ButtonIcon` com `type="submit"` por padrão (usos internos agora explícitos `type="button"`) | Aberto |
-| API-05 | Baixa | `InputSelect` usa `disabled={disabled || error}` | Aberto |
-| UI-07 | Baixa | `Modal` usa `document.body` (SSR) | Aberto |
+| API-04 | Média | `Button`/`ButtonIcon` com `type="submit"` por padrão (usos internos agora explícitos `type="button"`) | Resolvido |
+| API-05 | Baixa | `InputSelect` usa `disabled={disabled || error}` | Resolvido |
+| UI-07 | Baixa | `Modal` usa `document.body` (SSR) | Resolvido |
+
+> **Revisão de 2026-12-27:** os problemas de instalação e de comportamento encontrados ao testar o pacote publicado estão em [10 · Prontidão para uso](10-prontidao-para-uso.md).
 
 ## Ordem sugerida de ataque
 

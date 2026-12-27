@@ -12,6 +12,8 @@ body {
 
   @include tokens.generateVars($semantic-borders-radius, border-radius);
 
+  --s-font-family: #{$semantic-font-family};
+
   @include tokens.generateVars($semantic-font-size, font-size);
 
   @include tokens.generateVars($semantic-font-weight, font-weight);

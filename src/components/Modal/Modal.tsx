@@ -2,9 +2,12 @@ import "./Modal.scss";
 import React, { useId } from "react";
 import ReactDOM from "react-dom";
 import { useFocusTrap } from "../../hooks/useFocusTrap";
+import { useIsClient } from "../../hooks/useIsClient";
 import { ModalProps } from "./Modal.types";
 import { ModalHeader } from "./subcomponents/ModalHeader";
+import { useModalOverflow } from "./hooks/useModalOverflow";
 import { getModalClass } from "./utils/modal.utils";
+import { warnDeprecated } from "../../utils/warnDeprecated";
 
 /**
  * `Modal` is a dialog overlay with a header, optional body content,
@@ -16,11 +19,14 @@ import { getModalClass } from "./utils/modal.utils";
  * and in any app context regardless of CSS stacking contexts.
  *
  * When `dismissible` is `true`, a close button appears in the header,
- * clicking the backdrop overlay or pressing `Esc` also fires `hideModal`.
+ * clicking the backdrop overlay or pressing `Esc` also fires `onClose`.
  *
  * Accessibility: exposes `role="dialog"` + `aria-modal`, labelled by the title and
  * described by the description. While open, focus moves into the dialog, stays trapped
  * inside it, background scroll is locked and focus returns to the opener on close.
+ *
+ * On the server nothing is rendered: the portal is created after hydration. When the content is
+ * taller than the viewport the body scrolls and the header and footer stay in place.
  *
  * Compose with `<ContentModal>` and `<FooterModal>` for consistent
  * internal layout.
@@ -29,7 +35,7 @@ import { getModalClass } from "./utils/modal.utils";
  * ```tsx
  * <Modal
  *   isOpen={isOpen}
- *   hideModal={() => setIsOpen(false)}
+ *   onClose={() => setIsOpen(false)}
  *   title="Confirm deletion"
  *   description="This action cannot be undone."
  *   dismissible
@@ -41,7 +47,7 @@ import { getModalClass } from "./utils/modal.utils";
  *   footer={
  *     <FooterModal>
  *       <Button variant="secondary" onClick={() => setIsOpen(false)}>Cancel</Button>
- *       <Button variant="primary" onClick={handleDelete}>Delete</Button>
+ *       <Button variant="danger" onClick={handleDelete}>Delete</Button>
  *     </FooterModal>
  *   }
  * />
@@ -52,24 +58,31 @@ const Modal: React.FC<ModalProps> = ({
   description,
   content,
   footer,
+  onClose,
   hideModal,
   isOpen,
   dismissible = false,
   closeLabel = "Fechar",
 }) => {
+  if (hideModal) warnDeprecated("Modal", "hideModal", "onClose");
+  const close = onClose ?? hideModal ?? (() => {});
   const uid = useId();
   const titleId = `${uid}-title`;
   const descriptionId = `${uid}-description`;
+  const isClient = useIsClient();
   const dialogRef = useFocusTrap<HTMLDivElement>({
-    active: isOpen,
-    onEscape: dismissible ? hideModal : undefined,
+    active: isOpen && isClient,
+    onEscape: dismissible ? close : undefined,
   });
+  const isScrollable = useModalOverflow(dialogRef, isOpen && isClient);
+
+  if (!isClient) return null;
 
   const node = (
     <>
       <div
         ref={dialogRef}
-        className={getModalClass("modal-root", isOpen)}
+        className={`${getModalClass("zz-modal-root", isOpen)}${isScrollable ? " is-scrollable" : ""}`}
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
@@ -80,7 +93,7 @@ const Modal: React.FC<ModalProps> = ({
           title={title}
           description={description}
           dismissible={dismissible}
-          onClose={hideModal}
+          onClose={close}
           titleId={titleId}
           descriptionId={descriptionId}
           closeLabel={closeLabel}
@@ -90,9 +103,9 @@ const Modal: React.FC<ModalProps> = ({
       </div>
 
       <div
-        className={getModalClass("modal-ghost", isOpen)}
+        className={getModalClass("zz-modal-ghost", isOpen)}
         aria-hidden="true"
-        onClick={dismissible ? hideModal : undefined}
+        onClick={dismissible ? close : undefined}
       />
     </>
   );

@@ -50,7 +50,7 @@ const EmptyState: React.FC<EmptyStateProps> = ({
   description,
   actions,
 }) => (
-  <div className="empty-state-root">
+  <div className="zz-empty-state-root">
     <Icon icon={icon} size="lg" />
     <EmptyStateContent title={title} description={description} />
     {actions && <div className="empty-state-footer">{actions}</div>}

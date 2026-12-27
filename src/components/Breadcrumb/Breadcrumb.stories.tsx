@@ -203,8 +203,8 @@ export const InsideHeader: Story = {
         display: "flex",
         alignItems: "center",
         padding: "12px 24px",
-        background: "var(--s-color-fill-default, #fff)",
-        borderBottom: "1px solid var(--s-color-border-default, #eee)",
+        background: "var(--s-color-fill-default)",
+        borderBottom: "1px solid var(--s-color-border-default)",
         width: "500px",
       }}
     >

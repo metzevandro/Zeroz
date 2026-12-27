@@ -1,4 +1,4 @@
-.breadcrumb {
+.zz-breadcrumb {
   display: flex;
   gap: var(--s-spacing-xx-small);
   align-items: center;
@@ -15,7 +15,7 @@
 }
 
 @media screen and (max-width: 768px) {
-  .breadcrumb {
+  .zz-breadcrumb {
     display: none;
   }
 }

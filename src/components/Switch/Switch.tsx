@@ -2,27 +2,30 @@ import "./Switch.scss";
 import React from "react";
 import { SwitchProps } from "./Switch.types";
 import { useSwitch } from "./hooks/useSwitch";
+import { warnDeprecated } from "../../utils/warnDeprecated";
 import { getSwitchClassList } from "./utils/switch.utils";
 
 /**
  * `Switch` is an accessible toggle control rendered as a styled checkbox.
  *
- * It supports controlled usage via `modelValue` + `onUpdate`, disabled and
+ * It supports controlled usage via `checked` + `onChange`, disabled and
  * no-events modifiers, Enter key toggling, and auto-generated accessible ids.
  *
  * @example
  * ```tsx
  * // Uncontrolled
- * <Switch label="Enable notifications" onUpdate={setEnabled} />
+ * <Switch label="Enable notifications" onChange={setEnabled} />
  *
  * // Controlled
- * <Switch label="Dark mode" modelValue={isDark} onUpdate={setIsDark} />
+ * <Switch label="Dark mode" checked={isDark} onChange={setIsDark} />
  *
  * // Disabled
  * <Switch label="Feature unavailable" disabled />
  * ```
  */
 const Switch: React.FC<SwitchProps> = ({
+  checked: checkedProp,
+  onChange,
   modelValue,
   value,
   label,
@@ -32,12 +35,17 @@ const Switch: React.FC<SwitchProps> = ({
   noEvents = false,
   disabled = false,
   onUpdate,
+  "aria-label": ariaLabel,
 }) => {
+  if (modelValue !== undefined)
+    warnDeprecated("Switch", "modelValue", "checked");
+  if (onUpdate) warnDeprecated("Switch", "onUpdate", "onChange");
+
   const { uid, checked, handleChange, handleKeyDown } = useSwitch({
-    modelValue,
+    checked: checkedProp ?? modelValue,
     id,
     disabled,
-    onUpdate,
+    onChange: onChange ?? onUpdate,
   });
 
   return (
@@ -48,6 +56,7 @@ const Switch: React.FC<SwitchProps> = ({
         id={uid}
         value={value}
         name={name}
+        aria-label={ariaLabel}
         required={required}
         disabled={disabled}
         checked={checked}

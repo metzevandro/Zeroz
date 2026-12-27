@@ -8,7 +8,7 @@ import React from "react";
  *   isOpen={isOpen}
  *   title="Order Details"
  *   description="View the complete information for the selected order."
- *   toggleAside={handleToggle}
+ *   onClose={() => setIsOpen(false)}
  *   content={<AsideContent>...</AsideContent>}
  *   footer={<AsideFooter>...</AsideFooter>}
  * />
@@ -36,7 +36,12 @@ export interface AsideProps {
   footer?: React.ReactNode;
 
   /** Callback invoked when the panel is closed (via close button or overlay click) */
-  toggleAside: () => void;
+  onClose?: () => void;
+
+  /**
+   * @deprecated Use `onClose`.
+   */
+  toggleAside?: () => void;
 
   /**
    * Accessible label of the close button.

@@ -168,7 +168,7 @@ const actionRows: React.ReactNode[][] = [
         <ButtonIcon
           icon="delete"
           appearance="plain"
-          variant="warning"
+          variant="danger"
           size="sm"
           aria-label="Excluir Ana Souza"
         />
@@ -193,7 +193,7 @@ const actionRows: React.ReactNode[][] = [
         <ButtonIcon
           icon="delete"
           appearance="plain"
-          variant="warning"
+          variant="danger"
           size="sm"
           aria-label="Excluir Carlos Lima"
         />
@@ -218,7 +218,7 @@ const actionRows: React.ReactNode[][] = [
         <ButtonIcon
           icon="delete"
           appearance="plain"
-          variant="warning"
+          variant="danger"
           size="sm"
           aria-label="Excluir Jane Doe"
         />

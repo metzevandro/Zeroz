@@ -8,14 +8,12 @@ import {
   Cell,
 } from "recharts";
 
+import { useIsClient } from "../../hooks/useIsClient";
+import { usePrefersReducedMotion } from "../../hooks/usePrefersReducedMotion";
 import CustomTooltip from "../Tooltip/Tooltip";
 import CustomCaption from "../Caption/Caption";
 import { usePieSkeletonData } from "./PieChart.hooks";
-import {
-  processChartData,
-  resolveCellColor,
-  OTHERS_COLOR,
-} from "./PieChart.utils";
+import { processChartData, resolveCellColor } from "./PieChart.utils";
 import type { PieChartProps, PieDataItem } from "./PieChart.types";
 
 import "./PieChart.scss";
@@ -61,7 +59,9 @@ const PieChart: React.FC<PieChartProps> = ({
   nameKey,
   skeleton = false,
 }) => {
-  const skeletonData = usePieSkeletonData();
+  const skeletonData = usePieSkeletonData(skeleton);
+  const reducedMotion = usePrefersReducedMotion();
+  const isClient = useIsClient();
   const processedData = React.useMemo(() => processChartData(data), [data]);
 
   const displayData = skeleton ? skeletonData : processedData;
@@ -88,6 +88,8 @@ const PieChart: React.FC<PieChartProps> = ({
     );
   };
 
+  if (!isClient) return <div style={{ width, height }} />;
+
   return (
     <RechartsPieChart
       height={height}
@@ -105,7 +107,7 @@ const PieChart: React.FC<PieChartProps> = ({
             // Fatia "Outros" — exibe subitens detalhados
             if (item.keyName === "Outros" && item.others?.length) {
               return (
-                <div className="TooltipContent pie-chart-tooltip">
+                <div className="zz-tooltip-content zz-pie-chart-tooltip">
                   <div className="tooltip-others-header">
                     <div
                       className="tooltip-color-dot"
@@ -177,11 +179,20 @@ const PieChart: React.FC<PieChartProps> = ({
         innerRadius={skeleton ? 0 : type === "donut" ? innerRadius : 0}
         outerRadius={outerRadius}
         strokeWidth={1}
-        isAnimationActive={!skeleton}
+        isAnimationActive={!skeleton && !reducedMotion}
       >
         {displayData.map((entry, index) => {
           const color = resolveCellColor(entry, index);
-          return <Cell key={`cell-${index}`} fill={color} stroke={color} />;
+          return (
+            <Cell
+              key={`cell-${index}`}
+              fill={color}
+              stroke={color}
+              aria-label={
+                skeleton ? "Carregando" : `${entry.keyName}: ${entry.quantity}`
+              }
+            />
+          );
         })}
 
         {type === "donut" && (

@@ -10,8 +10,15 @@ import type { CardImageProps } from "../Card.types";
  *   <img src="/product.jpg" alt="Product photo" />
  * </CardImage>
  */
-const CardImage: React.FC<CardImageProps> = ({ children, ...rest }) => (
-  <div className="card-image" {...rest}>
+const CardImage: React.FC<CardImageProps> = ({
+  children,
+  className,
+  ...rest
+}) => (
+  <div
+    {...rest}
+    className={["card-image", className].filter(Boolean).join(" ")}
+  >
     {children}
   </div>
 );

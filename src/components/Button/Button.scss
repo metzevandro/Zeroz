@@ -1,4 +1,4 @@
-.button {
+.zz-button {
   box-shadow:
     var(--s-shadow-edge),
     0px 0px 0px 1px var(--b-color-base) inset,
@@ -10,7 +10,7 @@
   font: var(--s-typography-label-medium);
   border-radius: var(--s-border-radius-medium);
   white-space: nowrap;
-  width: 100%;
+  width: fit-content;
   height: 40px;
   box-sizing: border-box;
   -webkit-box-sizing: border-box;
@@ -20,6 +20,10 @@
   border: none;
   gap: var(--s-spacing-nano);
   cursor: pointer;
+
+  &.full-width {
+    width: 100%;
+  }
 
   &.sm {
     height: 32px;
@@ -140,6 +144,35 @@
     }
   }
 
+  &.danger {
+    background-color: var(--s-color-fill-danger);
+    color: var(--s-color-content-on-color);
+    box-shadow:
+      var(--s-shadow-edge),
+      0px 0px 0px 1px var(--s-color-border-danger) inset,
+      var(--s-shadow-bevel),
+      var(--s-shadow-action);
+
+    &:hover {
+      background-color: var(--s-color-fill-danger-hover);
+    }
+
+    &:focus-visible {
+      outline-width: var(--s-border-width-thin);
+      outline-color: var(--s-color-border-highlight);
+      outline-offset: var(--s-border-width-thin);
+      outline-style: solid;
+    }
+
+    &:disabled {
+      opacity: 0.64;
+      background-color: var(--s-color-fill-disable);
+      color: var(--s-color-content-disable);
+      border: var(--s-border-width-hairline) solid var(--s-color-border-default);
+      box-shadow: var(--s-shadow-action);
+    }
+  }
+
   &.is-loading {
     opacity: 0.64;
     border: var(--s-border-width-hairline) solid var(--s-color-border-default);
@@ -148,7 +181,7 @@
     box-shadow: var(--s-shadow-action);
     cursor: auto;
 
-    .loading {
+    .zz-loading {
       color: var(--s-color-content-disable);
     }
   }

@@ -66,7 +66,13 @@ const ImageUploader: React.FC<ImageUploaderProps> = ({
     handleRemoveFile,
     handleDragOver,
     handleDrop,
-  } = useImageUploader({ value, onChange, maxFileSize, multiple });
+  } = useImageUploader({
+    value,
+    onChange,
+    maxFileSize,
+    multiple,
+    disabled,
+  });
 
   const hasFiles = selectedFiles && selectedFiles.length > 0;
   const aspectRatio = `calc(${proportion})`;
@@ -74,7 +80,7 @@ const ImageUploader: React.FC<ImageUploaderProps> = ({
 
   return (
     <div
-      className="image-uploader"
+      className="zz-image-uploader"
       onDragOver={handleDragOver}
       onDrop={handleDrop}
     >

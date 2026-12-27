@@ -1,4 +1,4 @@
-.tag-root {
+.zz-tag-root {
   display: flex;
   gap: var(--s-spacing-quarck);
   padding: 0 0 0 var(--s-spacing-xx-small);
@@ -42,6 +42,15 @@
   &.warning {
     background-color: var(--s-color-fill-warning);
     color: var(--s-color-content-on-color);
+  }
+
+  .tag-content {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .tag-close {
+    flex-shrink: 0;
   }
 
   .sm.plain {

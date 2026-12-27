@@ -1,4 +1,4 @@
-.input-root {
+.zz-input-root {
   display: flex;
   flex-direction: column;
   gap: var(--s-spacing-nano);
@@ -43,23 +43,23 @@
     }
 
     &.error {
-      color: var(--s-color-content-warning);
-      background-color: var(--s-color-fill-warning-light);
-      border-color: var(--s-color-border-warning);
+      color: var(--s-color-content-danger);
+      background-color: var(--s-color-fill-danger-light);
+      border-color: var(--s-color-border-danger);
 
       input {
         &::placeholder {
-          color: var(--s-color-content-warning);
+          color: var(--s-color-content-danger);
         }
 
         &:-webkit-autofill {
-          -webkit-box-shadow: 0 0 0 30px var(--s-color-fill-warning-light) inset;
+          -webkit-box-shadow: 0 0 0 30px var(--s-color-fill-danger-light) inset;
           -webkit-text-fill-color: var(--s-color-content-default) !important;
         }
       }
 
       &:hover {
-        background-color: var(--s-color-fill-warning-light);
+        background-color: var(--s-color-fill-danger-light);
       }
 
       &:focus-within {
@@ -126,12 +126,12 @@
   }
 
   .input-error {
-    color: var(--s-color-content-warning);
+    color: var(--s-color-content-danger);
     font: var(--s-typography-caption-regular);
   }
 }
 
-.icon-transition {
+.zz-icon-transition {
   transition:
     transform 0.3s ease,
     opacity 0.3s ease;
@@ -140,9 +140,12 @@
 }
 
 // <button> reset: keeps the previous look of the clickable icon.
-.toggle-password {
+.zz-toggle-password {
   display: flex;
   align-items: center;
+  justify-content: center;
+  min-width: var(--s-spacing-medium);
+  min-height: var(--s-spacing-medium);
   background: none;
   color: inherit;
   font: inherit;

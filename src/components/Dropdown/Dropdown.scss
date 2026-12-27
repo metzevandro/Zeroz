@@ -1,4 +1,4 @@
-.dropdown-menu-root {
+.zz-dropdown-menu-root {
   position: relative;
 
   .dropdown-menu {
@@ -86,13 +86,13 @@
       border-radius: var(--s-border-radius-medium);
       background-color: var(--s-color-fill-default);
       color: var(--s-color-content-default);
-      justify-content: start;
+      justify-content: flex-start;
       display: flex;
       width: 100%;
     }
 
     .dropdown-menu-item {
-      justify-content: start;
+      justify-content: flex-start;
       cursor: pointer;
       width: 100%;
       font: var(--s-typography-paragraph-regular);

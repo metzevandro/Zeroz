@@ -1,4 +1,4 @@
-import { useState, useEffect, useId } from "react";
+import { useState, useEffect, useId, useRef } from "react";
 import {
   clamp,
   parseNumber,
@@ -14,20 +14,17 @@ interface UseInputNumberOptions {
 
 interface UseInputNumberReturn {
   uid: string;
-  numero: number | undefined;
+  text: string;
   increment: () => void;
   decrement: () => void;
   handleInputChange: (event: React.ChangeEvent<HTMLInputElement>) => void;
+  handleKeyDown: (event: React.KeyboardEvent<HTMLInputElement>) => void;
+  commit: () => void;
 }
 
-/**
- * Manages the numeric state and interaction logic for `InputNumber`:
- * - Initializes from `min` or `undefined`
- * - Syncs internal state when the controlled `value` prop changes
- * - Clamps typed and stepped values within `[min, max]`
- * - Fires `onChange` only when the value actually changes
- * - Generates a stable accessible `id` for the label/input association
- */
+const toText = (value: number | undefined) =>
+  value === undefined ? "" : String(value);
+
 export function useInputNumber({
   min,
   max,
@@ -37,53 +34,64 @@ export function useInputNumber({
   const generatedId = useId();
   const uid = `input-number-${generatedId}`;
 
-  const [numero, setNumero] = useState<number | undefined>(() =>
-    resolveInitialValue(min),
+  const [text, setText] = useState(() =>
+    toText(value ?? resolveInitialValue(min)),
   );
+  const currentRef = useRef<number | undefined>(
+    value ?? resolveInitialValue(min),
+  );
+  const previousValueRef = useRef(value);
 
-  // Sync controlled value from outside
   useEffect(() => {
-    if (value === undefined) return;
-    setNumero(value);
+    const wasCleared =
+      value === undefined && previousValueRef.current !== undefined;
+    previousValueRef.current = value;
+    if (value === undefined && !wasCleared) return;
+    currentRef.current = value;
+    setText(toText(value));
   }, [value]);
 
-  const emit = (next: number | undefined) => onChange?.(next);
-
-  const increment = () => {
-    setNumero((prev) => {
-      const base = prev ?? min ?? 0;
-      const next = clamp(base + 1, min, max);
-      if (next === prev) return prev;
-      emit(next);
-      return next;
-    });
+  const emit = (next: number | undefined) => {
+    if (next === currentRef.current) return;
+    currentRef.current = next;
+    onChange?.(next);
   };
 
-  const decrement = () => {
-    setNumero((prev) => {
-      const base = prev ?? min ?? 0;
-      const next = clamp(base - 1, min, max);
-      if (next === prev) return prev;
-      emit(next);
-      return next;
-    });
+  const commit = () => {
+    const parsed = parseNumber(text);
+    if (parsed === undefined) return;
+    const next = clamp(parsed, min, max);
+    setText(toText(next));
+    emit(next);
+  };
+
+  const stepBy = (delta: number) => {
+    const base = parseNumber(text) ?? currentRef.current ?? min ?? 0;
+    const next = clamp(base + delta, min, max);
+    setText(toText(next));
+    emit(next);
   };
 
   const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const raw = event.target.value;
-    let next: number | undefined;
+    setText(raw);
 
-    if (raw === "") {
-      next = undefined;
-    } else {
-      const parsed = parseNumber(raw);
-      next =
-        parsed !== undefined ? clamp(parsed, min, max) : (min ?? undefined);
-    }
-
-    setNumero(next);
-    emit(next);
+    const parsed = parseNumber(raw);
+    if (parsed === undefined) emit(undefined);
+    else if (clamp(parsed, min, max) === parsed) emit(parsed);
   };
 
-  return { uid, numero, increment, decrement, handleInputChange };
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
+    if (event.key === "Enter") commit();
+  };
+
+  return {
+    uid,
+    text,
+    increment: () => stepBy(1),
+    decrement: () => stepBy(-1),
+    handleInputChange,
+    handleKeyDown,
+    commit,
+  };
 }

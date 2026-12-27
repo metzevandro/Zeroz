@@ -40,7 +40,7 @@ import "./Badge.scss";
  * <Badge label="Draft" type="default" variant="default" />
  */
 const Badge: React.FC<BadgeProps> = ({ label, type, variant }) => (
-  <span className={`badge ${type} ${variant}`}>
+  <span className={`zz-badge ${type} ${variant}`}>
     <span>{label}</span>
   </span>
 );

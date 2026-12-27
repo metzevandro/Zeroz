@@ -21,7 +21,7 @@ garantindo consistência visual completa em desktop e mobile, sem OS picker nem 
 Em **mobile** (≤ 490px), o dropdown sobe como um bottom sheet ancorado à viewport,
 com alvos de toque maiores para seleção mais fácil.
 
-Suporta navegação por teclado: **Enter/Espaço** para abrir/fechar, **Escape** para fechar,
+Suporta teclado: **setas**, **Home/End**, **Enter/Espaço** para abrir e escolher, digitar as primeiras letras da opção, **Escape** para fechar,
 e \`aria-labelledby\` para associação acessível com o label.
 
 ### Quando usar
@@ -73,14 +73,13 @@ e \`aria-labelledby\` para associação acessível com o label.
     },
     error: {
       control: "boolean",
-      description:
-        "Renderiza o campo em estado de erro. Desativa a interação e exibe `errorMessage`.",
+      description: "Renderiza o campo em estado de erro. Exibe `textError`.",
       table: {
         defaultValue: { summary: "false" },
         type: { summary: "boolean" },
       },
     },
-    errorMessage: {
+    textError: {
       control: "text",
       description:
         "Mensagem de validação exibida abaixo do campo quando `error` é `true`.",
@@ -159,7 +158,7 @@ export const WithError: Story = {
     label: "País",
     options: paises,
     error: true,
-    errorMessage: "Selecione um país válido.",
+    textError: "Selecione um país válido.",
     onChange: () => {},
   },
 };
@@ -335,7 +334,7 @@ export const InAddressForm: Story = {
           ]}
           value={estado}
           error={erro}
-          errorMessage="Selecione um estado."
+          textError="Selecione um estado."
           onChange={(v) => {
             setEstado(v);
             setErro(false);

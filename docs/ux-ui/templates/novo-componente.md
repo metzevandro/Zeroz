@@ -10,7 +10,7 @@
 ```ts
 export interface NomeProps extends React.HTMLAttributes<HTMLDivElement> {
   /** Estilo semântico. @default "primary" */
-  variant?: "primary" | "secondary" | "success" | "warning";
+  variant?: "primary" | "secondary" | "success" | "warning" | "danger";
   /** Altura/padding. @default "md" */
   size?: "sm" | "md";
   /** Mostra spinner e bloqueia interação. @default false */

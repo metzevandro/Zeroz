@@ -1,4 +1,4 @@
-.input-number-root {
+.zz-input-number-root {
   box-sizing: border-box;
   width: 100%;
   display: flex;
@@ -173,14 +173,14 @@
     }
 
     .input.error {
-      background-color: var(--s-color-fill-warning-light);
-      border: var(--s-border-width-hairline) solid var(--s-color-border-warning);
-      color: var(--s-color-content-warning);
+      background-color: var(--s-color-fill-danger-light);
+      border: var(--s-border-width-hairline) solid var(--s-color-border-danger);
+      color: var(--s-color-content-danger);
     }
   }
 
   .textError {
-    color: var(--s-color-content-warning);
+    color: var(--s-color-content-danger);
     font: var(--s-typography-caption-regular);
   }
 }

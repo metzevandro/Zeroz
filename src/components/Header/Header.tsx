@@ -34,7 +34,7 @@ const Header: React.FC<HeaderProps> = ({
 }) => {
   const skeleton = isSkeleton ?? skeletonLegacy;
   return (
-    <header className="header-root">
+    <header className="zz-header-root">
       <div>
         <div className="header-action">
           <ButtonIcon

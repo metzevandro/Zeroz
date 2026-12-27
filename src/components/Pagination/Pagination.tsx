@@ -64,7 +64,7 @@ const Pagination: React.FC<PaginationProps> = ({
   const labelNode = <PaginationLabel label={label} skeleton={skeleton} />;
 
   return (
-    <nav className="Pagination" aria-label={ariaLabel}>
+    <nav className="zz-pagination" aria-label={ariaLabel}>
       {variant === "noLabel" && (
         <div className="noLabel">
           {leftButton}

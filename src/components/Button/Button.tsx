@@ -29,20 +29,24 @@ import { buildButtonClassName } from "./utils/buildButtonClassName";
  * <Button icon="plus" variant="primary">Add item</Button>
  *
  * // Loading state (e.g. async form submit)
- * <Button isLoading={isSubmitting}>Submit</Button>
+ * <Button type="submit" isLoading={isSubmitting}>Submit</Button>
  *
  * // Skeleton placeholder during data fetch
  * <Button isSkeleton>Submit</Button>
+ *
+ * // As wide as its container
+ * <Button isFullWidth>Continue</Button>
  *
  * // Small size for toolbars or compact UIs
  * <Button size="sm" variant="secondary">Filter</Button>
  * ```
  *
  * ## Recommended use cases
- * - Form submissions → `variant="primary"`
+ * - Form submissions → `type="submit"`, `variant="primary"`
  * - Cancel / back actions → `variant="secondary"`
  * - Confirmations (e.g. "Mark as done") → `variant="success"`
- * - Destructive or cautionary actions → `variant="warning"`
+ * - Cautionary actions → `variant="warning"`
+ * - Destructive actions → `variant="danger"`
  *
  * ## Good practices
  * - Always provide meaningful `children` (button label).
@@ -55,6 +59,8 @@ const ButtonComponent = forwardRef<HTMLButtonElement, ButtonProps>(
     {
       variant = "primary",
       size = "md",
+      type = "button",
+      isFullWidth = false,
       icon,
       isSkeleton = false,
       isLoading = false,
@@ -80,9 +86,10 @@ const ButtonComponent = forwardRef<HTMLButtonElement, ButtonProps>(
           size,
           isLoading,
           disabled: Boolean(disabled),
+          isFullWidth,
           className,
         }),
-      [variant, size, isLoading, disabled, className],
+      [variant, size, isLoading, disabled, isFullWidth, className],
     );
 
     if (process.env.NODE_ENV === "development" && icon && !children) {
@@ -104,6 +111,7 @@ const ButtonComponent = forwardRef<HTMLButtonElement, ButtonProps>(
     return (
       <button
         {...rest}
+        type={type}
         ref={(node) => {
           (
             internalRef as React.MutableRefObject<HTMLButtonElement | null>
@@ -114,6 +122,9 @@ const ButtonComponent = forwardRef<HTMLButtonElement, ButtonProps>(
               externalRef as React.MutableRefObject<HTMLButtonElement | null>
             ).current = node;
         }}
+        style={
+          isSkeleton ? { ...rest.style, visibility: "hidden" } : rest.style
+        }
         className={buttonClassName}
         disabled={disabled || isLoading}
         // A native `aria-label` passed through props must not be overwritten by the legacy `ariaLabel`.

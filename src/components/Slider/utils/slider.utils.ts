@@ -1,3 +1,8 @@
+function countDecimals(value: number): number {
+  const [base, exponent] = String(value).split("e-");
+  return (base.split(".")[1]?.length ?? 0) + Number(exponent ?? 0);
+}
+
 /**
  * Clamps `value` within `[min, max]`.
  */
@@ -14,8 +19,10 @@ export function snapToStep(
   min: number,
   max: number,
 ): number {
-  const snapped = Math.round(value / step) * step;
-  return clamp(snapped, min, max);
+  if (!(step > 0)) return clamp(value, min, max);
+  const snapped = min + Math.round((value - min) / step) * step;
+  const decimals = Math.max(countDecimals(step), countDecimals(min));
+  return clamp(Number(snapped.toFixed(decimals)), min, max);
 }
 
 /**
@@ -23,7 +30,7 @@ export function snapToStep(
  */
 export function toPercent(value: number, min: number, max: number): number {
   if (max === min) return 0;
-  return ((value - min) / (max - min)) * 100;
+  return clamp(((value - min) / (max - min)) * 100, 0, 100);
 }
 
 /**

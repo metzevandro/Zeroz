@@ -29,7 +29,7 @@ export default function Skeleton({
   return (
     <div
       aria-hidden="true"
-      className={`skeleton ${circle ? "circle" : "no-circle"}`}
+      className={`zz-skeleton ${circle ? "circle" : "no-circle"}`}
       style={{
         width,
         height,

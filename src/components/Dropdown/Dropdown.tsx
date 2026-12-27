@@ -33,10 +33,10 @@ import { DropdownProps } from "./Dropdown.types";
  */
 const Dropdown: React.FC<DropdownProps> = ({
   children,
-  visible,
+  visible = false,
   align = "left",
 }) => (
-  <div className="dropdown-menu-root">
+  <div className="zz-dropdown-menu-root">
     <div
       className={[
         "dropdown-menu",

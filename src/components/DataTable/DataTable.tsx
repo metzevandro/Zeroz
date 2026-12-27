@@ -105,7 +105,7 @@ const DataTable: React.FC<DataTableProps> = ({
   const [rowHeight, setRowHeight] = useState(DEFAULT_ROW_HEIGHT);
 
   return (
-    <div className="data-table">
+    <div className="zz-data-table">
       {onSearch ? (
         <DataTableHeader
           skeleton={isInitialLoading}
@@ -146,12 +146,14 @@ const DataTable: React.FC<DataTableProps> = ({
         </div>
 
         {isEmpty ? (
-          <div className="data-table-body-empty">
-            <EmptyState
-              title="Nenhum resultado encontrado"
-              description="Tente ajustar os termos de pesquisa para encontrar o que procura."
-              icon="search_off"
-            />
+          <div className="data-table-body-empty" role="row">
+            <div role="cell">
+              <EmptyState
+                title="Nenhum resultado encontrado"
+                description="Tente ajustar os termos de pesquisa para encontrar o que procura."
+                icon="search_off"
+              />
+            </div>
           </div>
         ) : (
           <DataTableBody

@@ -42,7 +42,7 @@ import "./Brand.scss";
  * <Brand src="/logo.png" alt="Acme Corp logo" size="lg" loading="lazy" />
  */
 const Brand: React.FC<BrandProps> = ({ src, alt = "", size, ...rest }) => (
-  <div className={`brand-root ${size}`}>
+  <div className={`zz-brand-root ${size}`}>
     <img src={src} alt={alt} {...rest} />
   </div>
 );

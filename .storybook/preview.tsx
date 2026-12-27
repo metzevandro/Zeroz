@@ -3,6 +3,8 @@ import { themes } from "storybook/theming";
 import { brand, BrandMode } from "./decorators/brand-mode";
 import { ThemeProvider } from "./providers/ThemeProvider";
 import { ThemedDocsContainer } from "./containers/ThemedDocsContainer";
+import "../src/reset.scss";
+import "../src/styles.scss";
 import "./global-storybook.css";
 import { INITIAL_VIEWPORTS } from "storybook/viewport";
 

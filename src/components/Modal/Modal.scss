@@ -1,4 +1,4 @@
-.modal-root {
+.zz-modal-root {
   position: fixed;
   width: 488px;
   border-radius: var(--s-border-radius-medium);
@@ -23,6 +23,23 @@
     box-shadow: var(--s-shadow-modal);
     opacity: 1;
     visibility: visible;
+  }
+
+  &.is-scrollable {
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100vh - var(--s-spacing-xx-large));
+    overflow-y: auto;
+
+    > * {
+      flex-shrink: 0;
+    }
+
+    .modal-content {
+      flex: 0 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+    }
   }
 
   .modal-header {
@@ -61,10 +78,17 @@
     padding: var(--s-spacing-medium);
     border-radius: 0 0 var(--s-border-radius-medium)
       var(--s-border-radius-medium);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-spacing-xx-small);
+
+    > :only-child:not(.zz-button) {
+      flex: 1;
+    }
   }
 }
 
-.modal-ghost {
+.zz-modal-ghost {
   width: 100vw;
   height: 100vh;
   z-index: 98;
@@ -85,7 +109,7 @@
 }
 
 @media screen and (max-width: 490px) {
-  .modal-root {
+  .zz-modal-root {
     position: fixed;
     width: 88%;
   }

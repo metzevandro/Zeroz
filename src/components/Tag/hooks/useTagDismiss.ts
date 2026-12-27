@@ -1,4 +1,4 @@
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect, useRef } from "react";
 
 interface UseTagDismissOptions {
   animationDuration?: number;
@@ -6,7 +6,6 @@ interface UseTagDismissOptions {
 }
 
 interface UseTagDismissReturn {
-  isDismissed: boolean;
   isClosing: boolean;
   handleClose: () => void;
 }
@@ -14,23 +13,26 @@ interface UseTagDismissReturn {
 /**
  * Manages the tag dismiss lifecycle:
  * 1. `handleClose` is called → `isClosing` becomes `true` (CSS animation starts)
- * 2. After `animationDuration` ms → `isDismissed` becomes `true` (tag removed)
- * 3. `onClose` is fired after the animation completes, not before
+ * 2. After `animationDuration` ms → `onClose` is fired and the parent removes the tag
+ * 3. If the parent keeps it, the tag shows up again
  */
 export function useTagDismiss({
   animationDuration = 200,
   onClose,
 }: UseTagDismissOptions): UseTagDismissReturn {
   const [isClosing, setIsClosing] = useState(false);
-  const [isDismissed, setIsDismissed] = useState(false);
+  const timerRef = useRef<ReturnType<typeof setTimeout>>(undefined);
+
+  useEffect(() => () => clearTimeout(timerRef.current), []);
 
   const handleClose = useCallback(() => {
     setIsClosing(true);
-    setTimeout(() => {
-      setIsDismissed(true);
+    clearTimeout(timerRef.current);
+    timerRef.current = setTimeout(() => {
       onClose?.();
+      setIsClosing(false);
     }, animationDuration);
   }, [animationDuration, onClose]);
 
-  return { isDismissed, isClosing, handleClose };
+  return { isClosing, handleClose };
 }

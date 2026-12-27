@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useCallback, useRef } from "react";
 import { createPortal } from "react-dom";
+import { useIsClient } from "../../../hooks/useIsClient";
 import Notification from "../Notification";
 import { NotificationContainerProps } from "../Notification.types";
 
@@ -22,6 +23,7 @@ interface ItemState {
 export function NotificationContainer({
   notifications,
 }: NotificationContainerProps) {
+  const isClient = useIsClient();
   const [itemStates, setItemStates] = useState<ItemState[]>([]);
   const notificationsRef = useRef(notifications);
   notificationsRef.current = notifications;
@@ -67,8 +69,10 @@ export function NotificationContainer({
     }, EXIT_DURATION);
   }, []);
 
+  if (!isClient) return null;
+
   return createPortal(
-    <div className="notification-container">
+    <div className="zz-notification-container">
       {itemStates.map(({ id, isVisible, isExiting }) => {
         const entry = notificationsRef.current.find((n) => n.id === id);
         if (!entry) return null;

@@ -22,7 +22,7 @@ export function DescriptionListItem({
 
   return (
     <div
-      className={`description-list-root ${direction}`}
+      className={`zz-description-list-root ${direction}`}
       style={getDividerStyle(hasDivider)}
     >
       <div className="title">{title}</div>

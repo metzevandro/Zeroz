@@ -11,10 +11,10 @@ export type { LayoutColumns, LayoutProps };
  * that will be applied to each child slot, based on a 12-column grid.
  */
 const COLUMN_SLOT_CLASSES: Record<LayoutColumns, string[]> = {
-  "1": ["col-12"],
-  "2 - Symmetric": ["col-6", "col-6"],
-  "2 - Asymmetric": ["col-8", "col-4"],
-  "3 - Symmetric": ["col-4", "col-4", "col-4"],
+  "1": ["zz-col-12"],
+  "2 - Symmetric": ["zz-col-6", "zz-col-6"],
+  "2 - Asymmetric": ["zz-col-8", "zz-col-4"],
+  "3 - Symmetric": ["zz-col-4", "zz-col-4", "zz-col-4"],
 };
 
 // ─── Component ────────────────────────────────────────────────────────────────
@@ -57,7 +57,10 @@ const Layout: React.FC<LayoutProps> = ({
   });
 
   return (
-    <div {...rest} className={["layout", className].filter(Boolean).join(" ")}>
+    <div
+      {...rest}
+      className={["zz-layout", className].filter(Boolean).join(" ")}
+    >
       {wrappedChildren}
     </div>
   );

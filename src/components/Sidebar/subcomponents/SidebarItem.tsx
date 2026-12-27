@@ -63,7 +63,7 @@ export const SidebarItem: React.FC<SidebarItemProps> = ({
       </div>
 
       <div
-        className={`Sidebar-item-children ${isActive ? "active" : ""}`}
+        className={`zz-sidebar-item-children ${isActive ? "active" : ""}`}
         style={{ maxHeight: isActive ? `${contentHeight}px` : "0px" }}
         ref={contentRef}
       >

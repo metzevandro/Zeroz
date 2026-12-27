@@ -50,7 +50,7 @@ const Sidebar: React.FC<SidebarProps> = ({
   return (
     <>
       <nav
-        className={`Sidebar ${toggle ? "open" : "close"}`}
+        className={`zz-sidebar ${toggle ? "open" : "close"}`}
         aria-label={ariaLabel}
       >
         <div className="brand">
@@ -76,7 +76,7 @@ const Sidebar: React.FC<SidebarProps> = ({
       </nav>
 
       <div
-        className={`Sidebar-overlay ${toggle ? "open" : "close"}`}
+        className={`zz-sidebar-overlay ${toggle ? "open" : "close"}`}
         onClick={closeSidebar}
         aria-hidden={toggle ? undefined : true}
       >

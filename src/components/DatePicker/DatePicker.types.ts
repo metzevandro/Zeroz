@@ -5,14 +5,15 @@ import React from "react";
 export interface DatePickerProps {
   /**
    * Controlled date value in `DD/MM/YYYY` format.
-   * When provided, the component uses this as the initial input value.
+   * An empty string shows an empty field, and so does omitting it.
    */
   value?: string;
 
   /**
    * Callback fired whenever the selected date changes,
    * either via the calendar or direct input typing.
-   * Receives the formatted date string `DD/MM/YYYY`.
+   * Receives the formatted date string `DD/MM/YYYY`, a partial one while
+   * typing, or an empty string when the field is cleared.
    */
   onChange: (value: string) => void;
 
@@ -20,6 +21,22 @@ export interface DatePickerProps {
    * Label displayed above the date input field.
    */
   label: string;
+
+  /**
+   * Field name, forwarded to the native `<input>`.
+   */
+  name?: string;
+
+  /**
+   * Marks the field as invalid. Use together with `textError`.
+   * @default false
+   */
+  error?: boolean;
+
+  /**
+   * Message shown when `error` is `true`. A typed date that does not exist shows its own message.
+   */
+  textError?: string;
 
   /**
    * When `true`, disables the input and prevents calendar interaction.
@@ -49,10 +66,10 @@ export interface DatePickerCalendarProps {
   /** Callback fired when the user selects a day in the calendar. */
   onSelectDate: (date: Date) => void;
 
-  /** Callback fired when the user confirms the selection ("Done" button). */
+  /** Callback fired when the user confirms the selection ("Concluir" button). */
   onClose: () => void;
 
-  /** Callback fired when the user resets to today's date ("Reset" button). */
+  /** Callback fired when the user resets to today's date ("Hoje" button). */
   onRevert: () => void;
 }
 

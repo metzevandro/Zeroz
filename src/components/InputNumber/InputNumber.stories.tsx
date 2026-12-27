@@ -298,7 +298,13 @@ export const RequiredValidation: Story = {
           onChange={setValue}
         />
         {!isEmpty && (
-          <p style={{ fontSize: "12px", color: "gray", margin: 0 }}>
+          <p
+            style={{
+              fontSize: "12px",
+              color: "var(--s-color-content-default)",
+              margin: 0,
+            }}
+          >
             Valor atual: {value}
           </p>
         )}
@@ -334,7 +340,13 @@ export const Controlled: Story = {
           value={qty}
           onChange={setQty}
         />
-        <p style={{ fontSize: "12px", color: "gray", margin: 0 }}>
+        <p
+          style={{
+            fontSize: "12px",
+            color: "var(--s-color-content-default)",
+            margin: 0,
+          }}
+        >
           Valor atual: <strong>{qty ?? "vazio (undefined)"}</strong>
         </p>
       </div>

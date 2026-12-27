@@ -4,7 +4,12 @@ import React from "react";
 export type ButtonSize = "sm" | "md";
 
 /** Available visual/semantic variants for the Button component. */
-export type ButtonVariant = "primary" | "secondary" | "success" | "warning";
+export type ButtonVariant =
+  | "primary"
+  | "secondary"
+  | "success"
+  | "warning"
+  | "danger";
 
 /**
  * Props for the Button component.
@@ -26,10 +31,24 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
    * - `"primary"` — highlighted action, filled with brand color.
    * - `"secondary"` — neutral, outlined style for secondary actions.
    * - `"success"` — green-tinted for confirmations or positive actions.
-   * - `"warning"` — amber-tinted for cautionary or destructive actions.
+   * - `"warning"` — amber-tinted for cautionary actions.
+   * - `"danger"` — red, for actions that delete or cannot be undone.
    * @default "primary"
    */
   variant?: ButtonVariant;
+
+  /**
+   * Native button type. Pass `"submit"` on the button that submits a form.
+   * @default "button"
+   */
+  type?: "button" | "submit" | "reset";
+
+  /**
+   * When `true`, the button fills the width of its container.
+   * By default it is as wide as its content.
+   * @default false
+   */
+  isFullWidth?: boolean;
 
   /**
    * Name of an icon to render before the button label.

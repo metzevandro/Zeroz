@@ -1,0 +1,105 @@
+.zz-radio-group {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+
+  .radio-group-legend {
+    font: var(--s-typography-label-medium);
+    color: var(--s-color-content-default);
+    margin-bottom: var(--s-spacing-xx-small);
+  }
+
+  .radio-group-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-spacing-x-small) var(--s-spacing-medium);
+
+    &.column {
+      flex-direction: column;
+    }
+  }
+
+  .radio-group-option {
+    display: flex;
+    align-items: center;
+    gap: var(--s-spacing-xx-small);
+    width: fit-content;
+    cursor: pointer;
+
+    &:has(:disabled) {
+      cursor: auto;
+    }
+  }
+
+  .radio-group-text {
+    font: var(--s-typography-paragraph-regular);
+    color: var(--s-color-content-default);
+  }
+
+  .radio-group-input {
+    appearance: none;
+    display: grid;
+    place-content: center;
+    flex-shrink: 0;
+    width: var(--s-spacing-medium);
+    height: var(--s-spacing-medium);
+    border: var(--s-border-width-thin) solid var(--s-color-border-control);
+    border-radius: var(--s-border-radius-pill);
+    background-color: var(--s-color-fill-default);
+    cursor: inherit;
+    transition:
+      background-color 0.18s ease,
+      border-color 0.18s ease;
+
+    &::before {
+      content: "";
+      width: var(--s-spacing-x-small);
+      height: var(--s-spacing-x-small);
+      border-radius: var(--s-border-radius-pill);
+      background-color: var(--s-color-content-on-color);
+      transform: scale(0);
+      transition: transform 0.18s ease;
+    }
+
+    &:checked {
+      border-color: var(--s-color-fill-highlight);
+      background-color: var(--s-color-fill-highlight);
+
+      &::before {
+        transform: scale(1);
+      }
+    }
+
+    &:hover:not(:disabled) {
+      border-color: var(--s-color-border-highlight);
+    }
+
+    &:focus-visible {
+      outline: var(--s-border-width-thin) solid var(--s-color-border-highlight);
+      outline-offset: var(--s-border-width-thin);
+    }
+
+    &:disabled {
+      border-color: var(--s-color-border-default);
+      background-color: var(--s-color-fill-disable);
+
+      &::before {
+        background-color: var(--s-color-content-disable);
+      }
+
+      & + .radio-group-text {
+        color: var(--s-color-content-disable);
+      }
+    }
+  }
+
+  &[aria-invalid="true"] .radio-group-input:not(:checked, :disabled) {
+    border-color: var(--s-color-border-danger);
+  }
+
+  .radio-group-error {
+    margin-top: var(--s-spacing-xx-small);
+    font: var(--s-typography-caption-regular);
+    color: var(--s-color-content-danger);
+  }
+}

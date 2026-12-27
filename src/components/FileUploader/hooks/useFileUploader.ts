@@ -45,6 +45,11 @@ export function useFileUploader({
     setSelectedFiles([]);
   }, [value]);
 
+  const update = (files: UploadedFile[]) => {
+    setSelectedFiles(files);
+    onChange(toFileList(files));
+  };
+
   const handleFileChange = (event: ChangeEvent<HTMLInputElement>) => {
     // Convert to array BEFORE resetting the input — resetting clears event.target.files
     // in some browsers, making the FileList empty even if files were selected.
@@ -62,11 +67,7 @@ export function useFileUploader({
       maxFileSize,
     );
 
-    setSelectedFiles((prev) => {
-      const newState = multiple ? [...prev, ...validated] : validated;
-      onChange(toFileList(newState));
-      return newState;
-    });
+    update(multiple ? [...selectedFiles, ...validated] : validated);
   };
 
   const handleTriggerInput = () => {
@@ -74,11 +75,7 @@ export function useFileUploader({
   };
 
   const handleRemoveFile = (id: string) => {
-    setSelectedFiles((prev) => {
-      const updated = prev.filter((f) => f.id !== id);
-      onChange(toFileList(updated));
-      return updated;
-    });
+    update(selectedFiles.filter((f) => f.id !== id));
   };
 
   return {

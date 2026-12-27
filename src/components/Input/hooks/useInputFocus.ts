@@ -12,7 +12,7 @@ import { RefObject } from "react";
  */
 export function useInputFocus(containerRef: RefObject<HTMLDivElement>) {
   const handleDivClick = (event: React.MouseEvent<HTMLDivElement>) => {
-    if ((event.target as HTMLElement).closest(".toggle-password")) return;
+    if ((event.target as HTMLElement).closest(".zz-toggle-password")) return;
 
     const inputElement = containerRef.current?.querySelector("input");
     if (!inputElement) return;

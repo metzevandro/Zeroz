@@ -113,7 +113,7 @@ export const Controlled: Story = {
           value={time}
           onChange={setTime}
         />
-        <small style={{ color: "gray" }}>
+        <small style={{ color: "var(--s-color-content-default)" }}>
           Current value: {time || "empty"}
         </small>
       </div>

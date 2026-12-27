@@ -23,10 +23,10 @@ Use os subcomponentes slot para garantir layout interno consistente:
 | \`FooterModal\`  | Envolve os botões de ação no rodapé                     |
 
 Quando \`dismissible\` é \`true\`, um botão de fechar aparece no header
-e clicar no overlay também dispara \`hideModal\`.
+e clicar no overlay também dispara \`onClose\`.
 
 > O Modal é **stateless** — o controle de visibilidade é sempre externo
-> via \`isOpen\` + \`hideModal\`.
+> via \`isOpen\` + \`onClose\`.
 
 ### Quando usar
 - Confirmar ações destrutivas (excluir, descartar)
@@ -75,8 +75,8 @@ e clicar no overlay também dispara \`hideModal\`.
       description: "Controla a visibilidade do modal.",
       table: { type: { summary: "boolean" } },
     },
-    hideModal: {
-      action: "hideModal",
+    onClose: {
+      action: "onClose",
       description: "Callback disparado quando o modal deve fechar.",
       table: { type: { summary: "() => void" } },
     },
@@ -117,7 +117,7 @@ type Story = StoryObj<typeof Modal>;
 const ModalDemo = ({
   label = "Abrir modal",
   ...props
-}: Omit<React.ComponentProps<typeof Modal>, "isOpen" | "hideModal"> & {
+}: Omit<React.ComponentProps<typeof Modal>, "isOpen" | "onClose"> & {
   label?: string;
 }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -128,7 +128,7 @@ const ModalDemo = ({
           {label}
         </Button>
       </div>
-      <Modal {...props} isOpen={isOpen} hideModal={() => setIsOpen(false)} />
+      <Modal {...props} isOpen={isOpen} onClose={() => setIsOpen(false)} />
     </>
   );
 };
@@ -162,7 +162,7 @@ export const Default: Story = {
               gap: "var(--s-spacing-xx-small)",
             }}
           >
-            <Button variant="warning" size="md">
+            <Button variant="danger" size="md">
               Excluir
             </Button>
             <Button variant="secondary" size="md">
@@ -370,7 +370,7 @@ export const DeleteConfirmation: Story = {
               gap: "var(--s-spacing-xx-small)",
             }}
           >
-            <Button variant="warning" size="md">
+            <Button variant="danger" size="md">
               Excluir permanentemente
             </Button>
             <Button variant="secondary" size="md">

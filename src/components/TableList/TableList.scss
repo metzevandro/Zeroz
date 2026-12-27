@@ -1,5 +1,10 @@
-.table-list-root {
+.zz-table-list-root {
   overflow: auto;
+
+  &:focus-visible {
+    outline: var(--s-border-width-thin) solid var(--s-color-border-highlight);
+    outline-offset: var(--s-border-width-thin);
+  }
 
   .table {
     border-spacing: 0;

@@ -28,7 +28,7 @@ import { AppShellProps } from "./AppShell.types";
  */
 
 const AppShell: React.FC<AppShellProps> = React.memo(({ children }) => (
-  <div className="app-shell">{children}</div>
+  <div className="zz-app-shell">{children}</div>
 ));
 
 AppShell.displayName = "AppShell";

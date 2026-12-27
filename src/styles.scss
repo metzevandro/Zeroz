@@ -8,12 +8,16 @@
 
 @import url("https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200");
 
+$zz-scope: ":where([class*='zz-'], [class*='zz-'] *)";
+
 :root {
   @include tokens.generateVars($semantic-spacing, spacing);
 
   @include tokens.generateVars($semantic-borders-width, border-width);
 
   @include tokens.generateVars($semantic-borders-radius, border-radius);
+
+  --s-font-family: #{$semantic-font-family};
 
   @include tokens.generateVars($semantic-font-size, font-size);
 
@@ -35,7 +39,7 @@
   }
 }
 
-* {
+#{$zz-scope} {
   border: none;
   padding: 0;
   margin: 0;
@@ -45,87 +49,71 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-::-webkit-scrollbar {
+#{$zz-scope}::-webkit-scrollbar {
   width: 8px;
   border-radius: 999px;
   background-color: var(--s-color-fill-default-hover);
 }
 
-::-webkit-scrollbar-thumb {
+#{$zz-scope}::-webkit-scrollbar-thumb {
   background-color: var(--s-color-fill-disable);
   border-radius: 999px;
 }
 
-.aleatory {
-  height: 250px;
-  overflow-y: hidden !important;
-}
-
-h1 {
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-body {
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-h1 {
+h1#{$zz-scope} {
   font: var(--s-typography-heading-x-large);
   color: var(--s-color-content-default);
 }
 
-h2 {
+h2#{$zz-scope} {
   font: var(--s-typography-heading-large);
   color: var(--s-color-content-default);
 }
 
-h3 {
+h3#{$zz-scope} {
   font: var(--s-typography-heading-medium);
   color: var(--s-color-content-default);
 }
 
-h4 {
+h4#{$zz-scope} {
   font: var(--s-typography-heading-small);
   color: var(--s-color-content-default);
 }
 
-h5 {
+h5#{$zz-scope} {
   font: var(--s-typography-heading-x-small);
   color: var(--s-color-content-default);
 }
 
-h6 {
+h6#{$zz-scope} {
   font: var(--s-typography-label-large);
   color: var(--s-color-content-default);
 }
 
-label {
+label#{$zz-scope} {
   font: var(--s-typography-label-medium);
   color: var(--s-color-content-default);
 }
 
-p {
+p#{$zz-scope} {
   font: var(--s-typography-paragraph-regular);
   color: var(--s-color-content-default);
 }
 
-strong {
+strong#{$zz-scope} {
   font: var(--s-typography-paragraph-strong);
   color: var(--s-color-content-default);
 }
 
-small {
+small#{$zz-scope} {
   font: var(--s-typography-caption-regular);
   color: var(--s-color-content-default);
 }
 
-// Acessibilidade (WCAG 2.3.3 / boa prática): respeita a preferência do sistema por menos movimento.
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
+  #{$zz-scope},
+  #{$zz-scope}::before,
+  #{$zz-scope}::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;

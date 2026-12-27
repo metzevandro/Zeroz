@@ -36,7 +36,7 @@ const CardDropdown: React.FC<CardDropdownProps> = ({
   const bodyId = React.useId();
 
   return (
-    <div className="card-dropdown">
+    <div className="zz-card-dropdown">
       <CardDropdownHeader
         title={title}
         description={description}

@@ -32,8 +32,12 @@ As props \`type\` e \`variant\` trabalham em conjunto para definir a aparência 
 | primary   | light     | Destaque claro com borda                   |
 | success   | default   | Sólido verde                               |
 | success   | light     | Verde claro com borda                      |
-| warning   | default   | Sólido vermelho                            |
-| warning   | light     | Vermelho claro com borda                   |
+| warning   | default   | Sólido laranja                             |
+| warning   | light     | Laranja claro com borda                    |
+| danger    | default   | Sólido vermelho                            |
+| danger    | light     | Vermelho claro com borda                   |
+| info      | default   | Sólido azul                                |
+| info      | light     | Azul claro com borda                       |
 
 ### Quando usar
 - Indicadores de status em tabelas e listas: "Ativo", "Pendente", "Enviado"
@@ -79,12 +83,17 @@ As props \`type\` e \`variant\` trabalham em conjunto para definir a aparência 
         "primary",
         "success",
         "warning",
+        "danger",
+        "info",
       ] satisfies BadgeVariant[],
       description:
         "Intenção semântica de cor. Combina com `type` para definir a aparência final.",
       table: {
         defaultValue: { summary: "default" },
-        type: { summary: '"default" | "primary" | "success" | "warning"' },
+        type: {
+          summary:
+            '"default" | "primary" | "success" | "warning" | "danger" | "info"',
+        },
       },
     },
   },
@@ -191,6 +200,8 @@ const ALL_VARIANTS: BadgeVariant[] = [
   "primary",
   "success",
   "warning",
+  "danger",
+  "info",
 ];
 const ALL_TYPES: BadgeType[] = ["default", "light"];
 

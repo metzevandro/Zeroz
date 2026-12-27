@@ -10,8 +10,9 @@ export interface FormData {
 export interface SavebarTriggerProps {
   /**
    * Form fields or any renderable content wrapped by the trigger.
-   * Direct children with a `name` prop are automatically made controlled —
-   * `SavebarTrigger` injects `value` and `onChange` into them.
+   * Fields with a `name` are automatically made controlled: `SavebarTrigger` injects `value`
+   * and `onChange` into direct children, and into nested ones whose `name` is a key of
+   * `initialValues`. A field inside your own component is not reached.
    */
   children: ReactNode;
 
@@ -35,9 +36,10 @@ export interface SavebarTriggerProps {
 
   /**
    * Callback fired when the user clicks save.
-   * Receives the current form values.
+   * Receives the current form values. Return a promise to keep the progress bar until it
+   * settles; if it rejects, the changes stay unsaved and the bar comes back.
    */
-  onSubmit: (values: FormData) => void;
+  onSubmit: (values: FormData) => void | Promise<void>;
 
   /**
    * Callback fired when the user clicks cancel.
@@ -45,12 +47,12 @@ export interface SavebarTriggerProps {
    */
   onCancel?: () => void;
 
-  /** Text shown on the left of the SaveBar. @default "You have unsaved changes" */
+  /** Text shown on the left of the SaveBar. @default "Você tem alterações não salvas" */
   label?: string;
 
-  /** Save button label. @default "Save" */
+  /** Save button label. @default "Salvar" */
   labelSave?: string;
 
-  /** Cancel button label. @default "Cancel" */
+  /** Cancel button label. @default "Cancelar" */
   labelCancel?: string;
 }

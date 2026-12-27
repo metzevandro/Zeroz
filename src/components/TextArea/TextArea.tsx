@@ -1,4 +1,4 @@
-import React, { forwardRef, useId } from "react";
+import React, { forwardRef, useId, useImperativeHandle } from "react";
 
 import type { TextAreaProps } from "./TextArea.types";
 
@@ -58,16 +58,12 @@ const TextArea = forwardRef<HTMLTextAreaElement, TextAreaProps>(
     },
     forwardedRef,
   ) => {
-    const {
-      internalValue,
-      textareaRef,
-      handleChange,
-      handleContainerClick,
-      handleContainerKeyDown,
-    } = useTextArea({ value, onChange });
+    const { internalValue, textareaRef, handleChange, handleContainerClick } =
+      useTextArea({ value, onChange });
 
-    const resolvedRef =
-      (forwardedRef as React.RefObject<HTMLTextAreaElement>) ?? textareaRef;
+    useImperativeHandle(forwardedRef, () => textareaRef.current!, [
+      textareaRef,
+    ]);
 
     const generatedId = useId();
     const textareaId = rest.id ?? generatedId;
@@ -78,21 +74,16 @@ const TextArea = forwardRef<HTMLTextAreaElement, TextAreaProps>(
     const showError = error && !disabled;
 
     return (
-      <div className="text-area-root">
+      <div className="zz-text-area-root">
         {label && (
           <label className="text-area-label" htmlFor={textareaId}>
             {label}
           </label>
         )}
 
-        <div
-          role="group"
-          className={containerClass}
-          onClick={handleContainerClick}
-          onKeyDown={handleContainerKeyDown}
-        >
+        <div className={containerClass} onClick={handleContainerClick}>
           <textarea
-            ref={resolvedRef}
+            ref={textareaRef}
             id={textareaId}
             placeholder={placeholder}
             disabled={disabled}

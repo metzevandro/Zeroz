@@ -2,7 +2,9 @@ export type NotificationVariant =
   | "primary"
   | "secondary"
   | "warning"
-  | "success";
+  | "success"
+  | "danger"
+  | "info";
 export type NotificationType = "float" | "inline";
 
 export interface NotificationProps {
@@ -27,6 +29,10 @@ export interface NotificationProps {
   disableButton?: boolean;
   buttonLabel?: string;
   onClickButton?: () => void;
+  /**
+   * Called when the notification closes: by the close button or, for a `float` notification
+   * that is not `dismissible`, when it hides itself after 5 seconds.
+   */
   onClose?: () => void;
   /**
    * Accessible label of the close button (only rendered when `dismissible`).

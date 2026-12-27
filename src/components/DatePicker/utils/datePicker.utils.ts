@@ -1,28 +1,28 @@
 import { CalendarDay } from "../DatePicker.types";
 
 export const MONTH_NAMES = [
-  "January",
-  "February",
-  "March",
-  "April",
-  "May",
-  "June",
-  "July",
-  "August",
-  "September",
-  "October",
-  "November",
-  "December",
+  "Janeiro",
+  "Fevereiro",
+  "Março",
+  "Abril",
+  "Maio",
+  "Junho",
+  "Julho",
+  "Agosto",
+  "Setembro",
+  "Outubro",
+  "Novembro",
+  "Dezembro",
 ] as const;
 
 export const WEEKDAY_LABELS = [
-  "Sunday",
-  "Monday",
-  "Tuesday",
-  "Wednesday",
-  "Thursday",
-  "Friday",
-  "Saturday",
+  "Domingo",
+  "Segunda-feira",
+  "Terça-feira",
+  "Quarta-feira",
+  "Quinta-feira",
+  "Sexta-feira",
+  "Sábado",
 ] as const;
 
 const CALENDAR_GRID_SIZE = 42;
@@ -94,4 +94,14 @@ export function buildYearRange(currentYear: number): number[] {
     { length: YEAR_RANGE.past + YEAR_RANGE.future + 1 },
     (_, i) => currentYear - YEAR_RANGE.past + i,
   );
+}
+
+export function caretAfterDigits(masked: string, digitCount: number): number {
+  if (digitCount <= 0) return 0;
+  let seen = 0;
+  for (let i = 0; i < masked.length; i++) {
+    if (/\d/.test(masked[i])) seen += 1;
+    if (seen === digitCount) return i + 1;
+  }
+  return masked.length;
 }

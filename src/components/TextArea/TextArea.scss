@@ -1,4 +1,4 @@
-.text-area-root {
+.zz-text-area-root {
   display: flex;
   flex-direction: column;
   gap: var(--s-spacing-nano);
@@ -77,17 +77,17 @@
     }
 
     &.error {
-      color: var(--s-color-content-warning);
-      background-color: var(--s-color-fill-warning-light);
+      color: var(--s-color-content-danger);
+      background-color: var(--s-color-fill-danger-light);
       cursor: not-allowed;
-      border: solid var(--s-border-width-hairline) var(--s-color-border-warning);
+      border: solid var(--s-border-width-hairline) var(--s-color-border-danger);
 
       textarea::placeholder {
-        color: var(--s-color-content-warning);
+        color: var(--s-color-content-danger);
       }
 
       &:hover {
-        background-color: var(--s-color-fill-warning-light);
+        background-color: var(--s-color-fill-danger-light);
       }
 
       &:focus-within {
@@ -102,7 +102,7 @@
   }
   .description {
     font: var(--s-typography-caption-regular);
-    color: var(--s-color-content-warning);
+    color: var(--s-color-content-danger);
     margin: 0;
   }
 }

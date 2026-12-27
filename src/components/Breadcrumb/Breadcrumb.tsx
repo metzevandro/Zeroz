@@ -48,7 +48,7 @@ const Breadcrumb: React.FC<BreadcrumbProps> = ({
   ariaLabel = "Trilha de navegação",
 }) => (
   <nav aria-label={ariaLabel}>
-    <ol className="breadcrumb">
+    <ol className="zz-breadcrumb">
       {items.map((item, index) => (
         <li key={item.href}>
           {isCurrentPage(index, items.length) ? (

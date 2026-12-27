@@ -1,7 +1,17 @@
 export interface CheckboxProps {
   /**
-   * Controlled checked state of the checkbox.
-   * When provided, the component syncs its internal state to this value.
+   * Controlled state. When given, the checkbox always shows this value: if the parent does
+   * not accept a change, nothing changes on screen.
+   */
+  checked?: boolean;
+
+  /**
+   * Called with the new boolean value when the user toggles the checkbox.
+   */
+  onChange?: (checked: boolean) => void;
+
+  /**
+   * @deprecated Use `checked`.
    */
   modelValue?: boolean;
 
@@ -56,8 +66,10 @@ export interface CheckboxProps {
   disabled?: boolean;
 
   /**
-   * Callback fired when the checked state changes.
-   * Receives the new boolean value.
+   * @deprecated Use `onChange`.
    */
   onUpdate?: (value: boolean) => void;
+
+  /** Accessible name. Required when there is no `label`. */
+  "aria-label"?: string;
 }

@@ -131,12 +131,19 @@ export const ActiveFilters: Story = {
 
     return (
       <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
-        <span style={{ fontSize: "12px", color: "gray" }}>
+        <span
+          style={{ fontSize: "12px", color: "var(--s-color-content-default)" }}
+        >
           Filtros ativos ({filters.length})
         </span>
         <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
           {filters.length === 0 ? (
-            <span style={{ fontSize: "12px", color: "gray" }}>
+            <span
+              style={{
+                fontSize: "12px",
+                color: "var(--s-color-content-default)",
+              }}
+            >
               Nenhum filtro ativo
             </span>
           ) : (
@@ -245,7 +252,7 @@ export const DismissAnimation: Story = {
           <div
             style={{
               fontSize: "11px",
-              color: "gray",
+              color: "var(--s-color-content-default)",
               display: "flex",
               flexDirection: "column",
               gap: "4px",

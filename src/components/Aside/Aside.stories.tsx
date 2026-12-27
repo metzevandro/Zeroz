@@ -75,8 +75,8 @@ Em viewports maiores, ocupa \`50%\`.
         type: { summary: "boolean" },
       },
     },
-    toggleAside: {
-      action: "toggleAside",
+    onClose: {
+      action: "onClose",
       description:
         "Callback chamado quando o usuário fecha o painel (botão de fechar ou clique no overlay).",
       table: {
@@ -123,7 +123,7 @@ type Story = StoryObj<typeof Aside>;
  */
 const AsideWithTrigger = ({
   isOpen: _isOpen,
-  toggleAside: _toggle,
+  onClose: _toggle,
   title,
   ...rest
 }: Partial<AsideProps>) => {
@@ -136,7 +136,7 @@ const AsideWithTrigger = ({
       <Aside
         {...rest}
         isOpen={isOpen}
-        toggleAside={toggleAside}
+        onClose={toggleAside}
         title={title ?? "Título do painel"}
       />
     </>
@@ -232,7 +232,9 @@ export const RecordDetails: Story = {
                 key={label}
                 style={{ display: "flex", flexDirection: "column", gap: "2px" }}
               >
-                <small style={{ color: "#888" }}>{label}</small>
+                <small style={{ color: "var(--s-color-content-default)" }}>
+                  {label}
+                </small>
                 <p style={{ margin: 0 }}>{value}</p>
               </div>
             ))}
@@ -263,14 +265,20 @@ export const ActivityLog: Story = {
               key={i}
               style={{
                 padding: "10px 0",
-                borderBottom: "1px solid #eee",
+                borderBottom: "1px solid var(--s-color-border-default)",
                 display: "flex",
                 justifyContent: "space-between",
                 alignItems: "center",
               }}
             >
               <p style={{ margin: 0 }}>Registro de atividade #{i + 1}</p>
-              <p style={{ color: "#888", fontSize: "13px", margin: 0 }}>
+              <p
+                style={{
+                  color: "var(--s-color-content-default)",
+                  fontSize: "13px",
+                  margin: 0,
+                }}
+              >
                 {(i % 28) + 1} mar. 2025
               </p>
             </div>
@@ -460,7 +468,7 @@ export const AccountSettings: Story = {
                   margin: "0 0 12px",
                   fontWeight: 600,
                   fontSize: "13px",
-                  color: "#444",
+                  color: "var(--s-color-content-default)",
                 }}
               >
                 Informações pessoais
@@ -492,7 +500,7 @@ export const AccountSettings: Story = {
                   margin: "0 0 12px",
                   fontWeight: 600,
                   fontSize: "13px",
-                  color: "#444",
+                  color: "var(--s-color-content-default)",
                 }}
               >
                 Segurança

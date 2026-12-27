@@ -1,11 +1,11 @@
-.description-list-root {
+.zz-description-list-root {
   width: 100%;
   height: 100%;
   display: flex;
   padding: var(--s-spacing-small) 0;
   justify-content: space-between;
 
-  align-items: start;
+  align-items: flex-start;
   margin: 0;
   margin-block-end: 0;
   margin-block-start: 0;

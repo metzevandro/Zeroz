@@ -46,6 +46,6 @@ export function processChartData(data: PieDataItem[]): PieDataItem[] {
  * Fatias "Outros" sempre recebem `OTHERS_COLOR`.
  */
 export function resolveCellColor(entry: PieDataItem, index: number): string {
-  if (entry.keyName === OTHERS_COLOR) return OTHERS_COLOR;
+  if (entry.keyName === OTHERS_LABEL) return OTHERS_COLOR;
   return entry.fill || DEFAULT_COLORS[index % DEFAULT_COLORS.length];
 }

@@ -40,12 +40,12 @@ const Savebar: React.FC<SavebarProps> = ({
   };
 
   return (
-    <div className="save-bar" role="region" aria-label={label}>
-      <div className="save-bar__content">
-        <p className="save-bar__label" role="status">
+    <div className="zz-save-bar" role="region" aria-label={label}>
+      <div className="zz-save-bar__content">
+        <p className="zz-save-bar__label" role="status">
           {label}
         </p>
-        <div className="save-bar__buttons">
+        <div className="zz-save-bar__buttons">
           <Button type="button" variant="success" onClick={handleSaveClick}>
             {labelSave}
           </Button>

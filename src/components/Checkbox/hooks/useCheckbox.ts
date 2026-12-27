@@ -1,10 +1,10 @@
-import { useState, useEffect, useId } from "react";
+import { useState, useId } from "react";
 
 interface UseCheckboxOptions {
-  modelValue?: boolean;
+  checked?: boolean;
   id?: string;
   disabled?: boolean;
-  onUpdate?: (value: boolean) => void;
+  onChange?: (value: boolean) => void;
 }
 
 interface UseCheckboxReturn {
@@ -16,31 +16,26 @@ interface UseCheckboxReturn {
 
 /**
  * Manages the internal state and interaction logic of `Checkbox`:
- * - Syncs internal checked state when `modelValue` changes externally
+ * - Follows `checked` when it is given; otherwise keeps its own state
  * - Generates a stable unique `id` when none is provided
  * - Handles toggle on change and on Enter key press
  */
 export function useCheckbox({
-  modelValue,
+  checked: controlledChecked,
   id,
   disabled,
-  onUpdate,
+  onChange,
 }: UseCheckboxOptions): UseCheckboxReturn {
-  const [checked, setChecked] = useState(modelValue ?? false);
+  const [internalChecked, setInternalChecked] = useState(false);
+  const checked = controlledChecked ?? internalChecked;
   const generatedId = useId();
   const uid = id ?? `ui-form-checkbox-${generatedId}`;
-
-  useEffect(() => {
-    if (modelValue !== undefined && modelValue !== checked) {
-      setChecked(modelValue);
-    }
-  }, [modelValue]);
 
   const handleChange = () => {
     if (disabled) return;
     const newValue = !checked;
-    setChecked(newValue);
-    onUpdate?.(newValue);
+    if (controlledChecked === undefined) setInternalChecked(newValue);
+    onChange?.(newValue);
   };
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {

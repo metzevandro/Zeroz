@@ -22,41 +22,36 @@ yarn add design-system-zeroz
 
 ## Configuração
 
-### 1. Importar os estilos
+Não precisa configurar nada: importe um componente e os estilos vêm junto, já com a marca `zeroz`.
 
-Importe os estilos uma única vez no ponto de entrada da sua aplicação (ex: `_app.tsx`, `layout.tsx`, `main.tsx`):
+Funciona assim no Vite e no Next.js. Se a sua ferramenta não carregar os estilos sozinha, importe-os uma vez no arquivo de entrada:
 
 ```tsx
-import "design-system-zeroz/dist/styles.css";
+import "design-system-zeroz/styles.css";
 ```
 
-### 2. Definir o tema do projeto
+### Reset global (opcional)
 
-Adicione o atributo `data-company="zeroz"` na tag `<html>` para aplicar as cores da marca:
+O Zeroz só estiliza os próprios componentes e o que está dentro deles. Para zerar margens e aplicar a tipografia na página inteira:
+
+```tsx
+import "design-system-zeroz/reset.css";
+```
+
+### Trocar a marca (opcional)
 
 ```html
-<html lang="pt-BR" data-company="zeroz">
+<html lang="pt-BR" data-company="whitelabel">
 ```
 
-Em **Next.js (App Router)**:
+Para usar as cores da sua empresa, veja o [guia de identidade visual](https://github.com/metzevandro/Zeroz/blob/master/docs/guia/03-identidade-visual.md).
 
-```tsx
-// app/layout.tsx
-export default function RootLayout({ children }) {
-  return (
-    <html lang="pt-BR" data-company="zeroz">
-      <body>{children}</body>
-    </html>
-  );
-}
-```
-
-### 3. Tema escuro (opcional)
+### Tema escuro (opcional)
 
 O design system suporta dark mode nativamente. Para ativá-lo, adicione `data-theme="dark"` na tag `<html>`:
 
 ```html
-<html lang="pt-BR" data-company="zeroz" data-theme="dark">
+<html lang="pt-BR" data-theme="dark">
 ```
 
 ---
@@ -92,7 +87,7 @@ export default function Page() {
 | `Card` | Contêiner de conteúdo |
 | `CardDropdown` | Card com menu dropdown |
 | `Checkbox` | Campo de seleção múltipla |
-| `DataPicker` | Seletor de data |
+| `DatePicker` | Seletor de data |
 | `DataTable` | Tabela de dados avançada |
 | `DescriptionList` | Lista de descrição chave-valor |
 | `Dropdown` | Menu suspenso |
@@ -100,7 +95,7 @@ export default function Page() {
 | `FileUploader` | Upload de arquivos |
 | `Header` | Cabeçalho da aplicação |
 | `Icon` | Ícone Material Symbols |
-| `Image` | Imagem com fallback |
+| `Image` | Imagem com esqueleto de carregamento |
 | `ImageUploader` | Upload de imagens com preview |
 | `Input` | Campo de texto |
 | `InputNumber` | Campo numérico |
@@ -116,7 +111,8 @@ export default function Page() {
 | `Pagination` | Controle de paginação |
 | `Progress` | Barra de progresso |
 | `ProgressIndicator` | Indicador de etapas |
-| `RadioButton` | Seleção única |
+| `RadioButton` | Opção de seleção única |
+| `RadioGroup` | Grupo de opções de seleção única |
 | `Savebar` | Barra de salvar flutuante |
 | `SavebarTrigger` | Acionador do Savebar |
 | `Sidebar` | Navegação lateral |
@@ -135,6 +131,10 @@ export default function Page() {
 ---
 
 ## Documentação e Storybook
+
+**[Guia de uso](https://github.com/metzevandro/Zeroz/blob/master/docs/guia/README.md)**: instalação, exemplos de cada componente e como dar identidade própria ao seu projeto.
+
+Vai atualizar? Veja o [CHANGELOG](https://github.com/metzevandro/Zeroz/blob/master/CHANGELOG.md).
 
 Veja todos os componentes, variantes e exemplos interativos no Storybook:
 

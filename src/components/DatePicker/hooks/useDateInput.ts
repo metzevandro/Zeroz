@@ -1,14 +1,15 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useLayoutEffect, useRef } from "react";
 import {
   formatDate,
   parseDate,
   applyDateMask,
+  caretAfterDigits,
 } from "../utils/datePicker.utils";
 
 interface UseDateInputOptions {
   value?: string;
   onChange: (value: string) => void;
-  onDateChange: (date: Date) => void;
+  onDateChange: (date: Date | null) => void;
 }
 
 interface UseDateInputReturn {
@@ -16,7 +17,6 @@ interface UseDateInputReturn {
   error: boolean;
   errorMessage: string;
   handleInputChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
-  handleKeyDown: (e: React.KeyboardEvent<HTMLInputElement>) => void;
   syncFromDate: (date: Date) => void;
 }
 
@@ -32,15 +32,34 @@ export function useDateInput({
   onChange,
   onDateChange,
 }: UseDateInputOptions): UseDateInputReturn {
-  const [inputValue, setInputValue] = useState(value || formatDate(new Date()));
+  const [inputValue, setInputValue] = useState(value ?? "");
   const [error, setError] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
+  const caretRef = useRef<{
+    input: HTMLInputElement;
+    position: number;
+  } | null>(null);
+
+  useLayoutEffect(() => {
+    const caret = caretRef.current;
+    caretRef.current = null;
+    if (caret && document.activeElement === caret.input) {
+      caret.input.setSelectionRange(caret.position, caret.position);
+    }
+  });
 
   useEffect(() => {
-    const next = value || formatDate(new Date());
+    if (value === undefined) return;
+    const next = value;
     setInputValue(next);
     const parsed = parseDate(next);
-    if (parsed) onDateChange(parsed);
+    if (parsed) {
+      onDateChange(parsed);
+      clearError();
+    } else if (next === "") {
+      onDateChange(null);
+      clearError();
+    }
   }, [value]);
 
   const clearError = () => {
@@ -53,6 +72,7 @@ export function useDateInput({
     onChange(formatted);
 
     if (formatted.length < 10) {
+      if (formatted === "") onDateChange(null);
       clearError();
       return;
     }
@@ -63,21 +83,34 @@ export function useDateInput({
       clearError();
     } else {
       setError(true);
-      setErrorMessage("Invalid date");
+      setErrorMessage("Data inválida. Use o formato DD/MM/AAAA.");
     }
   };
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const digits = e.target.value.replace(/[^\d]/g, "");
-    const formatted = applyDateMask(digits);
-    applyAndValidate(formatted);
-  };
+    const input = e.target;
+    const raw = input.value;
+    const onlyDigits = (text: string) => text.replace(/[^\d]/g, "");
 
-  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key !== "Backspace") return;
-    e.preventDefault();
-    const digits = inputValue.replace(/[^\d]/g, "").slice(0, -1);
+    let digits = onlyDigits(raw).slice(0, 8);
+    let digitsBeforeCaret = onlyDigits(
+      raw.slice(0, input.selectionStart ?? raw.length),
+    ).length;
+
+    const erasedSlash =
+      raw.length < inputValue.length && digits === onlyDigits(inputValue);
+    if (erasedSlash && digitsBeforeCaret > 0) {
+      digits =
+        digits.slice(0, digitsBeforeCaret - 1) +
+        digits.slice(digitsBeforeCaret);
+      digitsBeforeCaret -= 1;
+    }
+
     const formatted = applyDateMask(digits);
+    caretRef.current = {
+      input,
+      position: caretAfterDigits(formatted, digitsBeforeCaret),
+    };
     applyAndValidate(formatted);
   };
 
@@ -92,7 +125,6 @@ export function useDateInput({
     error,
     errorMessage,
     handleInputChange,
-    handleKeyDown,
     syncFromDate,
   };
 }

@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Checkbox } from "./index";
 import "../../styles.scss";
 import { Button } from "../Button";
@@ -16,7 +16,7 @@ const meta: Meta<typeof Checkbox> = {
 O **Checkbox** é um input de seleção acessível e controlável.
 
 Suporta estado indeterminado, modificadores \`disabled\` e \`noEvents\`,
-acionamento por teclado via Enter, e sincronização com \`modelValue\` externo.
+acionamento por teclado via Enter, e controle externo por \`checked\` + \`onChange\`.
 
 Um \`id\` único é gerado automaticamente via \`useId()\` quando nenhum é fornecido,
 garantindo que \`<label>\` e \`<input>\` estejam sempre corretamente associados (WCAG 2.1 SC 1.3.1).
@@ -24,8 +24,8 @@ garantindo que \`<label>\` e \`<input>\` estejam sempre corretamente associados 
 ### Estados disponíveis
 | Estado          | Descrição                                                              |
 |-----------------|------------------------------------------------------------------------|
-| Desmarcado      | Estado padrão — \`modelValue: false\`                                  |
-| Marcado         | Selecionado — \`modelValue: true\`                                     |
+| Desmarcado      | Estado padrão — \`checked: false\`                                  |
+| Marcado         | Selecionado — \`checked: true\`                                     |
 | Indeterminado   | Estado misto — usado em padrões de "selecionar todos"                  |
 | Desabilitado    | Bloqueado para interação — \`disabled: true\`                          |
 
@@ -33,7 +33,7 @@ garantindo que \`<label>\` e \`<input>\` estejam sempre corretamente associados 
 - O \`<label>\` e o \`<input>\` são sempre associados via \`htmlFor\` / \`id\`
 - Navegação e acionamento por teclado suportados nativamente (Tab + Enter)
 - \`indeterminate\` é aplicado via propriedade DOM nativa (\`el.indeterminate\`)
-- Sem \`label\` visível, garanta contexto acessível via \`aria-label\` no elemento pai
+- Sem \`label\` visível, passe \`aria-label\` no próprio componente
 
 ### Quando usar
 - Seleção de uma ou mais opções em uma lista
@@ -41,8 +41,8 @@ garantindo que \`<label>\` e \`<input>\` estejam sempre corretamente associados 
 - Padrão "selecionar todos" usando o estado \`indeterminate\`
 
 ### Quando não usar
-- Para seleção exclusiva de uma única opção — use \`RadioButton\`
-- Para alternância de estado com efeito imediato — considere o modo \`switch\` ou \`Toggle\`
+- Para seleção exclusiva de uma única opção — use \`RadioGroup\`
+- Para alternância de estado com efeito imediato — use \`Switch\`
         `,
       },
     },
@@ -58,10 +58,10 @@ garantindo que \`<label>\` e \`<input>\` estejam sempre corretamente associados 
         "Texto do label renderizado ao lado do checkbox. Quando omitido, apenas o checkbox é exibido.",
       table: { type: { summary: "string" } },
     },
-    modelValue: {
+    checked: {
       control: "boolean",
       description:
-        "Estado controlado do checkbox. Quando fornecido, sincroniza o estado interno com este valor.",
+        "Estado controlado do checkbox. Quando fornecido, o controle sempre mostra este valor.",
       table: {
         defaultValue: { summary: "false" },
         type: { summary: "boolean" },
@@ -102,8 +102,8 @@ garantindo que \`<label>\` e \`<input>\` estejam sempre corretamente associados 
         type: { summary: "boolean" },
       },
     },
-    onUpdate: {
-      action: "onUpdate",
+    onChange: {
+      action: "onChange",
       description:
         "Callback disparado quando o estado muda. Recebe o novo valor booleano.",
       table: { type: { summary: "(value: boolean) => void" } },
@@ -142,23 +142,51 @@ export const Default: Story = {
   name: "Default",
   args: {
     label: "Aceitar termos e condições",
-    modelValue: false,
+    checked: false,
     disabled: false,
     indeterminate: false,
+  },
+  render: (args) => {
+    const [checked, setChecked] = useState(args.checked);
+    useEffect(() => setChecked(args.checked), [args.checked]);
+    return (
+      <Checkbox
+        {...args}
+        checked={checked}
+        onChange={(next) => {
+          setChecked(next);
+          args.onChange?.(next);
+        }}
+      />
+    );
   },
 };
 
 // ─── 2. Estados individuais ───────────────────────────────────────────────────
 
 /**
- * Estado marcado — `modelValue: true`.
+ * Estado marcado — `checked: true`.
  * Use para pré-selecionar uma opção quando o valor inicial já é conhecido.
  */
 export const Checked: Story = {
   name: "Estado — marcado",
   args: {
     label: "Receber novidades por e-mail",
-    modelValue: true,
+    checked: true,
+  },
+  render: (args) => {
+    const [checked, setChecked] = useState(args.checked);
+    useEffect(() => setChecked(args.checked), [args.checked]);
+    return (
+      <Checkbox
+        {...args}
+        checked={checked}
+        onChange={(next) => {
+          setChecked(next);
+          args.onChange?.(next);
+        }}
+      />
+    );
   },
 };
 
@@ -195,7 +223,7 @@ export const DisabledChecked: Story = {
   name: "Estado — desabilitado (marcado)",
   args: {
     label: "Configuração bloqueada",
-    modelValue: true,
+    checked: true,
     disabled: true,
   },
 };
@@ -204,11 +232,11 @@ export const DisabledChecked: Story = {
 
 /**
  * Sem label — apenas o checkbox é renderizado.
- * Garanta contexto acessível via `aria-label` no elemento pai quando usar sem label.
+ * Passe `aria-label` no componente quando não houver label.
  */
 export const NoLabel: Story = {
   name: "Sem label",
-  args: {},
+  args: { "aria-label": "Selecionar item" },
 };
 
 // ─── 4. Uso controlado ────────────────────────────────────────────────────────
@@ -216,7 +244,7 @@ export const NoLabel: Story = {
 /**
  * Uso controlado com estado externo via `useState`.
  * Demonstra o padrão correto de uso em formulários:
- * `modelValue` recebe o estado e `onUpdate` atualiza o mesmo.
+ * `checked` recebe o estado e `onChange` atualiza o mesmo.
  */
 export const Controlled: Story = {
   name: "Controlado (com estado externo)",
@@ -232,8 +260,8 @@ export const Controlled: Story = {
       >
         <Checkbox
           label="Concordo com os termos de uso"
-          modelValue={checked}
-          onUpdate={setChecked}
+          checked={checked}
+          onChange={setChecked}
         />
         <small style={{ color: "var(--s-color-content-default)" }}>
           Valor atual: {checked ? "marcado" : "desmarcado"}
@@ -248,7 +276,7 @@ export const Controlled: Story = {
 /**
  * Padrão "selecionar todos" com estado indeterminado no checkbox pai.
  * O pai exibe `indeterminate` quando apenas alguns filhos estão selecionados,
- * `modelValue: true` quando todos estão, e `false` quando nenhum está.
+ * `checked: true` quando todos estão, e `false` quando nenhum está.
  */
 export const SelectAll: Story = {
   name: "Padrão — selecionar todos",
@@ -279,9 +307,9 @@ export const SelectAll: Story = {
       >
         <Checkbox
           label="Selecionar todos"
-          modelValue={allChecked}
+          checked={allChecked}
           indeterminate={someChecked}
-          onUpdate={toggleAll}
+          onChange={toggleAll}
         />
         <div
           style={{
@@ -295,8 +323,8 @@ export const SelectAll: Story = {
             <Checkbox
               key={option}
               label={option}
-              modelValue={selected.includes(option)}
-              onUpdate={(checked) => toggleOne(option, checked)}
+              checked={selected.includes(option)}
+              onChange={(checked) => toggleOne(option, checked)}
             />
           ))}
         </div>
@@ -334,18 +362,18 @@ export const PreferencesForm: Story = {
         <p>Notificações</p>
         <Checkbox
           label="Receber por e-mail"
-          modelValue={prefs.email}
-          onUpdate={() => toggle("email")}
+          checked={prefs.email}
+          onChange={() => toggle("email")}
         />
         <Checkbox
           label="Receber por SMS"
-          modelValue={prefs.sms}
-          onUpdate={() => toggle("sms")}
+          checked={prefs.sms}
+          onChange={() => toggle("sms")}
         />
         <Checkbox
           label="Notificações push"
-          modelValue={prefs.push}
-          onUpdate={() => toggle("push")}
+          checked={prefs.push}
+          onChange={() => toggle("push")}
         />
       </div>
     );
@@ -371,8 +399,8 @@ export const TermsAcceptance: Story = {
       >
         <Checkbox
           label="Li e aceito os Termos de Uso e a Política de Privacidade"
-          modelValue={accepted}
-          onUpdate={setAccepted}
+          checked={accepted}
+          onChange={setAccepted}
           required
         />
         <div style={{ width: "fit-content" }}>
@@ -399,15 +427,11 @@ export const AllStates: Story = {
         gap: "var(--s-spacing-x-small)",
       }}
     >
-      <Checkbox label="Desmarcado (padrão)" modelValue={false} />
-      <Checkbox label="Marcado" modelValue={true} />
+      <Checkbox label="Desmarcado (padrão)" checked={false} />
+      <Checkbox label="Marcado" checked={true} />
       <Checkbox label="Indeterminado" indeterminate={true} />
       <Checkbox label="Desabilitado (desmarcado)" disabled={true} />
-      <Checkbox
-        label="Desabilitado (marcado)"
-        modelValue={true}
-        disabled={true}
-      />
+      <Checkbox label="Desabilitado (marcado)" checked={true} disabled={true} />
     </div>
   ),
 };

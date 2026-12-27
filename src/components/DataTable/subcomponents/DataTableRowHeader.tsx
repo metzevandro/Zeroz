@@ -50,8 +50,9 @@ export const DataTableRowHeader: React.FC<DataTableRowHeaderProps> = ({
           ) : (
             <Checkbox
               indeterminate={someSelected}
-              modelValue={allSelected}
-              onUpdate={onSelectAll}
+              aria-label="Selecionar todas as linhas"
+              checked={allSelected}
+              onChange={onSelectAll}
             />
           )}
         </div>

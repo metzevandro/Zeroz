@@ -5,8 +5,13 @@
   @return tokens.getPrimitiveVar($p-typographies, font-weight, $font-weight)
     calc(tokens.getPrimitiveVar($p-typographies, font-size-base) * $font-size)
     "/" tokens.getPrimitiveVar($p-typographies, line-height, $line-height)
-    tokens.getPrimitiveVar($p-typographies, font-family-system);
+    var(--s-font-family);
 }
+
+$semantic-font-family: tokens.getPrimitiveVar(
+  $p-typographies,
+  font-family-system
+);
 
 $semantic-font-size: (
   base: tokens.getPrimitiveVar($p-typographies, font-size-base),

@@ -11,14 +11,19 @@ export interface InputSelectProps {
   label?: string;
 
   /**
-   * When `true`, renders the field in error styling and disables interaction.
-   * Use together with `errorMessage`.
+   * When `true`, renders the field in error styling. The user can still change the value.
+   * Use together with `textError`.
    * @default false
    */
   error?: boolean;
 
   /**
    * Validation message displayed below the field when `error` is `true`.
+   */
+  textError?: string;
+
+  /**
+   * @deprecated Use `textError`.
    */
   errorMessage?: string;
 
@@ -39,4 +44,14 @@ export interface InputSelectProps {
    * When provided, the component syncs its internal state to this value.
    */
   value?: string;
+
+  /**
+   * Field name. When set, the value is submitted with the surrounding `<form>`.
+   */
+  name?: string;
+
+  /**
+   * Accessible name, for when there is no visible `label`.
+   */
+  "aria-label"?: string;
 }

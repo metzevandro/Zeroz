@@ -7,7 +7,7 @@ export function getSwitchClassList(
   noEvents: boolean,
 ): string {
   return [
-    "ui-form-switch",
+    "zz-ui-form-switch",
     "-switch",
     disabled && "-disabled",
     noEvents && "-no-events",

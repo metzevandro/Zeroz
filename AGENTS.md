@@ -17,8 +17,8 @@ React 18/19 · TypeScript estrito · SCSS · Storybook 10 (a11y + Chromatic) · 
 
 ## Convenções
 - Pasta do componente: `Nome.tsx`, `Nome.types.ts`, `Nome.scss`, `Nome.stories.tsx`, `index.ts`, `hooks/`, `utils/`, `subcomponents/`.
-- Props: `variant` (`primary|secondary|success|warning`), `size` (`sm|md`), booleanos `isX`, erro `error`+`textError`, callbacks `onX`.
-- Classes kebab-case prefixadas pelo componente; estado `is-*`; sem `!important`.
+- Props: `variant` (`primary|secondary|success|warning|danger`), `size` (`sm|md`), booleanos `isX`, erro `error`+`textError`, callbacks `onX`.
+- Classes kebab-case prefixadas pelo componente, com `zz-` na raiz; estado `is-*`; sem `!important`.
 - Commits: `feat:`, `fix:`, `docs:`, `refactor:`.
 
 ## Fluxo de trabalho

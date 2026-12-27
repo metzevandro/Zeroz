@@ -1,4 +1,4 @@
-.input-time {
+.zz-input-time {
   position: relative;
   z-index: 1;
 
@@ -23,7 +23,7 @@
 
 // ── Infinite scroll column ─────────────────────────────────────────────────────
 
-.time-column {
+.zz-time-column {
   width: 64px;
 
   .time-column-scroll {
@@ -76,7 +76,7 @@
 
 // ── Item buttons ───────────────────────────────────────────────────────────────
 
-.input-time-buttons {
+.zz-input-time-buttons {
   background-color: transparent;
   color: var(--s-color-content-default);
   border-radius: var(--s-border-radius-small);

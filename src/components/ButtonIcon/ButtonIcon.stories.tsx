@@ -38,6 +38,7 @@ const meta: Meta<typeof ButtonIcon> = {
         "secondary",
         "success",
         "warning",
+        "danger",
         "on-color",
       ] satisfies ButtonIconVariant[],
       description: "Semantic color intent",
@@ -107,6 +108,7 @@ const ALL_VARIANTS: ButtonIconVariant[] = [
   "secondary",
   "success",
   "warning",
+  "danger",
 ];
 
 export const AllVariants: Story = {
@@ -183,7 +185,7 @@ export const OnColor: Story = {
         display: "flex",
         alignItems: "center",
         gap: "8px",
-        background: "var(--s-color-fill-highlight, #6366f1)",
+        background: "var(--s-color-fill-highlight)",
         padding: "16px",
         borderRadius: "8px",
       }}
@@ -226,7 +228,13 @@ export const FullMatrix: Story = {
             key={appearance}
             style={{ display: "flex", alignItems: "center", gap: "8px" }}
           >
-            <span style={{ width: "64px", fontSize: "12px", color: "#888" }}>
+            <span
+              style={{
+                width: "64px",
+                fontSize: "12px",
+                color: "var(--s-color-content-default)",
+              }}
+            >
               {appearance}
             </span>
             {ALL_VARIANTS.map((variant) => (

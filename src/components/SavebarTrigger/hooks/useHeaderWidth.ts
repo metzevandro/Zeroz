@@ -9,14 +9,16 @@ export function useHeaderWidth(): number | null {
 
   useEffect(() => {
     const update = () => {
-      const el = document.querySelector(".header-root") as HTMLElement | null;
+      const el = document.querySelector(
+        ".zz-header-root",
+      ) as HTMLElement | null;
       if (el) setWidth(el.offsetWidth);
     };
 
     update();
 
     const observer = new ResizeObserver(update);
-    const el = document.querySelector(".header-root") as HTMLElement | null;
+    const el = document.querySelector(".zz-header-root") as HTMLElement | null;
     if (el) observer.observe(el);
 
     return () => observer.disconnect();

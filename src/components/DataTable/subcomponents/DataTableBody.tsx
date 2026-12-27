@@ -4,6 +4,15 @@ import Skeleton from "../../Skeleton/Skeleton";
 import { DataTableRowContent } from "./DataTableRowContent";
 import { generateSkeletonRows } from "../utils/skeleton.utils";
 
+function getRowLabel(
+  row: Record<string, unknown>,
+  columnKeys: string[],
+  index: number,
+): string {
+  const key = columnKeys.find((k) => typeof row[k] === "string" && row[k]);
+  return `Selecionar ${key ? row[key] : `linha ${index + 1}`}`;
+}
+
 interface DataTableBodyProps {
   withCheckbox: boolean;
   columnWidths: number[];
@@ -98,9 +107,10 @@ export const DataTableBody: React.FC<DataTableBodyProps> = ({
                     <Skeleton height="24px" width="24px" />
                   ) : (
                     <Checkbox
+                      aria-label={getRowLabel(row, columnKeys, index)}
                       disabled={skeleton}
-                      modelValue={selectedRows.includes(rowId)}
-                      onUpdate={(checked) => onRowSelection(rowId, checked)}
+                      checked={selectedRows.includes(rowId)}
+                      onChange={(checked) => onRowSelection(rowId, checked)}
                     />
                   )}
                 </div>

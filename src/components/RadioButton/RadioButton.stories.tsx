@@ -37,6 +37,7 @@ const [selected, setSelected] = useState("a");
 \`\`\`
 
 ### Boas práticas
+- Para uma lista de opções, use \`RadioGroup\`: ele dá nome ao grupo e funciona com as setas do teclado
 - Sempre forneça um \`label\` para acessibilidade
 - Gerencie o estado externamente — apenas um botão do grupo deve estar \`checked\`
 - Use \`disabled\` de forma consistente no grupo quando a escolha não está disponível
@@ -133,11 +134,11 @@ export const DisabledChecked: Story = {
 
 /**
  * Sem label — apenas o círculo do radio é renderizado.
- * Garanta contexto acessível via `aria-label` no elemento pai quando usar sem label.
+ * Passe `aria-label` no componente quando não houver label.
  */
 export const NoLabel: Story = {
   name: "Sem label",
-  args: { checked: false },
+  args: { checked: false, "aria-label": "Opção A" },
 };
 
 // ─── 3. Matriz de estados ─────────────────────────────────────────────────────
@@ -274,6 +275,7 @@ export const PlanSelector: Story = {
             onClick={() => setPlan(label)}
           >
             <RadioButton
+              aria-label={label}
               checked={plan === label}
               onChange={() => setPlan(label)}
             />
@@ -330,7 +332,11 @@ export const PaymentMethod: Story = {
             }}
             onClick={() => setMethod(m)}
           >
-            <RadioButton checked={method === m} onChange={() => setMethod(m)} />
+            <RadioButton
+              aria-label={m}
+              checked={method === m}
+              onChange={() => setMethod(m)}
+            />
             <small>{m}</small>
           </div>
         ))}

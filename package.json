@@ -1,34 +1,49 @@
 {
   "name": "design-system-zeroz",
-  "version": "0.3.96",
+  "version": "0.4.0",
   "private": false,
   "main": "dist/index.cjs",
-  "module": "dist/index.js",
+  "module": "dist/auto/index.mjs",
   "types": "dist/index.d.ts",
   "exports": {
     ".": {
-      "import": "./dist/index.js",
-      "require": "./dist/index.cjs",
-      "types": "./dist/index.d.ts"
+      "types": "./dist/index.d.ts",
+      "module": "./dist/auto/index.mjs",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
     },
+    "./styles.css": "./dist/styles.css",
+    "./reset.css": "./dist/reset.css",
+    "./dist/styles.css": "./dist/styles.css",
+    "./package.json": "./package.json",
     "./*": {
-      "import": "./dist/components/*/index.js",
-      "require": "./dist/components/*/index.cjs",
-      "types": "./dist/components/*/index.d.ts"
+      "types": "./dist/components/*/index.d.ts",
+      "module": "./dist/auto/components/*/index.mjs",
+      "import": "./dist/components/*/index.mjs",
+      "require": "./dist/components/*/index.cjs"
     }
   },
   "files": [
     "dist",
     "src/scss"
   ],
+  "typesVersions": {
+    "*": {
+      "*": [
+        "dist/components/*/index.d.ts",
+        "*"
+      ]
+    }
+  },
   "sideEffects": [
     "*.css",
-    "*.scss"
+    "*.scss",
+    "./dist/auto/**/*.mjs"
   ],
   "scripts": {
-    "dev": "next dev",
+    "dev": "storybook dev -p 6006",
     "build": "rollup -c",
-    "start": "next start",
+    "prepublishOnly": "npm run build",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build"
   },
@@ -86,6 +101,14 @@
   ],
   "author": "evandrometz",
   "license": "MIT",
+  "homepage": "https://github.com/metzevandro/Zeroz#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/metzevandro/Zeroz.git"
+  },
+  "bugs": {
+    "url": "https://github.com/metzevandro/Zeroz/issues"
+  },
   "lint-staged": {
     "src/**/*.{ts,tsx}": [
       "prettier --write"

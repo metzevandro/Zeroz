@@ -57,7 +57,7 @@ const Tabs: React.FC<TabsProps> = ({ tabs, widthFull = false }) => {
     : undefined;
 
   return (
-    <div className="tab-root">
+    <div className="zz-tab-root">
       <div
         className="tab-item-group"
         ref={tabItemGroupRef}
@@ -72,7 +72,7 @@ const Tabs: React.FC<TabsProps> = ({ tabs, widthFull = false }) => {
             tabIndex={index === activeTab ? 0 : -1}
             aria-controls={panelId}
             style={tabButtonStyle}
-            className={`tab-item ${index === activeTab ? "tab-item-active" : ""}`}
+            className={`zz-tab-item ${index === activeTab ? "zz-tab-item-active" : ""}`}
             onClick={() => setActiveTab(index)}
             role="tab"
             aria-selected={index === activeTab}

@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { forwardRef, useEffect, useImperativeHandle } from "react";
 import Icon from "../Icon/Icon";
 import Skeleton from "../Skeleton/Skeleton";
 import { useButtonDimensions } from "./hooks/useButtonDimensions";
@@ -31,7 +31,7 @@ import "./ButtonIcon.scss";
  * - Always provide an `aria-label` — icon-only buttons have no visible text
  * - Use `appearance="plain"` for low-emphasis or repeated actions (e.g. table rows)
  * - Use `appearance="default"` for primary or prominent single actions
- * - Reserve `variant="warning"` for destructive actions (delete, remove)
+ * - Reserve `variant="danger"` for destructive actions (delete, remove)
  * - Pair `variant="on-color"` with colored backgrounds only
  *
  * @example
@@ -45,57 +45,71 @@ import "./ButtonIcon.scss";
  * <ButtonIcon appearance="default" variant="secondary" size="md" icon="edit" skeleton aria-label="Edit" />
  */
 
-const ButtonIcon: React.FC<ButtonIconProps> = ({
-  size,
-  appearance,
-  icon,
-  variant,
-  disabled,
-  skeleton: skeletonLegacy,
-  isSkeleton,
-  ...rest
-}) => {
-  const skeleton = isSkeleton ?? skeletonLegacy;
-  const [buttonRef, dimensions] = useButtonDimensions();
+const ButtonIcon = forwardRef<HTMLButtonElement, ButtonIconProps>(
+  (
+    {
+      type = "button",
+      size,
+      appearance,
+      icon,
+      variant,
+      disabled,
+      skeleton: skeletonLegacy,
+      isSkeleton,
+      className,
+      style,
+      ...rest
+    },
+    forwardedRef,
+  ) => {
+    const skeleton = isSkeleton ?? skeletonLegacy;
+    const [buttonRef, dimensions] = useButtonDimensions();
+    useImperativeHandle(forwardedRef, () => buttonRef.current!, [buttonRef]);
 
-  // An icon-only button has no visible text: it MUST have an accessible name (WCAG 4.1.2).
-  const hasAccessibleName = Boolean(
-    rest["aria-label"] || rest["aria-labelledby"] || rest.title,
-  );
-  useEffect(() => {
-    if (
-      process.env.NODE_ENV !== "production" &&
-      !skeleton &&
-      !hasAccessibleName
-    ) {
-      console.warn(
-        `[ButtonIcon] The "${icon}" button has no accessible name. Add \`aria-label\`.`,
-      );
-    }
-  }, [skeleton, hasAccessibleName, icon]);
+    // An icon-only button has no visible text: it MUST have an accessible name (WCAG 4.1.2).
+    const hasAccessibleName = Boolean(
+      rest["aria-label"] || rest["aria-labelledby"] || rest.title,
+    );
+    useEffect(() => {
+      if (
+        process.env.NODE_ENV !== "production" &&
+        !skeleton &&
+        !hasAccessibleName
+      ) {
+        console.warn(
+          `[ButtonIcon] The "${icon}" button has no accessible name. Add \`aria-label\`.`,
+        );
+      }
+    }, [skeleton, hasAccessibleName, icon]);
 
-  return (
-    <>
-      {skeleton && dimensions && (
-        <Skeleton
-          height={`${dimensions.height}px`}
-          width={`${dimensions.width}px`}
-        />
-      )}
-      <button
-        {...rest}
-        ref={buttonRef}
-        disabled={disabled}
-        style={
-          skeleton ? { visibility: "hidden", position: "absolute" } : undefined
-        }
-        className={`button-icon ${variant} ${size} ${appearance}`}
-      >
-        <Icon icon={icon} size={appearance === "default" ? "md" : size} />
-      </button>
-    </>
-  );
-};
+    return (
+      <>
+        {skeleton && dimensions && (
+          <Skeleton
+            height={`${dimensions.height}px`}
+            width={`${dimensions.width}px`}
+          />
+        )}
+        <button
+          {...rest}
+          type={type}
+          ref={buttonRef}
+          disabled={disabled}
+          style={
+            skeleton
+              ? { ...style, visibility: "hidden", position: "absolute" }
+              : style
+          }
+          className={["zz-button-icon", variant, size, appearance, className]
+            .filter(Boolean)
+            .join(" ")}
+        >
+          <Icon icon={icon} size={appearance === "default" ? "md" : size} />
+        </button>
+      </>
+    );
+  },
+);
 
 ButtonIcon.displayName = "ButtonIcon";
 

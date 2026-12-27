@@ -1,4 +1,4 @@
-.ui-form-switch {
+.zz-ui-form-switch {
   display: flex;
   align-items: center;
   position: relative;
@@ -27,7 +27,7 @@
     pointer-events: none;
   }
 
-  + .ui-form-checkbox {
+  + .zz-ui-form-checkbox {
     margin-top: var(--s-spacing-nano);
   }
 

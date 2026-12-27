@@ -65,7 +65,7 @@ const Input: React.FC<InputProps> = ({
   const isPasswordType = type === "password";
 
   return (
-    <div className="input-root">
+    <div className="zz-input-root">
       {label && (
         <div className="input-header">
           {skeleton ? (

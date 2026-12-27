@@ -35,6 +35,7 @@ export * from "./components/Pagination";
 export * from "./components/Progress";
 export * from "./components/ProgressIndicator";
 export * from "./components/RadioButton";
+export * from "./components/RadioGroup";
 export * from "./components/Savebar";
 export * from "./components/SavebarTrigger";
 export * from "./components/Sidebar";

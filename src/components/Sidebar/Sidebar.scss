@@ -1,4 +1,4 @@
-.Sidebar {
+.zz-sidebar {
   position: sticky;
   top: 0;
   height: 100vh;
@@ -162,7 +162,7 @@
   }
 }
 
-.Sidebar-item-children {
+.zz-sidebar-item-children {
   opacity: 0;
   max-height: 0;
   overflow: hidden;
@@ -175,20 +175,20 @@
   }
 }
 
-.Sidebar .Sidebar-item:hover .Sidebar-item-with-action-close {
+.zz-sidebar .Sidebar-item:hover .Sidebar-item-with-action-close {
   opacity: 1;
 }
 
-.Sidebar-overlay {
+.zz-sidebar-overlay {
   display: none;
 }
 
 @media screen and (max-width: 768px) {
-  .Sidebar {
+  .zz-sidebar {
     padding: var(--s-spacing-medium) var(--s-spacing-small);
   }
 
-  .Sidebar.close {
+  .zz-sidebar.close {
     border: none;
     left: -100vw;
     top: 0;
@@ -202,7 +202,7 @@
       visibility 0s linear 0.5s;
   }
 
-  .Sidebar.open {
+  .zz-sidebar.open {
     width: 256px;
     top: 0;
     left: 0;
@@ -216,7 +216,7 @@
     }
   }
 
-  .Sidebar-overlay {
+  .zz-sidebar-overlay {
     top: 0;
     right: 0;
     z-index: 998;
@@ -224,7 +224,7 @@
     background-color: var(--s-color-background-overlay);
     height: 100vh;
     width: 100%;
-    justify-content: end;
+    justify-content: flex-end;
     padding: var(--s-spacing-small);
 
     button {
@@ -232,7 +232,7 @@
     }
   }
 
-  .Sidebar-overlay.close {
+  .zz-sidebar-overlay.close {
     transition:
       opacity 0.3s,
       visibility 0s linear 0.3s;
@@ -241,7 +241,7 @@
     pointer-events: none;
   }
 
-  .Sidebar-overlay.open {
+  .zz-sidebar-overlay.open {
     top: 0;
     right: 0;
     display: flex;

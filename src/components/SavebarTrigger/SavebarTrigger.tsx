@@ -15,6 +15,9 @@ import { useFormTracker } from "./hooks/useFormTracker";
  * compares current input values against them on every keystroke — the SaveBar
  * appears when anything changes and disappears when everything is reverted.
  *
+ * While the promise returned by `onSubmit` is pending, a progress bar replaces the SaveBar.
+ * If it rejects, the changes stay unsaved and the SaveBar comes back.
+ *
  * @example
  * ```tsx
  * const [saved, setSaved] = useState({ name: "Jane", email: "jane@example.com" });
@@ -22,9 +25,6 @@ import { useFormTracker } from "./hooks/useFormTracker";
  * <SavebarTrigger
  *   initialValues={saved}
  *   onSubmit={(values) => setSaved(values)}
- *   label="You have unsaved changes"
- *   labelSave="Save"
- *   labelCancel="Cancel"
  * >
  *   <Input name="name"  label="Name"  />
  *   <Input name="email" label="Email" />
@@ -36,46 +36,41 @@ const SavebarTrigger: React.FC<SavebarTriggerProps> = ({
   initialValues,
   onSubmit,
   onCancel,
-  label = "You have unsaved changes",
-  labelSave = "Save",
-  labelCancel = "Cancel",
+  label = "Você tem alterações não salvas",
+  labelSave = "Salvar",
+  labelCancel = "Cancelar",
 }) => {
   const headerWidth = useHeaderWidth();
-  const { saving, progressValue, startSave, resetSave } = useSaveProgress();
+  const { saving, runSave } = useSaveProgress();
   const {
     formData,
     formChanged,
     resetToInitial,
-    commitSaved,
+    beginSave,
     injectControlledProps,
   } = useFormTracker({ initialValues });
 
   const saveBarStyle = headerWidth ? { width: `${headerWidth}px` } : {};
 
   const handleSave = () => {
-    startSave(() => {
-      commitSaved();
-      onSubmit(formData);
-    });
+    const { submitted, commit } = beginSave();
+    return runSave(() => onSubmit(submitted), commit);
   };
 
   const handleCancel = () => {
-    resetSave();
     resetToInitial();
     onCancel?.();
   };
 
-  const modifiedChildren = React.Children.map(children, injectControlledProps);
-
   return (
-    <div className="form-register-root">
+    <div className="zz-form-register-root">
       {saving && (
-        <div className="form-register-progress">
-          <Progress value={progressValue} label="Salvando alterações" />
+        <div className="zz-form-register-progress">
+          <Progress value={0} indeterminate label="Salvando alterações" />
         </div>
       )}
 
-      <div className="form-register-save-bar" style={saveBarStyle}>
+      <div className="zz-form-register-save-bar" style={saveBarStyle}>
         {formChanged && !saving && (
           <SaveBar
             label={label}
@@ -87,7 +82,7 @@ const SavebarTrigger: React.FC<SavebarTriggerProps> = ({
         )}
       </div>
 
-      <div>{modifiedChildren}</div>
+      <div>{injectControlledProps(children)}</div>
     </div>
   );
 };

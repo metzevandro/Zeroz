@@ -11,8 +11,15 @@ import type { CardFooterProps } from "../Card.types";
  *   <Button variant="secondary">Cancel</Button>
  * </CardFooter>
  */
-const CardFooter: React.FC<CardFooterProps> = ({ children, ...rest }) => (
-  <div className="card-footer" {...rest}>
+const CardFooter: React.FC<CardFooterProps> = ({
+  children,
+  className,
+  ...rest
+}) => (
+  <div
+    {...rest}
+    className={["card-footer", className].filter(Boolean).join(" ")}
+  >
     {children}
   </div>
 );

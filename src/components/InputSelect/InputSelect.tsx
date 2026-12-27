@@ -5,6 +5,9 @@ import { InputSelectProps } from "./InputSelect.types";
 import { useInputSelect } from "./hooks/useInputSelect";
 import { getTriggerClass } from "./utils/inputSelect.utils";
 import { SelectDropdown } from "./subcomponents/SelectDropdown";
+import { warnDeprecated } from "../../utils/warnDeprecated";
+
+const PLACEHOLDER = "Selecione uma opção";
 
 /**
  * `InputSelect` is a fully custom select field with a styled dropdown panel.
@@ -14,8 +17,8 @@ import { SelectDropdown } from "./subcomponents/SelectDropdown";
  * no unstyled native dropdown.
  *
  * Supports controlled usage via `value` + `onChange`, error and disabled states,
- * keyboard navigation (Enter/Space to open, Escape to close), and accessible
- * label association via `aria-labelledby`.
+ * and the keyboard of a native select: arrows, Home/End, Enter/Space, Escape and
+ * typing the first letters of an option.
  *
  * @example
  * ```tsx
@@ -31,14 +34,22 @@ const InputSelect: React.FC<InputSelectProps> = ({
   options,
   label,
   error = false,
-  errorMessage,
+  textError,
+  errorMessage: errorMessageLegacy,
   disabled = false,
   onChange,
   value,
+  name,
+  "aria-label": ariaLabel,
 }) => {
+  if (errorMessageLegacy !== undefined) {
+    warnDeprecated("InputSelect", "errorMessage", "textError");
+  }
+  const errorMessage = textError ?? errorMessageLegacy;
   const {
     uid,
     isOpen,
+    activeIndex,
     selectedOption,
     dropdownRef,
     triggerRef,
@@ -47,13 +58,14 @@ const InputSelect: React.FC<InputSelectProps> = ({
     close,
     selectOption,
     handleKeyDown,
-  } = useInputSelect({ value, disabled, error, onChange });
+  } = useInputSelect({ options, value, disabled, onChange });
 
   const labelId = label ? `${uid}-label` : undefined;
   const errorId = `${uid}-error`;
+  const listId = `${uid}-list`;
 
   return (
-    <div className="input-select-root" ref={dropdownRef}>
+    <div className="zz-input-select-root" ref={dropdownRef}>
       {label && (
         <label id={labelId} className="input-select-label" htmlFor={uid}>
           {label}
@@ -66,23 +78,41 @@ const InputSelect: React.FC<InputSelectProps> = ({
           ref={triggerRef}
           type="button"
           className={getTriggerClass(!!selectedOption, error, disabled)}
+          role="combobox"
           aria-haspopup="listbox"
           aria-expanded={isOpen}
-          // Label + the trigger itself, so screen readers announce the selected value too.
-          aria-labelledby={labelId ? `${labelId} ${uid}` : undefined}
+          aria-controls={listId}
+          aria-activedescendant={
+            isOpen && activeIndex >= 0 ? `${listId}-${activeIndex}` : undefined
+          }
+          aria-invalid={error || undefined}
+          aria-labelledby={labelId}
+          aria-label={label ? undefined : (ariaLabel ?? PLACEHOLDER)}
           aria-describedby={error && errorMessage ? errorId : undefined}
-          disabled={disabled || error}
+          disabled={disabled}
           onClick={isOpen ? close : open}
           onKeyDown={handleKeyDown}
         >
           <span className={selectedOption ? "" : "input-select-placeholder"}>
-            {selectedOption ?? label ?? "Select an option"}
+            {selectedOption ?? label ?? PLACEHOLDER}
           </span>
           <Icon icon="keyboard_arrow_down" size="sm" />
         </button>
 
+        {name && (
+          <input
+            type="hidden"
+            name={name}
+            value={selectedOption ?? ""}
+            disabled={disabled}
+          />
+        )}
+
         <SelectDropdown
           ref={panelRef}
+          id={listId}
+          labelId={labelId}
+          activeIndex={activeIndex}
           isOpen={isOpen}
           options={options}
           selected={selectedOption}

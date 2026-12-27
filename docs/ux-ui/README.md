@@ -18,6 +18,8 @@ Este conjunto de documentos é o **padrão vivo** de UX, UI e acessibilidade do 
 | Como proponho mudanças e evoluo o DS? | [07-processo-de-evolucao.md](07-processo-de-evolucao.md) |
 | Qual é o estado atual e o que precisa ser corrigido? | [08-auditoria-inicial.md](08-auditoria-inicial.md) |
 | Quais decisões já foram tomadas? | [09-registro-de-decisoes.md](09-registro-de-decisoes.md) |
+| O que falta para outras pessoas usarem o pacote? | [10-prontidao-para-uso.md](10-prontidao-para-uso.md) |
+| Como uso o Zeroz no meu projeto? | [Guia de uso](../guia/README.md) |
 | Quero criar um componente / abrir um PR | [templates/](templates/) |
 
 ## Convenções destes documentos

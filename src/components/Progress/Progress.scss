@@ -1,4 +1,4 @@
-.progress {
+.zz-progress {
   position: relative;
   width: 100%;
   height: 4px;
@@ -13,7 +13,7 @@
     width: 100%;
     overflow: hidden;
     background: var(--s-color-fill-highlight);
-    animation: loading 2s linear infinite;
+    animation: zz-loading 2s linear infinite;
   }
 
   .progress-bar {
@@ -27,11 +27,11 @@
   }
 
   .progress-bar-error {
-    background-color: var(--s-color-fill-warning);
+    background-color: var(--s-color-fill-danger);
   }
 }
 
-@keyframes loading {
+@keyframes zz-loading {
   0% {
     transform: translateX(-100%);
   }

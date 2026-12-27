@@ -1,4 +1,4 @@
-.page-root {
+.zz-page-root {
   grid-area: main;
   padding: var(--s-spacing-medium) var(--s-spacing-x-large);
   display: flex;
@@ -58,7 +58,7 @@
 }
 
 @media screen and (max-width: 768px) {
-  .page-root {
+  .zz-page-root {
     padding: var(--s-spacing-medium) var(--s-spacing-small);
     .page-header {
       .page-header-actions {

@@ -38,9 +38,9 @@ Variáveis: `--s-color-{grupo}-{nome}`.
 | Grupo | Uso | Nomes |
 |---|---|---|
 | `background` | Fundo de página/overlay | `default`, `highlight`, `overlay` |
-| `fill` | Superfícies e preenchimentos | `default`, `default-hover`, `default-light`, `disable`, `highlight[-hover\|-light]`, `success[-hover\|-light]`, `warning[-hover\|-light]` |
-| `border` | Bordas e contornos | `default`, `default-hover`, `highlight[-light]`, `success[-light]`, `warning[-light]` |
-| `content` | Texto e ícones | `default`, `light`, `placeholder`, `disable`, `on-color`, `highlight[-light]`, `success`, `warning` |
+| `fill` | Superfícies e preenchimentos | `default`, `default-hover`, `default-light`, `disable`, `highlight[-hover\|-light]`, `success[-hover\|-light]`, `warning[-hover\|-light]`, `danger[-hover\|-light]`, `info[-hover\|-light]` |
+| `border` | Bordas e contornos | `default`, `default-hover`, `highlight[-light]`, `success[-light]`, `warning[-light]`, `danger[-light]`, `info[-light]` |
+| `content` | Texto e ícones | `default`, `light`, `placeholder`, `disable`, `on-color`, `highlight[-light]`, `success`, `warning`, `danger`, `info` |
 | `chart` | Séries de gráficos | `1` … `10` |
 
 **Regras de uso**
@@ -48,22 +48,21 @@ Variáveis: `--s-color-{grupo}-{nome}`.
 - Texto secundário → `content-light`. Placeholder **nunca** substitui label.
 - Estado **só por cor é proibido** (WCAG 1.4.1): acompanhe com ícone e/ou texto.
 - Cada `fill-X` tem par `-hover` (interativo) e `-light` (fundos suaves, ex.: `Notification` inline).
-- Paleta primitiva: `purple, neutral, blue, green, yellow, orange, red, pink, ocean, teal` (escala 50–950). **`red`, `blue`, `ocean`, `yellow` e `pink` ainda não têm tokens semânticos de UI** — ver [08 · UX-01](08-auditoria-inicial.md).
+- Paleta primitiva: `purple, neutral, blue, green, yellow, orange, red, pink, ocean, teal` (escala 50–950). `ocean`, `yellow` e `pink` não têm tokens semânticos de UI.
 
-### Mapeamento semântico de intenção (Observado → Recomendado)
+### Mapeamento semântico de intenção
 
-| Intenção | Hoje | Recomendado |
-|---|---|---|
-| Ação principal / foco / seleção | `highlight` (marca) | manter |
-| Sucesso | `success` (verde 600) | manter |
-| Atenção | `warning` (laranja 600) | manter |
-| Erro de validação | `warning` ⚠ | novo `danger` (vermelho) |
-| Ação destrutiva | `warning` ⚠ | novo `danger` |
-| Informação neutra | `primary/secondary` | novo `info` (azul) |
+| Intenção | Token |
+|---|---|
+| Ação principal / foco / seleção | `highlight` (marca) |
+| Sucesso | `success` (verde 600) |
+| Atenção: pede cautela, mas dá para desfazer | `warning` (laranja 600) |
+| Erro de validação, falha e ação destrutiva | `danger` (vermelho 600) |
+| Informação neutra | `info` (azul 600) |
 
 ## Tipografia
 
-Fonte: **Inter** (variável 100–900). Base: `0.875rem` (14 px).
+Fonte: **Inter** (variável 100–900), definida em `--s-font-family`. Trocar esse token muda todos os textos. Base: `0.875rem` (14 px).
 Variável: `--s-typography-{nome}` (atalho `font:` completo) + `--s-font-size-base`, `--s-font-weight-*`, `--s-line-height-*`.
 
 | Token | Peso | Tamanho | Altura de linha | Elemento padrão |
@@ -82,7 +81,7 @@ Variável: `--s-typography-{nome}` (atalho `font:` completo) + `--s-font-size-ba
 | `caption-strong` | medium | ≈11,2 px | 24 px | — |
 
 **Regras**
-- Use o **elemento semântico** correto (`h1…h6`, `label`, `p`); o estilo vem do reset global. Hierarquia de títulos nunca pula níveis e há **um `h1` por página**.
+- Use o **elemento semântico** correto (`h1…h6`, `label`, `p`); o estilo vale dentro dos componentes. Fora deles, só com `design-system-zeroz/reset.css`. Hierarquia de títulos nunca pula níveis e há **um `h1` por página**.
 - Nunca defina `font-size` literal; use o token de tipografia.
 - Textos longos: largura máxima ~70 caracteres.
 - ⚠ `caption` (≈11,2 px) e `label-small` (≈12,6 px) ficam abaixo do mínimo recomendado de 12 px — ver [08 · UI-02](08-auditoria-inicial.md).

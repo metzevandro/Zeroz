@@ -47,7 +47,7 @@ const Tooltip: React.FC<TooltipProps> = ({ text, children, direction }) => {
 
   return (
     <div
-      className={`tooltip-root ${direction}`}
+      className={`zz-tooltip-root ${direction}`}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
       onFocus={handleFocus}
@@ -58,7 +58,7 @@ const Tooltip: React.FC<TooltipProps> = ({ text, children, direction }) => {
       <div
         id={tooltipId}
         role="tooltip"
-        className={`tooltip-container ${isVisible ? "visible" : ""}`}
+        className={`zz-tooltip-container ${isVisible ? "visible" : ""}`}
       >
         <p>{text}</p>
       </div>

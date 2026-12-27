@@ -23,7 +23,9 @@ export function PaginationArrowButton({
   return (
     <button
       type="button"
-      className={icon}
+      className={
+        direction === "left" ? "zz-pagination-previous" : "zz-pagination-next"
+      }
       disabled={disabled}
       onClick={onClick}
       aria-label={

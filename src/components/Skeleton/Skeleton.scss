@@ -15,10 +15,10 @@ $skeleton-gradient: linear-gradient(
   background-image: $skeleton-gradient;
   background-repeat: no-repeat;
   will-change: background-position;
-  animation: skeleton ease-in-out 2000ms forwards infinite;
+  animation: zz-skeleton ease-in-out 2000ms forwards infinite;
 }
 
-.skeleton {
+.zz-skeleton {
   position: relative;
   padding: 0px;
   border: none;
@@ -29,7 +29,7 @@ $skeleton-gradient: linear-gradient(
   box-shadow: var(--s-shadow-action);
 }
 
-.skeleton.no-circle::before {
+.zz-skeleton.no-circle::before {
   border-radius: var(--s-border-radius-medium);
   position: absolute;
   block-size: 100%;
@@ -38,7 +38,7 @@ $skeleton-gradient: linear-gradient(
   @include skeleton;
 }
 
-.skeleton.circle::before {
+.zz-skeleton.circle::before {
   border-radius: var(--s-border-radius-pill);
   position: absolute;
   block-size: 100%;
@@ -47,7 +47,7 @@ $skeleton-gradient: linear-gradient(
   @include skeleton;
 }
 
-@keyframes skeleton {
+@keyframes zz-skeleton {
   0% {
     background-position: 100% 0;
     background-size: 0%;

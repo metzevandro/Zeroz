@@ -33,7 +33,12 @@ export interface ModalProps {
    * Callback fired when the modal should close — either via the
    * close button or a backdrop click (when `dismissible` is `true`).
    */
-  hideModal: () => void;
+  onClose?: () => void;
+
+  /**
+   * @deprecated Use `onClose`.
+   */
+  hideModal?: () => void;
 
   /**
    * Main body content. Use `<ContentModal>` for consistent padding.

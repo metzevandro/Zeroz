@@ -10,8 +10,8 @@ const CustomTooltip: React.FC<TooltipProps<number, string>> = ({
 }) => {
   if (active && payload && payload.length) {
     return (
-      <div className="TooltipContent">
-        <small className="label">{`${label ? label : ""}`}</small>
+      <div className="zz-tooltip-content">
+        <small className="zz-tooltip-label">{`${label ? label : ""}`}</small>
         {payload.slice(0, 10).map((entry, index) => {
           let valueContent: React.ReactNode = entry.value;
           if (formatter) {

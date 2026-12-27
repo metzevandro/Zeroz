@@ -12,7 +12,7 @@ interface AvatarLetterProps {
  * @internal — For exclusive use inside the Avatar component
  */
 const AvatarLetter: React.FC<AvatarLetterProps> = ({ size, letter }) => (
-  <span className={`avatar-letter ${size}`} aria-hidden="true">
+  <span className={`zz-avatar-letter ${size}`} aria-hidden="true">
     {getAvatarInitials(letter)}
   </span>
 );

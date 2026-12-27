@@ -1,5 +1,5 @@
-import { useRef, useId } from "react";
-import { snapToStep, pixelToValue } from "../utils/slider.utils";
+import { useRef, useId, useState } from "react";
+import { snapToStep, pixelToValue, clamp } from "../utils/slider.utils";
 
 interface UseSliderOptions {
   value: number;
@@ -12,21 +12,24 @@ interface UseSliderOptions {
 interface UseSliderReturn {
   uid: string;
   trackRef: React.RefObject<HTMLDivElement>;
-  handleTrackInteraction: (e: React.MouseEvent<HTMLDivElement>) => void;
+  thumbRef: React.RefObject<HTMLDivElement>;
+  inputText: string;
+  handlePointerDown: (e: React.PointerEvent<HTMLDivElement>) => void;
+  handlePointerMove: (e: React.PointerEvent<HTMLDivElement>) => void;
+  handlePointerEnd: () => void;
   handleKeyDown: (e: React.KeyboardEvent<HTMLDivElement>) => void;
   handleInputChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
+  handleInputKeyDown: (e: React.KeyboardEvent<HTMLInputElement>) => void;
+  commitInput: () => void;
 }
+
+const PAGE_STEPS = 10;
 
 /**
  * Manages all interaction logic for `Slider`:
- * - Mouse drag (mousedown → mousemove → mouseup on `window`)
- * - Touch drag (touchstart → touchmove → touchend on `window`)
- * - Track click (resolves position instantly)
- * - Arrow key navigation (Left / Right with step)
- * - Direct numeric input
- *
- * Uses a single `trackRef` to measure the track rect — avoids the
- * brittle `document.getElementById("slider-background")` lookup from the original.
+ * - Drag and track click with mouse, touch or pen (Pointer Events)
+ * - Keyboard: arrows, `Home`, `End`, `PageUp` and `PageDown`
+ * - Numeric field, adjusted to `min`, `max` and `step` on blur or `Enter`
  */
 export function useSlider({
   value,
@@ -36,68 +39,88 @@ export function useSlider({
   onChange,
 }: UseSliderOptions): UseSliderReturn {
   const trackRef = useRef<HTMLDivElement>(null);
+  const thumbRef = useRef<HTMLDivElement>(null);
   const isDragging = useRef(false);
+  const [draft, setDraft] = useState<string | null>(null);
   const uid = `slider-${useId()}`;
 
-  const emit = (newValue: number) => onChange?.(newValue);
+  const emit = (next: number) => {
+    if (next !== value) onChange?.(next);
+  };
 
   const updateFromClientX = (clientX: number) => {
     if (!trackRef.current) return;
-    const next = pixelToValue(
-      clientX,
-      trackRef.current.getBoundingClientRect(),
-      step,
-      min,
-      max,
-    );
-    emit(next);
+    const rect = trackRef.current.getBoundingClientRect();
+    emit(pixelToValue(clientX, rect, step, min, max));
   };
 
-  const handleMouseMove = (e: MouseEvent) => updateFromClientX(e.clientX);
-
-  const handleTouchMove = (e: TouchEvent) => {
-    if (e.touches.length > 0) updateFromClientX(e.touches[0].clientX);
-  };
-
-  const handleDragEnd = () => {
-    isDragging.current = false;
-    window.removeEventListener("mousemove", handleMouseMove);
-    window.removeEventListener("touchmove", handleTouchMove);
-    window.removeEventListener("mouseup", handleDragEnd);
-    window.removeEventListener("touchend", handleDragEnd);
-  };
-
-  const startDrag = (clientX: number) => {
+  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.button > 0) return;
+    e.preventDefault();
     isDragging.current = true;
-    updateFromClientX(clientX);
-    window.addEventListener("mousemove", handleMouseMove);
-    window.addEventListener("touchmove", handleTouchMove);
-    window.addEventListener("mouseup", handleDragEnd);
-    window.addEventListener("touchend", handleDragEnd);
+    e.currentTarget.setPointerCapture?.(e.pointerId);
+    thumbRef.current?.focus({ preventScroll: true });
+    updateFromClientX(e.clientX);
   };
 
-  const handleTrackInteraction = (e: React.MouseEvent<HTMLDivElement>) => {
-    startDrag(e.clientX);
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (isDragging.current) updateFromClientX(e.clientX);
+  };
+
+  const handlePointerEnd = () => {
+    isDragging.current = false;
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
-    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+    const targets: Record<string, number> = {
+      ArrowLeft: value - step,
+      ArrowDown: value - step,
+      ArrowRight: value + step,
+      ArrowUp: value + step,
+      PageDown: value - step * PAGE_STEPS,
+      PageUp: value + step * PAGE_STEPS,
+      Home: min,
+      End: max,
+    };
+    if (!(e.key in targets)) return;
     e.preventDefault();
-    const delta = e.key === "ArrowLeft" ? -step : step;
-    const next = snapToStep(value + delta, step, min, max);
-    emit(next);
+    emit(snapToStep(targets[e.key], step, min, max));
   };
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setDraft(e.target.value);
     const parsed = parseFloat(e.target.value);
+    if (
+      !isNaN(parsed) &&
+      clamp(parsed, min, max) === parsed &&
+      snapToStep(parsed, step, min, max) === parsed
+    ) {
+      emit(parsed);
+    }
+  };
+
+  const commitInput = () => {
+    if (draft === null) return;
+    const parsed = parseFloat(draft);
     if (!isNaN(parsed)) emit(snapToStep(parsed, step, min, max));
+    setDraft(null);
+  };
+
+  const handleInputKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "Enter") commitInput();
   };
 
   return {
     uid,
     trackRef,
-    handleTrackInteraction,
+    thumbRef,
+    inputText: draft ?? String(value),
+    handlePointerDown,
+    handlePointerMove,
+    handlePointerEnd,
     handleKeyDown,
     handleInputChange,
+    handleInputKeyDown,
+    commitInput,
   };
 }

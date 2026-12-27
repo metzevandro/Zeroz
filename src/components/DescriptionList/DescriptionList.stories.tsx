@@ -173,7 +173,7 @@ export const DirectionComparison: Story = {
             fontSize: "12px",
             textTransform: "uppercase",
             letterSpacing: "0.5px",
-            color: "gray",
+            color: "var(--s-color-content-default)",
           }}
         >
           row
@@ -188,7 +188,7 @@ export const DirectionComparison: Story = {
             fontSize: "12px",
             textTransform: "uppercase",
             letterSpacing: "0.5px",
-            color: "gray",
+            color: "var(--s-color-content-default)",
           }}
         >
           column
@@ -367,7 +367,7 @@ export const MultipleSections: Story = {
             marginBottom: "8px",
             fontWeight: 600,
             fontSize: "13px",
-            color: "gray",
+            color: "var(--s-color-content-default)",
           }}
         >
           DADOS PESSOAIS
@@ -387,7 +387,7 @@ export const MultipleSections: Story = {
             marginBottom: "8px",
             fontWeight: 600,
             fontSize: "13px",
-            color: "gray",
+            color: "var(--s-color-content-default)",
           }}
         >
           PLANO & COBRANÇA

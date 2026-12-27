@@ -1,4 +1,4 @@
-.image-uploader {
+.zz-image-uploader {
   width: 100%;
 
   .image-uploader-title {
@@ -70,7 +70,7 @@
         cursor: pointer;
         font: var(--s-typography-label-small);
         border: var(--s-border-width-hairline) dashed
-          var(--s-color-border-default);
+          var(--s-color-border-control);
         border-radius: var(--s-border-radius-medium);
         box-shadow: var(--s-shadow-action);
 
@@ -85,13 +85,17 @@
           border: var(--s-border-width-hairline) dashed
             var(--s-color-border-default);
           border-radius: var(--s-border-radius-medium);
+
+          p {
+            color: var(--s-color-content-disable);
+          }
         }
       }
 
       .image-uploader-dropzone:hover {
         background-color: var(--s-color-fill-default-hover);
         border: var(--s-border-width-hairline) dashed
-          var(--s-color-border-default-hover);
+          var(--s-color-border-control-hover);
       }
 
       .image-uploader-dropzone:focus-visible {
@@ -132,13 +136,13 @@
   }
 
   .image-uploader-error-message {
-    color: var(--s-color-content-warning);
+    color: var(--s-color-content-danger);
     font: var(--s-typography-caption-regular);
   }
 }
 
 @media screen and (max-width: 768px) {
-  .image-uploader {
+  .zz-image-uploader {
     .image-previews {
       grid-template-columns: repeat(2, 1fr);
     }

@@ -1,4 +1,4 @@
-.data-picker {
+.zz-data-picker {
   visibility: hidden;
   opacity: 0;
   transition:
@@ -45,12 +45,20 @@
         align-items: center;
         cursor: pointer;
 
-        .button-icon {
+        .data-picker-header-icon {
+          display: flex;
+          padding: var(--s-spacing-nano);
           transition: transform 0.3s ease;
         }
 
+        &:focus-visible {
+          outline: var(--s-border-width-thin) solid
+            var(--s-color-border-highlight);
+          outline-offset: var(--s-border-width-thin);
+        }
+
         &.open {
-          .button-icon {
+          .data-picker-header-icon {
             transform: rotate(90deg);
             transition: transform 0.3s ease;
           }
@@ -277,7 +285,7 @@
       display: flex;
       justify-content: space-between;
 
-      .button {
+      .zz-button {
         width: fit-content;
       }
     }
@@ -289,7 +297,7 @@
    ════════════════════════════════════════════════════════════ */
 
 @media (max-width: 424px) {
-  .data-picker-modal-overlay {
+  .zz-data-picker-modal-overlay {
     display: block;
     position: fixed;
     top: 0;
@@ -298,10 +306,10 @@
     bottom: 0;
     background-color: var(--s-color-background-overlay);
     z-index: 98;
-    animation: fadeIn 0.3s ease-in-out;
+    animation: zz-fade-in 0.3s ease-in-out;
   }
 
-  .data-picker-modal {
+  .zz-data-picker-modal {
     display: block;
     position: fixed;
     bottom: 0;
@@ -365,11 +373,7 @@
               background-color: var(--s-color-fill-default-hover);
             }
 
-            .button-icon {
-              transition: transform 0.3s ease;
-            }
-
-            &.open .button-icon {
+            &.open .data-picker-header-icon {
               transform: rotate(90deg);
             }
           }
@@ -567,7 +571,7 @@
           justify-content: space-between;
           gap: var(--s-spacing-small);
 
-          .button {
+          .zz-button {
             flex: 1;
             width: 100%;
           }
@@ -578,8 +582,8 @@
 }
 
 @media (min-width: 425px) {
-  .data-picker-modal,
-  .data-picker-modal-overlay {
+  .zz-data-picker-modal,
+  .zz-data-picker-modal-overlay {
     display: none !important;
   }
 }
@@ -588,7 +592,7 @@
    ANIMATIONS
    ════════════════════════════════════════════════════════════ */
 
-@keyframes slideUp {
+@keyframes zz-slide-up {
   from {
     transform: translateY(100%);
     opacity: 0;
@@ -599,7 +603,7 @@
   }
 }
 
-@keyframes fadeIn {
+@keyframes zz-fade-in {
   from {
     opacity: 0;
   }

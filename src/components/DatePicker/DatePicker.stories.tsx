@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import React, { useState } from "react";
 import { DatePicker } from "./index";
+import { Button } from "../Button";
 import "../../styles.scss";
 
 const meta: Meta<typeof DatePicker> = {
@@ -27,7 +28,7 @@ longos intervalos de tempo.
 ### Calendário
 - Clique no ícone do calendário ou no campo para abrir/fechar
 - Clique no mês/ano no cabeçalho para alternar para o painel de seleção rápida
-- "Reset" retorna para a data de hoje; "Done" confirma e fecha o calendário
+- "Hoje" volta para a data atual; "Concluir" fecha o calendário
 
 ### Quando usar
 - Formulários que requerem uma data específica (nascimento, prazo, agendamento)
@@ -54,7 +55,20 @@ longos intervalos de tempo.
     value: {
       control: "text",
       description:
-        "Valor controlado no formato `DD/MM/YYYY`. Quando fornecido, inicializa o campo com esta data.",
+        "Valor controlado no formato `DD/MM/YYYY`. Sem `value` ou com texto vazio, o campo começa em branco.",
+      table: { type: { summary: "string" } },
+    },
+    error: {
+      control: "boolean",
+      description: "Marca o campo como inválido. Use junto com `textError`.",
+      table: {
+        defaultValue: { summary: "false" },
+        type: { summary: "boolean" },
+      },
+    },
+    textError: {
+      control: "text",
+      description: "Mensagem exibida quando `error` é `true`.",
       table: { type: { summary: "string" } },
     },
     disabled: {
@@ -82,7 +96,7 @@ longos intervalos de tempo.
   },
   decorators: [
     (Story) => (
-      <div style={{ minHeight: "400px", maxWidth: "200px" }}>
+      <div style={{ minHeight: "400px", maxWidth: "480px" }}>
         <Story />
       </div>
     ),
@@ -96,7 +110,7 @@ type Story = StoryObj<typeof DatePicker>;
 
 /**
  * Estado base sem valor pré-preenchido.
- * O campo inicializa com a data de hoje.
+ * O campo começa em branco.
  * Clique no campo ou no ícone de calendário para abrir o seletor.
  */
 export const Default: Story = {
@@ -213,6 +227,19 @@ export const WithValidation: Story = {
   },
 };
 
+/**
+ * Erro vindo de fora do campo, como uma regra do formulário.
+ */
+export const WithError: Story = {
+  name: "Validação — erro do formulário",
+  args: {
+    label: "Data de entrega",
+    error: true,
+    textError: "Informe a data de entrega.",
+    onChange: () => {},
+  },
+};
+
 // ─── 5. Contexto real ─────────────────────────────────────────────────────────
 
 /**
@@ -278,28 +305,12 @@ export const InForm: Story = {
           onChange={setBirthdate}
         />
         <div style={{ width: "fit-content" }}>
-          <button
+          <Button
             onClick={() => setSubmitted(true)}
-            disabled={!birthdate || birthdate.length < 10}
-            style={{
-              padding: "var(--s-spacing-xx-small) var(--s-spacing-x-small)",
-              background:
-                !birthdate || birthdate.length < 10
-                  ? "var(--s-color-fill-disable)"
-                  : "var(--s-color-fill-highlight)",
-              color:
-                !birthdate || birthdate.length < 10
-                  ? "var(--s-color-content-disable)"
-                  : "var(--s-color-content-on-color)",
-              border: "none",
-              borderRadius: "var(--s-border-radius-medium)",
-              cursor:
-                !birthdate || birthdate.length < 10 ? "not-allowed" : "pointer",
-              font: "var(--s-typography-label-medium)",
-            }}
+            disabled={birthdate.length < 10}
           >
             Continuar
-          </button>
+          </Button>
         </div>
         {submitted && (
           <small>

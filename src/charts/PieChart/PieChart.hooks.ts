@@ -1,14 +1,17 @@
 import { useState, useEffect } from "react";
 import type { PieDataItem } from "./PieChart.types";
-import { OTHERS_COLOR } from "./PieChart.utils";
+import { usePrefersReducedMotion } from "../../hooks/usePrefersReducedMotion";
 
 const DURATION = 1800;
 
-export function usePieSkeletonData(): PieDataItem[] {
+export function usePieSkeletonData(active: boolean): PieDataItem[] {
+  const reducedMotion = usePrefersReducedMotion();
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
-    let start = performance.now();
+    if (!active || reducedMotion) return;
+
+    const start = performance.now();
     let frame: number;
 
     const animate = (time: number) => {
@@ -21,7 +24,7 @@ export function usePieSkeletonData(): PieDataItem[] {
 
     frame = requestAnimationFrame(animate);
     return () => cancelAnimationFrame(frame);
-  }, []);
+  }, [active, reducedMotion]);
 
   return buildSkeletonData(progress);
 }
@@ -51,12 +54,12 @@ function buildSkeletonData(progress: number): PieDataItem[] {
     {
       quantity: values[1],
       keyName: "skeleton-b",
-      fill: "var(--s-color-fill-default)",
+      fill: "var(--s-color-fill-disable)",
     },
     {
       quantity: values[2],
       keyName: "skeleton-c",
-      fill: OTHERS_COLOR,
+      fill: "var(--s-color-fill-default-hover)",
     },
   ];
 

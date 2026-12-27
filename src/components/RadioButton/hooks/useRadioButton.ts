@@ -1,4 +1,4 @@
-import { useState, useEffect, useId, useCallback } from "react";
+import { useState, useId, useCallback } from "react";
 
 interface UseRadioButtonOptions {
   checked?: boolean;
@@ -15,7 +15,7 @@ interface UseRadioButtonReturn {
 
 /**
  * Manages the state and interaction logic for `RadioButton`:
- * - Syncs internal state when the controlled `checked` prop changes
+ * - Follows `checked` when it is given; otherwise keeps its own state
  * - Guards toggle against disabled state
  * - Handles Enter key activation
  * - Generates a stable accessible `id` for label association
@@ -25,20 +25,16 @@ export function useRadioButton({
   disabled = false,
   onChange,
 }: UseRadioButtonOptions): UseRadioButtonReturn {
-  const [isChecked, setIsChecked] = useState(checked ?? false);
+  const [internalChecked, setInternalChecked] = useState(false);
+  const isChecked = checked ?? internalChecked;
   const generatedId = useId();
   const uid = `radio-button-${generatedId}`;
 
-  useEffect(() => {
-    if (checked !== undefined) setIsChecked(checked);
-  }, [checked]);
-
   const toggle = useCallback(() => {
-    if (disabled) return;
-    const next = !isChecked;
-    setIsChecked(next);
-    onChange?.(next);
-  }, [disabled, isChecked, onChange]);
+    if (disabled || isChecked) return;
+    if (checked === undefined) setInternalChecked(true);
+    onChange?.(true);
+  }, [checked, disabled, isChecked, onChange]);
 
   const handleKeyDown = useCallback(
     (e: React.KeyboardEvent) => {

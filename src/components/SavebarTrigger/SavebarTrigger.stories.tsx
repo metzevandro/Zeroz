@@ -47,8 +47,11 @@ const [saved, setSaved] = useState({ name: "Jane", email: "jane@example.com" });
 </SavebarTrigger>
 \`\`\`
 
-Direct children with a \`name\` prop are automatically made controlled.
-No need to wire \`value\` or \`onChange\` on the children.
+Campos com \`name\` são controlados automaticamente, sem \`value\` nem \`onChange\`.
+Vale para filhos diretos e para campos aninhados cujo \`name\` exista em \`initialValues\`.
+
+Se \`onSubmit\` devolver uma promise, a barra de progresso fica até ela terminar.
+Se a promise falhar, as alterações continuam pendentes e a SaveBar volta.
         `,
       },
     },
@@ -137,9 +140,9 @@ export const Interactive: Story = {
             style={{
               marginTop: "32px",
               padding: "16px",
-              background: "#F0FDF4",
+              background: "var(--s-color-fill-success-light)",
               borderRadius: "8px",
-              border: "1px solid #BBF7D0",
+              border: "1px solid var(--s-color-border-success-light)",
             }}
           >
             <p
@@ -147,7 +150,7 @@ export const Interactive: Story = {
                 margin: "0 0 8px",
                 fontSize: "12px",
                 fontWeight: 700,
-                color: "#15803D",
+                color: "var(--s-color-content-success)",
               }}
             >
               Saved values (baseline for comparison)
@@ -155,7 +158,11 @@ export const Interactive: Story = {
             {Object.entries(saved).map(([k, v]) => (
               <p
                 key={k}
-                style={{ margin: 0, fontSize: "13px", color: "#374151" }}
+                style={{
+                  margin: 0,
+                  fontSize: "13px",
+                  color: "var(--s-color-content-default)",
+                }}
               >
                 {k}: <strong>{v || "—"}</strong>
               </p>
@@ -166,9 +173,9 @@ export const Interactive: Story = {
     );
   },
   args: {
-    label: "You have unsaved changes",
-    labelSave: "Save",
-    labelCancel: "Cancel",
+    label: "Você tem alterações não salvas",
+    labelSave: "Salvar",
+    labelCancel: "Cancelar",
   },
 };
 
@@ -183,7 +190,13 @@ export const Minimal: Story = {
     const [saved, setSaved] = useState<FormData>({ username: "", bio: "" });
     return (
       <div style={{ padding: "32px", maxWidth: "400px" }}>
-        <p style={{ marginBottom: "16px", fontSize: "13px", color: "#6B7280" }}>
+        <p
+          style={{
+            marginBottom: "16px",
+            fontSize: "13px",
+            color: "var(--s-color-content-default)",
+          }}
+        >
           Type in a field → SaveBar appears.
           <br />
           Clear the field → SaveBar disappears.
@@ -212,9 +225,9 @@ export const Minimal: Story = {
     );
   },
   args: {
-    label: "You have unsaved changes",
-    labelSave: "Save",
-    labelCancel: "Cancel",
+    label: "Você tem alterações não salvas",
+    labelSave: "Salvar",
+    labelCancel: "Cancelar",
   },
 };
 
@@ -247,9 +260,9 @@ export const WithPrefilledValues: Story = {
     );
   },
   args: {
-    label: "You have unsaved changes",
-    labelSave: "Save",
-    labelCancel: "Cancel",
+    label: "Você tem alterações não salvas",
+    labelSave: "Salvar",
+    labelCancel: "Cancelar",
   },
   parameters: {
     docs: {

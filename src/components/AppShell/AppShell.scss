@@ -1,8 +1,8 @@
-.app-shell {
+.zz-app-shell {
   display: grid;
   background-color: var(--s-color-background-default);
   justify-content: center;
-  align-items: start;
+  align-items: flex-start;
   grid-template-columns: auto 4fr;
   grid-template-rows: auto 1fr;
   grid-template-areas:
@@ -11,8 +11,8 @@
 }
 
 @media screen and (max-width: 768px) {
-  .app-shell {
-    align-items: start;
+  .zz-app-shell {
+    align-items: flex-start;
     height: 100dvh;
     justify-content: normal;
     grid-template-columns: 1fr;
@@ -20,4 +20,8 @@
       "header"
       "main";
   }
+}
+
+body:has(.zz-app-shell) {
+  margin: 0;
 }

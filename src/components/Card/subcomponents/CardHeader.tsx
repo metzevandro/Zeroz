@@ -9,8 +9,15 @@ import type { CardHeaderProps } from "../Card.types";
  * @example
  * <CardHeader title="Plan name" description="Everything you need to get started." />
  */
-const CardHeader: React.FC<CardHeaderProps> = ({ children, ...rest }) => (
-  <div className="card-header" {...rest}>
+const CardHeader: React.FC<CardHeaderProps> = ({
+  children,
+  className,
+  ...rest
+}) => (
+  <div
+    {...rest}
+    className={["card-header", className].filter(Boolean).join(" ")}
+  >
     {children}
   </div>
 );

@@ -5,6 +5,7 @@ interface BuildButtonClassNameParams {
   size: ButtonSize;
   isLoading: boolean;
   disabled: boolean;
+  isFullWidth: boolean;
   className?: string;
 }
 
@@ -17,12 +18,14 @@ export function buildButtonClassName({
   size,
   isLoading,
   disabled,
+  isFullWidth,
   className,
 }: BuildButtonClassNameParams): string {
-  const classes: string[] = ["button", variant, size];
+  const classes: string[] = ["zz-button", variant, size];
 
   if (isLoading) classes.push("is-loading");
   if (disabled) classes.push("button--disabled");
+  if (isFullWidth) classes.push("full-width");
   if (className) classes.push(className);
 
   return classes.join(" ");

@@ -59,7 +59,7 @@ const Page: React.FC<PageProps> = ({
         overflowX: "hidden",
       }}
     >
-      <div className="page-root">
+      <div className="zz-page-root">
         <div>
           <div className="page-header">
             {withBackButton && (

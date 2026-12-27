@@ -87,6 +87,11 @@ Cálculo feito a partir dos valores reais de `colors.scss`.
 | `content-light` / fundo | escuro | 11,75 | ✅ |
 | `content-success` / `fill-success-light` | escuro | 8,09 | ✅ |
 | `content-warning` / `fill-warning-light` | escuro | 8,16 | ✅ |
+| `content-on-color` / `fill-danger` (vermelho 600) | ambos | 4,82 | ✅ |
+| `content-on-color` / `fill-info` (azul 600) | ambos | 5,33 | ✅ |
+| `content-danger` / fundo | claro 6,48 · escuro 12,60 | ✅ |
+| `content-danger` / `fill-danger-light` | claro 5,75 · escuro 6,90 | ✅ |
+| `content-info` / `fill-info-light` | claro 6,22 · escuro 8,43 | ✅ |
 | `content-disable` / `fill-disable` | claro 2,07 · escuro 1,54 | — | isento (desabilitado) |
 
 ### Não-texto (mín. 3:1)
@@ -94,6 +99,7 @@ Cálculo feito a partir dos valores reais de `colors.scss`.
 | Par | Tema | Razão | Status |
 |---|---|---|---|
 | Anel de foco (`border-highlight`) / fundo | claro 5,38 · escuro 6,90 | ✅ |
+| `border-danger` / fundo (campo com erro) | claro 4,82 · escuro 3,78 | ✅ |
 | **`border-default` / fundo** (bordas de campos) | claro | **1,29** | ❌ |
 | **`border-default-hover` / fundo** | claro | **2,67** | ❌ |
 | **`border-default` / fundo** | escuro | **1,64** | ❌ |

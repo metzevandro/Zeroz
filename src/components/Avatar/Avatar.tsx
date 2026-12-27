@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import Skeleton from "../Skeleton/Skeleton";
 import AvatarImage from "./subcomponents/AvatarImage";
 import AvatarLetter from "./subcomponents/AvatarLetter";
@@ -49,10 +49,13 @@ const Avatar: React.FC<AvatarProps> = ({
   alt,
 }) => {
   const skeleton = isSkeleton ?? skeletonLegacy;
+  const [failedSrc, setFailedSrc] = useState<string>();
+  const imageSrc = src && src !== failedSrc ? src : undefined;
+
   if (skeleton) {
     const sizeInPixels = String(AVATAR_SIZE_MAP[size]);
     return (
-      <div className="avatar" aria-hidden="true">
+      <div className="zz-avatar" aria-hidden="true">
         <Skeleton
           height={`${sizeInPixels}px`}
           width={`${sizeInPixels}px`}
@@ -64,13 +67,19 @@ const Avatar: React.FC<AvatarProps> = ({
 
   return (
     <div
-      className="avatar"
+      className="zz-avatar"
       role={alt ? "img" : undefined}
       aria-label={alt || undefined}
     >
-      {src && <AvatarImage size={size} src={src} />}
-      {!src && letter && <AvatarLetter size={size} letter={letter} />}
-      {!src && !letter && <AvatarIcon size={size} />}
+      {imageSrc && (
+        <AvatarImage
+          size={size}
+          src={imageSrc}
+          onError={() => setFailedSrc(imageSrc)}
+        />
+      )}
+      {!imageSrc && letter && <AvatarLetter size={size} letter={letter} />}
+      {!imageSrc && !letter && <AvatarIcon size={size} />}
     </div>
   );
 };

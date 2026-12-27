@@ -1,4 +1,4 @@
-.header-root {
+.zz-header-root {
   background-color: var(--s-color-fill-default);
   position: sticky;
   z-index: 97;
@@ -99,7 +99,7 @@
 }
 
 @media screen and (max-width: 768px) {
-  .header-root {
+  .zz-header-root {
     padding: var(--s-spacing-x-small) var(--s-spacing-small);
 
     .header-breadcrumb {
@@ -116,7 +116,7 @@
     .profile-root {
       display: flex;
       flex-direction: column;
-      align-items: end;
+      align-items: flex-end;
 
       .profile {
         padding: 0;
@@ -130,7 +130,7 @@
           display: none;
         }
 
-        .skeleton.no-circle {
+        .zz-skeleton.no-circle {
           display: none;
         }
 

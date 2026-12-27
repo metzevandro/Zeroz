@@ -1,4 +1,7 @@
-export interface InputSearchProps extends React.InputHTMLAttributes<HTMLInputElement> {
+export interface InputSearchProps extends Omit<
+  React.InputHTMLAttributes<HTMLInputElement>,
+  "onChange"
+> {
   /**
    * Placeholder text shown inside the input when empty.
    */
@@ -14,7 +17,7 @@ export interface InputSearchProps extends React.InputHTMLAttributes<HTMLInputEle
    * Callback fired on every keystroke with the current input value.
    * Use this for immediate (unthrottled) reactions like filtering a local list.
    */
-  onChange?: () => void;
+  onChange?: (value: string) => void;
 
   /**
    * Callback fired after the user stops typing for `debounceMs` milliseconds.

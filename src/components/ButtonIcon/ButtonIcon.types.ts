@@ -21,7 +21,8 @@ export type ButtonIconSize = "sm" | "md";
  * - `primary`: main action, highlight color
  * - `secondary`: secondary action, neutral
  * - `success`: positive or confirmatory action
- * - `warning`: destructive or cautionary action
+ * - `warning`: cautionary action
+ * - `danger`: destructive action
  * - `on-color`: for use on colored/dark backgrounds
  */
 export type ButtonIconVariant =
@@ -29,6 +30,7 @@ export type ButtonIconVariant =
   | "secondary"
   | "success"
   | "warning"
+  | "danger"
   | "on-color";
 
 export interface ButtonIconProps extends ButtonHTMLAttributes<HTMLButtonElement> {

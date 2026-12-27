@@ -51,8 +51,15 @@ import "./Card.scss";
  * </Card>
  */
 
-const Card: React.FC<CardProps> & CardComposition = ({ children, ...rest }) => (
-  <div className="card-root" {...rest}>
+const Card: React.FC<CardProps> & CardComposition = ({
+  children,
+  className,
+  ...rest
+}) => (
+  <div
+    {...rest}
+    className={["zz-card-root", className].filter(Boolean).join(" ")}
+  >
     {children}
   </div>
 );

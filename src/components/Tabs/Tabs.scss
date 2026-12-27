@@ -1,4 +1,4 @@
-.tab-root {
+.zz-tab-root {
   width: 100%;
 
   .tab-item-group {
@@ -14,7 +14,7 @@
       display: none;
     }
 
-    .tab-item {
+    .zz-tab-item {
       height: 40px;
       box-sizing: border-box;
       text-wrap: nowrap;
@@ -45,7 +45,7 @@
       }
     }
 
-    .tab-item-active {
+    .zz-tab-item-active {
       color: var(--s-color-content-highlight);
 
       &:hover {
@@ -75,7 +75,7 @@
 }
 
 @media screen and (max-width: 490px) {
-  .tab-item-active {
+  .zz-tab-item-active {
     padding: var(--s-spacing-xx-small);
 
     &:hover {
@@ -85,7 +85,7 @@
     }
   }
 
-  .tab-item:hover {
+  .zz-tab-item:hover {
     border-bottom: var(--s-border-width-thin)
       var(--s-color-border-default-hover) solid;
     color: var(--s-color-content-default);

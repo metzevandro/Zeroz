@@ -34,8 +34,11 @@ const TableList: React.FC<TableListProps> = ({ columns, data, size }) => {
 
   return (
     <div
-      className={`table-list-root ${isOverflowed ? "overflow-ativo" : ""}`}
+      className={`zz-table-list-root ${isOverflowed ? "overflow-ativo" : ""}`}
       ref={containerRef}
+      role={isOverflowed ? "group" : undefined}
+      aria-label={isOverflowed ? "Tabela com rolagem horizontal" : undefined}
+      tabIndex={isOverflowed ? 0 : undefined}
     >
       <div className="table">
         <TableHeader columns={columns} />

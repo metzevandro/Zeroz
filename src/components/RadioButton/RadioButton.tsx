@@ -13,9 +13,8 @@ import { getRadioButtonClass, getLabelClass } from "./utils/radioButton.utils";
  * The `<label>` is associated with the radio via `htmlFor` / `id`
  * for full accessibility compliance (WCAG 2.1 SC 1.3.1).
  *
- * > **Note:** For mutually exclusive options, use multiple `RadioButton`
- * > components and manage the selected value externally — only one
- * > should be `checked` at a time.
+ * > **Note:** For a list of options, use `RadioGroup`: it names the group and supports
+ * > arrow keys. Use `RadioButton` alone only inside a custom layout.
  *
  * @example
  * ```tsx
@@ -32,6 +31,7 @@ const RadioButton: React.FC<RadioButtonProps> = ({
   disabled = false,
   checked,
   onChange,
+  "aria-label": ariaLabel,
 }) => {
   const { uid, isChecked, toggle, handleKeyDown } = useRadioButton({
     checked,
@@ -40,7 +40,7 @@ const RadioButton: React.FC<RadioButtonProps> = ({
   });
 
   return (
-    <div className={`radio-button-root ${disabled ? "disable" : ""}`}>
+    <div className={`zz-radio-button-root ${disabled ? "disable" : ""}`}>
       <div
         id={uid}
         className={getRadioButtonClass(disabled, isChecked)}
@@ -49,6 +49,7 @@ const RadioButton: React.FC<RadioButtonProps> = ({
         role="radio"
         aria-checked={isChecked}
         aria-disabled={disabled || undefined}
+        aria-label={label ? undefined : ariaLabel}
         aria-labelledby={label ? `${uid}-label` : undefined}
         tabIndex={disabled ? -1 : 0}
       >

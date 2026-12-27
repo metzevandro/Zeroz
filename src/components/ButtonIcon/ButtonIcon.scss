@@ -1,4 +1,4 @@
-.button-icon {
+.zz-button-icon {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -102,6 +102,21 @@
 
       &:hover {
         background-color: var(--s-color-fill-warning-hover);
+      }
+    }
+
+    &.danger {
+      color: var(--s-color-content-on-color);
+      background-color: var(--s-color-fill-danger);
+      border-radius: var(--s-border-radius-medium);
+      box-shadow:
+        var(--s-shadow-edge),
+        0px 0px 0px 1px var(--s-color-fill-danger) inset,
+        var(--s-shadow-bevel),
+        var(--s-shadow-action);
+
+      &:hover {
+        background-color: var(--s-color-fill-danger-hover);
       }
     }
   }

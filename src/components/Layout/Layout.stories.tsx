@@ -369,7 +369,7 @@ export const SettingsPage: Story = {
               style={{
                 color:
                   item === "Perfil"
-                    ? "var(--s-color-content-highlight)"
+                    ? "var(--s-color-content-highlight-light)"
                     : "var(--s-color-content-default)",
               }}
             >

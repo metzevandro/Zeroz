@@ -1,10 +1,10 @@
-import { useState, useEffect, useId } from "react";
+import { useState, useId } from "react";
 
 interface UseSwitchOptions {
-  modelValue?: boolean;
+  checked?: boolean;
   id?: string;
   disabled?: boolean;
-  onUpdate?: (value: boolean) => void;
+  onChange?: (value: boolean) => void;
 }
 
 interface UseSwitchReturn {
@@ -16,36 +16,34 @@ interface UseSwitchReturn {
 
 /**
  * Manages the internal state and interaction logic for `Switch`:
- * - Syncs internal checked state when `modelValue` changes externally
+ * - Follows `checked` when it is given; otherwise keeps its own state
  * - Generates a stable unique `id` via `useId()` when none is provided
  * - Handles toggle on change and on Enter key press
  * - Guards `handleChange` against disabled state
  */
 export function useSwitch({
-  modelValue,
+  checked: controlledChecked,
   id,
   disabled,
-  onUpdate,
+  onChange,
 }: UseSwitchOptions): UseSwitchReturn {
-  const [checked, setChecked] = useState(modelValue ?? false);
+  const [internalChecked, setInternalChecked] = useState(false);
+  const checked = controlledChecked ?? internalChecked;
   const generatedId = useId();
   const uid = id ?? `ui-form-switch-${generatedId}`;
-
-  useEffect(() => {
-    if (modelValue !== undefined && modelValue !== checked) {
-      setChecked(modelValue);
-    }
-  }, [modelValue]);
 
   const handleChange = () => {
     if (disabled) return;
     const newValue = !checked;
-    setChecked(newValue);
-    onUpdate?.(newValue);
+    if (controlledChecked === undefined) setInternalChecked(newValue);
+    onChange?.(newValue);
   };
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
-    if (event.key === "Enter") handleChange();
+    if (event.key === "Enter") {
+      event.preventDefault();
+      handleChange();
+    }
   };
 
   return { uid, checked, handleChange, handleKeyDown };

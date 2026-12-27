@@ -36,7 +36,7 @@ const Image: React.FC<ImageProps> = ({
 
   return (
     <img
-      className="image-root"
+      className="zz-image-root"
       src={src}
       alt={alt}
       width={width}

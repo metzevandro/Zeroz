@@ -1,4 +1,4 @@
-.TooltipContent {
+.zz-tooltip-content {
   border: var(--s-border-width-hairline) solid var(--s-color-border-default);
   min-width: 120px;
   display: flex;
@@ -12,25 +12,25 @@
   animation-duration: 400ms;
   animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
   will-change: transform, opacity;
-  .label {
+  .zz-tooltip-label {
     font: var(--s-typography-caption-strong);
     color: var(--s-color-content-default);
   }
 }
-.TooltipContent[data-state="delayed-open"][data-side="top"] {
-  animation-name: slideDownAndFade;
+.zz-tooltip-content[data-state="delayed-open"][data-side="top"] {
+  animation-name: zz-slide-down-and-fade;
 }
-.TooltipContent[data-state="delayed-open"][data-side="right"] {
-  animation-name: slideLeftAndFade;
+.zz-tooltip-content[data-state="delayed-open"][data-side="right"] {
+  animation-name: zz-slide-left-and-fade;
 }
-.TooltipContent[data-state="delayed-open"][data-side="bottom"] {
-  animation-name: slideUpAndFade;
+.zz-tooltip-content[data-state="delayed-open"][data-side="bottom"] {
+  animation-name: zz-slide-up-and-fade;
 }
-.TooltipContent[data-state="delayed-open"][data-side="left"] {
-  animation-name: slideRightAndFade;
+.zz-tooltip-content[data-state="delayed-open"][data-side="left"] {
+  animation-name: zz-slide-right-and-fade;
 }
 
-@keyframes slideUpAndFade {
+@keyframes zz-slide-up-and-fade {
   from {
     opacity: 0;
     transform: translateY(2px);
@@ -41,7 +41,7 @@
   }
 }
 
-@keyframes slideRightAndFade {
+@keyframes zz-slide-right-and-fade {
   from {
     opacity: 0;
     transform: translateX(-2px);
@@ -52,7 +52,7 @@
   }
 }
 
-@keyframes slideDownAndFade {
+@keyframes zz-slide-down-and-fade {
   from {
     opacity: 0;
     transform: translateY(-2px);
@@ -63,7 +63,7 @@
   }
 }
 
-@keyframes slideLeftAndFade {
+@keyframes zz-slide-left-and-fade {
   from {
     opacity: 0;
     transform: translateX(2px);

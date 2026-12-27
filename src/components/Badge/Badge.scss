@@ -1,4 +1,4 @@
-.badge {
+.zz-badge {
   font: var(--s-typography-caption-regular);
   padding: 0 var(--s-spacing-xx-small);
   border-radius: var(--s-border-radius-medium);
@@ -28,6 +28,16 @@
     background-color: var(--s-color-fill-warning);
   }
 
+  &.danger {
+    color: var(--s-color-content-on-color);
+    background-color: var(--s-color-fill-danger);
+  }
+
+  &.info {
+    color: var(--s-color-content-on-color);
+    background-color: var(--s-color-fill-info);
+  }
+
   &.success {
     color: var(--s-color-content-on-color);
     background-color: var(--s-color-fill-success);
@@ -43,6 +53,18 @@
     background-color: var(--s-color-fill-warning-light);
     color: var(--s-color-content-warning);
     border: 1px solid var(--s-color-border-warning-light);
+  }
+
+  &.danger.light {
+    background-color: var(--s-color-fill-danger-light);
+    color: var(--s-color-content-danger);
+    border: 1px solid var(--s-color-border-danger-light);
+  }
+
+  &.info.light {
+    background-color: var(--s-color-fill-info-light);
+    color: var(--s-color-content-info);
+    border: 1px solid var(--s-color-border-info-light);
   }
 
   &.success.light {

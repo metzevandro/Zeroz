@@ -1,4 +1,4 @@
-.aside-overlay {
+.zz-aside-overlay {
   height: 100%;
   width: 100vw;
   position: fixed;
@@ -16,7 +16,7 @@
   }
 }
 
-.aside-root {
+.zz-aside-root {
   height: 100%;
   width: 100vw;
   position: fixed;
@@ -67,7 +67,7 @@
         display: flex;
         flex-direction: row;
         justify-content: space-between;
-        align-items: start;
+        align-items: flex-start;
         gap: var(--s-spacing-xx-small);
       }
 
@@ -119,17 +119,10 @@
 }
 
 @media screen and (max-width: 490px) {
-  .aside-root {
+  .zz-aside-root {
     &.open {
       width: 96%;
       right: 0;
     }
-  }
-}
-
-.css-jspizm {
-  overflow: hidden !important;
-  * {
-    overflow: hidden !important;
   }
 }

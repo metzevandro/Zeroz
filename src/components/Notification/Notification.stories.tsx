@@ -89,11 +89,16 @@ const remover = (id: string) =>
         "primary",
         "secondary",
         "warning",
+        "danger",
+        "info",
         "success",
       ] satisfies NotificationVariant[],
       description: "Intenção semântica de cor do cabeçalho.",
       table: {
-        type: { summary: '"primary" | "secondary" | "warning" | "success"' },
+        type: {
+          summary:
+            '"primary" | "secondary" | "warning" | "success" | "danger" | "info"',
+        },
       },
     },
     type: {
@@ -202,6 +207,43 @@ export const InlineWarning: Story = {
 };
 
 /**
+ * Notificação inline de erro — anunciada na hora por leitores de tela.
+ * Diga o que falhou e o que fazer.
+ */
+export const InlineDanger: Story = {
+  name: "Inline — danger",
+  args: {
+    isOpen: true,
+    type: "inline",
+    variant: "danger",
+    icon: "error",
+    title: "Pagamento recusado",
+    description: "Confira os dados do cartão e tente de novo.",
+    withAction: true,
+    buttonLabel: "Tentar de novo",
+    dismissible: true,
+  },
+};
+
+/**
+ * Notificação inline informativa — não exige resposta.
+ */
+export const InlineInfo: Story = {
+  name: "Inline — info",
+  args: {
+    isOpen: true,
+    type: "inline",
+    variant: "info",
+    icon: "info",
+    title: "Manutenção programada",
+    description: "O sistema fica fora do ar no domingo, das 2h às 4h.",
+    withAction: true,
+    buttonLabel: "Ver detalhes",
+    dismissible: true,
+  },
+};
+
+/**
  * Notificação inline primária — informações neutras ou atualizações disponíveis.
  */
 export const InlinePrimary: Story = {
@@ -264,6 +306,18 @@ const inlineVariants: {
     icon: "check_circle",
     title: "Operação concluída",
     description: "Texto de suporte de sucesso.",
+  },
+  {
+    variant: "danger",
+    icon: "error",
+    title: "Falha na operação",
+    description: "Texto de suporte de erro.",
+  },
+  {
+    variant: "info",
+    icon: "info",
+    title: "Novidade disponível",
+    description: "Texto de suporte informativo.",
   },
 ];
 

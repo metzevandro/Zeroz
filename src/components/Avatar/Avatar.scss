@@ -1,22 +1,22 @@
-.avatar .avatar-icon,
-.avatar .avatar-letter,
-.avatar .avatar-image {
+.zz-avatar .zz-avatar-icon,
+.zz-avatar .zz-avatar-letter,
+.zz-avatar .zz-avatar-image {
   display: flex;
   align-items: center;
   justify-content: center;
   border-radius: var(--s-border-radius-pill);
-  color: var(--s-color-content-highlight);
+  color: var(--s-color-content-highlight-light);
   width: fit-content;
 }
 
-.avatar img {
+.zz-avatar img {
   border-radius: var(--s-border-radius-pill);
   object-fit: cover;
   border: none;
 }
 
-.avatar-icon,
-.avatar-letter {
+.zz-avatar-icon,
+.zz-avatar-letter {
   font: var(--s-typography-label-medium);
   background-color: var(--s-color-fill-highlight-light);
 
@@ -41,17 +41,17 @@
   }
 }
 
-.avatar-image .sm {
+.zz-avatar-image .sm {
   height: 24px;
   width: 24px;
 }
 
-.avatar-image .md {
+.zz-avatar-image .md {
   height: 40px;
   width: 40px;
 }
 
-.avatar-image .lg {
+.zz-avatar-image .lg {
   height: 64px;
   width: 64px;
 }

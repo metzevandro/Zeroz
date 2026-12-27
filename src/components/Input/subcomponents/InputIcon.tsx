@@ -12,7 +12,7 @@ interface InputIconProps {
  */
 export function InputIcon({ icon, fillIcon }: InputIconProps) {
   return (
-    <span className="icon-transition">
+    <span className="zz-icon-transition">
       <Icon icon={icon} size="md" fill={fillIcon} />
     </span>
   );
@@ -40,11 +40,11 @@ export function PasswordToggle({
     <button
       type="button"
       onClick={onToggle}
-      className="toggle-password"
+      className="zz-toggle-password"
       aria-label={label}
       aria-pressed={isVisible}
     >
-      <span className="icon-transition">
+      <span className="zz-icon-transition">
         <Icon
           icon={isVisible ? "visibility" : "visibility_off"}
           size="md"

@@ -1,13 +1,13 @@
 export interface InputNumberProps {
   /**
    * Maximum allowed value (inclusive).
-   * Increment button is blocked and typed values are clamped when this is reached.
+   * The increment button stops here; a typed value above it is clamped on blur or Enter.
    */
   max?: number;
 
   /**
    * Minimum allowed value (inclusive).
-   * Decrement button is blocked and typed values are clamped when this is reached.
+   * The decrement button stops here; a typed value below it is clamped on blur or Enter.
    * Also used as the initial value when no `value` prop is provided.
    */
   min?: number;
@@ -30,7 +30,8 @@ export interface InputNumberProps {
   label?: string;
 
   /**
-   * Callback fired whenever the numeric value changes.
+   * Callback fired whenever the numeric value changes. Whole numbers only.
+   * While typing it is only called with values between `min` and `max`.
    * Receives `undefined` when the field is empty.
    */
   onChange?: (value: number | undefined) => void;

@@ -26,18 +26,20 @@ Regras
 | Tema | Padrão |
 |---|---|
 | Elemento nativo | Estenda os atributos nativos (`extends React.ButtonHTMLAttributes<…>`) e repasse `...rest` |
-| Variantes semânticas | `variant`: `"primary" \| "secondary" \| "success" \| "warning"` (+ `"on-color"` em `ButtonIcon`) |
+| Variantes semânticas | `variant`: `"primary" \| "secondary" \| "success" \| "warning" \| "danger"` (+ `"info"` em `Badge` e `Notification`, `"on-color"` em `ButtonIcon`) |
 | Tamanhos | `size`: `"sm" \| "md"` (e `"lg"` apenas em `Icon`) |
 | Estados booleanos | Prefixo `is`: `isLoading`, `isSkeleton`, `isOpen`, `isExiting` |
 | Erro de formulário | `error: boolean` + `textError: string` |
 | Ref | `forwardRef` (elemento raiz) ou `inputRef` quando o campo está dentro de um wrapper |
 | Ícones | `icon: string` (nome Material Symbol) + `fillIcon`/`fill` |
 | Callbacks | `onX` (`onClose`, `onChange`). Evite verbos soltos como `hideModal` |
+| Valor controlado | Com valor recebido, mostrar **sempre** o recebido, sem cópia em estado interno |
+| Nome antigo | Manter funcionando, com `@deprecated` e `warnDeprecated(...)` de `src/utils` |
 | Acessibilidade | Prefira os atributos nativos `aria-*`; props só quando agregam comportamento |
 | Slots | `content`, `footer`, `actions` como `ReactNode` ou subcomponentes (`ContentModal`) |
 | Padrões | Valor padrão explícito e documentado (`@default`) |
 
-> ⚠ Inconsistências atuais a corrigir de forma **compatível** (aliases + depreciação): `skeleton` (Input) × `isSkeleton` (Button); `hideModal` (Modal) × `onClose` (Notification); `ariaLabel` (Button) × `aria-label` nativo. Ver [08 · API-01/02/03](08-auditoria-inicial.md).
+> ⚠ Inconsistências atuais a corrigir de forma **compatível** (aliases + depreciação): `skeleton` (Input) × `isSkeleton` (Button); `ariaLabel` (Button) × `aria-label` nativo. Ver [08 · API-01/02/03](08-auditoria-inicial.md).
 
 ## 3. Estados obrigatórios
 
@@ -60,8 +62,9 @@ Todo componente interativo implementa e documenta:
 
 **Normativo**
 - Apenas `var(--s-*)`. Cores, sombras, raios, espaçamentos e tipografia **sempre** por token.
-- Classes em **kebab-case**, prefixadas pelo componente: `.input-root`, `.modal-header`, `.tooltip-container`.
-- Variante/tamanho = classe modificadora no mesmo elemento (`.button.primary.sm`); **estado** = `is-*` (`.is-loading`); evite misturar `--disabled` (BEM) com `is-*` — padronize em `is-*`.
+- Classes em **kebab-case**, prefixadas pelo componente. A classe raiz começa com `zz-` (`.zz-input-root`, `.zz-tooltip-container`) e as internas ficam aninhadas nela (`.modal-header`). `@keyframes` também levam `zz-`.
+- Todo elemento raiz precisa da classe `zz-`: é ela que aplica o reset do Zeroz dentro do componente.
+- Variante/tamanho = classe modificadora no mesmo elemento (`.zz-button.primary.sm`); **estado** = `is-*` (`.is-loading`); evite misturar `--disabled` (BEM) com `is-*` — padronize em `is-*`.
 - Estados de pseudo-classe: `:hover`, `:focus-visible`, `:disabled`, `:active`.
 - Evite `!important` e `transition: all`.
 - Breakpoints via tokens centralizados (ver [02](02-fundamentos-visuais.md#responsividade)).

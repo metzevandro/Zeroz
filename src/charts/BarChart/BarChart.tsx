@@ -9,6 +9,8 @@ import {
   LabelList,
 } from "recharts";
 
+import { useIsClient } from "../../hooks/useIsClient";
+import { usePrefersReducedMotion } from "../../hooks/usePrefersReducedMotion";
 import CustomTooltip from "../Tooltip/Tooltip";
 import CustomCaption from "../Caption/Caption";
 import { extractSeriesKeys, resolveBarRadius } from "./BarChart.utils";
@@ -63,13 +65,17 @@ const BarChart: React.FC<BarChartProps> = ({
   tooltipFormatter,
   xAxisFormatter,
 }) => {
-  const skeletonData = useSkeletonData();
+  const skeletonData = useSkeletonData(skeleton);
+  const reducedMotion = usePrefersReducedMotion();
+  const isClient = useIsClient();
   const displayData = skeleton ? skeletonData : data;
 
   if (!skeleton && displayData.length === 0) return null;
 
   const seriesKeys = extractSeriesKeys(displayData[0]);
   if (seriesKeys.length === 0) return null;
+
+  if (!isClient) return <div style={{ width, height }} />;
 
   return (
     <RechartsBarChart
@@ -101,12 +107,14 @@ const BarChart: React.FC<BarChartProps> = ({
         const radius = resolveBarRadius(index, seriesKeys.length, stacked);
         const color = skeleton
           ? SKELETON_BAR_COLOR
-          : (seriesStyles[key]?.color ?? "black");
+          : (seriesStyles[key]?.color ??
+            `var(--s-color-chart-${(index % 10) + 1})`);
 
         return (
           <Bar
             key={key}
             dataKey={key}
+            isAnimationActive={!reducedMotion}
             stackId={stacked ? "a" : undefined}
             fill={color}
             stroke={color}

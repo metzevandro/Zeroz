@@ -1,10 +1,10 @@
-.label {
+.zz-tooltip-label {
   font: var(--s-typography-label-medium);
   color: var(--s-color-content-default);
 }
 
-.pie-chart-tooltip {
-  .TooltipContent {
+.zz-pie-chart-tooltip {
+  .zz-tooltip-content {
     display: flex;
     flex-direction: column;
     gap: var(--s-spacing-nano);

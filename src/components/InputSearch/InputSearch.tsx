@@ -77,7 +77,7 @@ const InputSearch: React.FC<InputSearchProps> = ({
   return (
     <div
       ref={containerRef}
-      className={`input-search-root ${disabled ? "disabled" : ""}`}
+      className={`zz-input-search-root ${disabled ? "disabled" : ""}`}
       onClick={handleFocus}
     >
       <div className="input-search">

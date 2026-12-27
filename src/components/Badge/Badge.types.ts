@@ -11,8 +11,16 @@ export type BadgeType = "default" | "light";
  * - `primary`: informational or highlighted content
  * - `success`: positive outcome or completed state
  * - `warning`: attention required or cautionary state
+ * - `danger`: failure or blocked state
+ * - `info`: neutral information
  */
-export type BadgeVariant = "default" | "primary" | "success" | "warning";
+export type BadgeVariant =
+  | "default"
+  | "primary"
+  | "success"
+  | "warning"
+  | "danger"
+  | "info";
 
 export interface BadgeProps {
   /**
@@ -46,6 +54,10 @@ export interface BadgeProps {
    * | success   | light     | Light green with border             |
    * | warning   | default   | Solid yellow/orange                 |
    * | warning   | light     | Light yellow/orange with border     |
+   * | danger    | default   | Solid red                           |
+   * | danger    | light     | Light red with border               |
+   * | info      | default   | Solid blue                          |
+   * | info      | light     | Light blue with border              |
    *
    * @default "default"
    */

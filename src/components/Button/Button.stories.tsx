@@ -13,7 +13,7 @@ const meta: Meta<typeof Button> = {
         component: `
 O **Button** é o elemento interativo principal para acionar ações na interface.
 
-Suporta quatro variantes semânticas, dois tamanhos, ícone opcional e estados
+Suporta cinco variantes semânticas, dois tamanhos, ícone opcional e estados
 de loading e skeleton integrados.
 
 > Nunca use \`icon\` sem \`children\` — o componente lança um erro em desenvolvimento
@@ -25,7 +25,12 @@ de loading e skeleton integrados.
 | \`primary\`   | Ação principal da página ou formulário (CTA)                 |
 | \`secondary\` | Ações de suporte: "Cancelar", "Voltar", "Ver mais"           |
 | \`success\`   | Confirmações positivas: "Confirmar", "Marcar como concluído" |
-| \`warning\`   | Ações destrutivas ou cautelosas: "Excluir", "Sobrescrever"   |
+| \`warning\`   | Ações que pedem cautela: "Sobrescrever", "Pausar cobrança"   |
+| \`danger\`    | Ações que apagam ou não têm volta: "Excluir", "Revogar"      |
+
+### Largura e formulário
+- O botão tem a largura do conteúdo. Para ocupar o espaço todo, use \`isFullWidth\`
+- O tipo padrão é \`button\`. No botão que envia um formulário, passe \`type="submit"\`
 
 ### Estados
 - **\`disabled\`** — desativa nativamente via atributo HTML; define \`aria-disabled\`
@@ -47,12 +52,14 @@ de loading e skeleton integrados.
   argTypes: {
     variant: {
       control: "select",
-      options: ["primary", "secondary", "success", "warning"],
+      options: ["primary", "secondary", "success", "warning", "danger"],
       description:
         "Estilo visual e semântico do botão. Define cor de fundo, texto e comportamento de hover.",
       table: {
         defaultValue: { summary: "primary" },
-        type: { summary: '"primary" | "secondary" | "success" | "warning"' },
+        type: {
+          summary: '"primary" | "secondary" | "success" | "warning" | "danger"',
+        },
       },
     },
     size: {
@@ -94,6 +101,23 @@ de loading e skeleton integrados.
       description:
         "Desativa o botão nativamente. Define `aria-disabled` e bloqueia interação.",
       table: { type: { summary: "boolean" } },
+    },
+    isFullWidth: {
+      control: "boolean",
+      description: "Faz o botão ocupar toda a largura disponível.",
+      table: {
+        defaultValue: { summary: "false" },
+        type: { summary: "boolean" },
+      },
+    },
+    type: {
+      control: "radio",
+      options: ["button", "submit", "reset"],
+      description: "Tipo nativo. Use `submit` no botão que envia o formulário.",
+      table: {
+        defaultValue: { summary: "button" },
+        type: { summary: '"button" | "submit" | "reset"' },
+      },
     },
     ariaLabel: {
       control: "text",
@@ -187,16 +211,39 @@ export const Success: Story = {
 };
 
 /**
- * Variante de atenção — ações destrutivas ou que requerem cautela.
- * Use para "Excluir", "Sobrescrever", "Revogar acesso".
+ * Variante de atenção — ações que requerem cautela, mas podem ser desfeitas.
+ * Use para "Sobrescrever" ou "Pausar cobrança".
  */
 export const Warning: Story = {
   name: "Warning",
-  args: { children: "Excluir", variant: "warning" },
+  args: { children: "Sobrescrever", variant: "warning" },
   render: (args) => (
     <Wrap>
       <Button {...args} />
     </Wrap>
+  ),
+};
+
+/**
+ * Variante destrutiva — ações que apagam algo ou não têm volta.
+ * Use para "Excluir" ou "Revogar acesso".
+ */
+export const Danger: Story = {
+  name: "Danger",
+  args: { children: "Excluir", variant: "danger" },
+};
+
+/**
+ * Ocupa toda a largura disponível.
+ * Use em formulários estreitos e em telas pequenas.
+ */
+export const FullWidth: Story = {
+  name: "Largura total",
+  args: { children: "Continuar", isFullWidth: true },
+  render: (args) => (
+    <div style={{ width: "320px" }}>
+      <Button {...args} />
+    </div>
   ),
 };
 
@@ -345,11 +392,11 @@ export const WithIconSuccess: Story = {
 };
 
 /**
- * Botão de atenção com ícone — o ícone amplifica o sinal de alerta da ação destrutiva.
+ * Botão destrutivo com ícone — o ícone reforça que a ação apaga algo.
  */
-export const WithIconWarning: Story = {
-  name: "Com ícone — Warning",
-  args: { children: "Excluir", icon: "delete", variant: "warning" },
+export const WithIconDanger: Story = {
+  name: "Com ícone — Danger",
+  args: { children: "Excluir", icon: "delete", variant: "danger" },
   render: (args) => (
     <Wrap>
       <Button {...args} />
@@ -381,7 +428,7 @@ export const AllVariants: Story = {
       <small>disabled</small>
       <small>loading</small>
 
-      {(["primary", "secondary", "success", "warning"] as const).map(
+      {(["primary", "secondary", "success", "warning", "danger"] as const).map(
         (variant) => (
           <>
             <small key={`${variant}-label`}>{variant}</small>

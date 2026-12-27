@@ -12,7 +12,7 @@ interface AvatarIconProps {
  * @internal — For exclusive use inside the Avatar component
  */
 const AvatarIcon: React.FC<AvatarIconProps> = ({ size }) => (
-  <span className={`avatar-icon ${size}`} aria-hidden="true">
+  <span className={`zz-avatar-icon ${size}`} aria-hidden="true">
     <Icon size={size} icon="person" />
   </span>
 );

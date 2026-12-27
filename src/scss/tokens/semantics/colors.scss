@@ -3,26 +3,25 @@
 @use "../primitives/colors.scss" as *;
 
 @layer brand {
-  :root {
-    &[data-company="zeroz"] {
-      --b-color-darkness: #{tokens.getPrimitiveVar($p-color, purple, 900)};
-      --b-color-dark: #{tokens.getPrimitiveVar($p-color, purple, 800)};
-      --b-color-medium: #{tokens.getPrimitiveVar($p-color, purple, 700)};
-      --b-color-base: #{tokens.getPrimitiveVar($p-color, purple, 600)};
-      --b-color-soft: #{tokens.getPrimitiveVar($p-color, purple, 400)};
-      --b-color-light: #{tokens.getPrimitiveVar($p-color, purple, 100)};
-      --b-color-lightness: #{tokens.getPrimitiveVar($p-color, purple, 50)};
-    }
+  :root,
+  :root[data-company="zeroz"] {
+    --b-color-darkness: #{tokens.getPrimitiveVar($p-color, purple, 900)};
+    --b-color-dark: #{tokens.getPrimitiveVar($p-color, purple, 800)};
+    --b-color-medium: #{tokens.getPrimitiveVar($p-color, purple, 700)};
+    --b-color-base: #{tokens.getPrimitiveVar($p-color, purple, 600)};
+    --b-color-soft: #{tokens.getPrimitiveVar($p-color, purple, 400)};
+    --b-color-light: #{tokens.getPrimitiveVar($p-color, purple, 100)};
+    --b-color-lightness: #{tokens.getPrimitiveVar($p-color, purple, 50)};
+  }
 
-    &[data-company="whitelabel"] {
-      --b-color-darkness: #{tokens.getPrimitiveVar($p-color, blue, 900)};
-      --b-color-dark: #{tokens.getPrimitiveVar($p-color, blue, 800)};
-      --b-color-medium: #{tokens.getPrimitiveVar($p-color, blue, 700)};
-      --b-color-base: #{tokens.getPrimitiveVar($p-color, blue, 600)};
-      --b-color-soft: #{tokens.getPrimitiveVar($p-color, blue, 400)};
-      --b-color-light: #{tokens.getPrimitiveVar($p-color, blue, 100)};
-      --b-color-lightness: #{tokens.getPrimitiveVar($p-color, blue, 50)};
-    }
+  :root[data-company="whitelabel"] {
+    --b-color-darkness: #{tokens.getPrimitiveVar($p-color, blue, 900)};
+    --b-color-dark: #{tokens.getPrimitiveVar($p-color, blue, 800)};
+    --b-color-medium: #{tokens.getPrimitiveVar($p-color, blue, 700)};
+    --b-color-base: #{tokens.getPrimitiveVar($p-color, blue, 600)};
+    --b-color-soft: #{tokens.getPrimitiveVar($p-color, blue, 400)};
+    --b-color-light: #{tokens.getPrimitiveVar($p-color, blue, 100)};
+    --b-color-lightness: #{tokens.getPrimitiveVar($p-color, blue, 50)};
   }
 }
 
@@ -46,14 +45,20 @@ $semantic-color-light: (
     warning: tokens.getPrimitiveVar($p-color, orange, 600),
     warning-hover: tokens.getPrimitiveVar($p-color, orange, 700),
     warning-light: tokens.getPrimitiveVar($p-color, orange, 50),
+    danger: tokens.getPrimitiveVar($p-color, red, 600),
+    danger-hover: tokens.getPrimitiveVar($p-color, red, 700),
+    danger-light: tokens.getPrimitiveVar($p-color, red, 50),
+    info: tokens.getPrimitiveVar($p-color, blue, 600),
+    info-hover: tokens.getPrimitiveVar($p-color, blue, 700),
+    info-light: tokens.getPrimitiveVar($p-color, blue, 50),
   ),
   border: (
     default: tokens.getPrimitiveVar($p-color, neutral, 200),
     default-hover: tokens.getPrimitiveVar($p-color, neutral, 400),
     // Bordas que identificam controles (Input, Select, Checkbox...). WCAG 1.4.11: >= 3:1.
     control: string.unquote(
-      "color-mix(in srgb, #{tokens.getPrimitiveVar($p-color, neutral, 400)}, #{tokens.getPrimitiveVar($p-color, neutral, 500)})"
-    ),
+        "color-mix(in srgb, #{tokens.getPrimitiveVar($p-color, neutral, 400)}, #{tokens.getPrimitiveVar($p-color, neutral, 500)})"
+      ),
     control-hover: tokens.getPrimitiveVar($p-color, neutral, 500),
     highlight: var(--b-color-base),
     highlight-light: var(--b-color-light),
@@ -61,6 +66,10 @@ $semantic-color-light: (
     success-light: tokens.getPrimitiveVar($p-color, green, 100),
     warning: tokens.getPrimitiveVar($p-color, orange, 600),
     warning-light: tokens.getPrimitiveVar($p-color, orange, 100),
+    danger: tokens.getPrimitiveVar($p-color, red, 600),
+    danger-light: tokens.getPrimitiveVar($p-color, red, 100),
+    info: tokens.getPrimitiveVar($p-color, blue, 600),
+    info-light: tokens.getPrimitiveVar($p-color, blue, 100),
   ),
   content: (
     default: tokens.getPrimitiveVar($p-color, neutral, 900),
@@ -73,6 +82,8 @@ $semantic-color-light: (
     // 700 garante >= 4.5:1 tambem sobre fill-success-light / fill-warning-light (WCAG 1.4.3).
     success: tokens.getPrimitiveVar($p-color, green, 700),
     warning: tokens.getPrimitiveVar($p-color, orange, 700),
+    danger: tokens.getPrimitiveVar($p-color, red, 700),
+    info: tokens.getPrimitiveVar($p-color, blue, 700),
   ),
   chart: (
     1: tokens.getPrimitiveVar($p-color, blue, 500),
@@ -108,6 +119,12 @@ $semantic-color-dark: (
     warning: tokens.getPrimitiveVar($p-color, orange, 600),
     warning-hover: tokens.getPrimitiveVar($p-color, orange, 700),
     warning-light: tokens.getPrimitiveVar($p-color, orange, 900),
+    danger: tokens.getPrimitiveVar($p-color, red, 600),
+    danger-hover: tokens.getPrimitiveVar($p-color, red, 700),
+    danger-light: tokens.getPrimitiveVar($p-color, red, 900),
+    info: tokens.getPrimitiveVar($p-color, blue, 600),
+    info-hover: tokens.getPrimitiveVar($p-color, blue, 700),
+    info-light: tokens.getPrimitiveVar($p-color, blue, 900),
   ),
   border: (
     default: tokens.getPrimitiveVar($p-color, neutral, 700),
@@ -120,6 +137,10 @@ $semantic-color-dark: (
     success-light: tokens.getPrimitiveVar($p-color, green, 700),
     warning: tokens.getPrimitiveVar($p-color, orange, 600),
     warning-light: tokens.getPrimitiveVar($p-color, orange, 700),
+    danger: tokens.getPrimitiveVar($p-color, red, 600),
+    danger-light: tokens.getPrimitiveVar($p-color, red, 700),
+    info: tokens.getPrimitiveVar($p-color, blue, 600),
+    info-light: tokens.getPrimitiveVar($p-color, blue, 700),
   ),
   content: (
     default: tokens.getPrimitiveVar($p-color, neutral, 50),
@@ -131,6 +152,8 @@ $semantic-color-dark: (
     highlight-light: var(--b-color-light),
     success: tokens.getPrimitiveVar($p-color, green, 100),
     warning: tokens.getPrimitiveVar($p-color, orange, 100),
+    danger: tokens.getPrimitiveVar($p-color, red, 100),
+    info: tokens.getPrimitiveVar($p-color, blue, 100),
   ),
   chart: (
     1: tokens.getPrimitiveVar($p-color, blue, 500),
