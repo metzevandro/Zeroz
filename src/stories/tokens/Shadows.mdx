@@ -1,0 +1,17 @@
+import { Meta, Unstyled } from "@storybook/addon-docs/blocks";
+import { DocsPage } from "../docs/DocsPage";
+import { TokenTable } from "../docs/TokenTable";
+import { FIGMA_TOKENS } from "../docs/links";
+import { SHADOW_USAGE } from "./usage";
+
+<Meta title="Tokens/Sombras" id="tokens-sombras" />
+
+<Unstyled>
+  <DocsPage
+    title="Sombras"
+    description="A sombra indica camada: quanto mais acima do conteúdo, maior."
+    figma={FIGMA_TOKENS.shadows}
+  >
+    <TokenTable title="Elevação" prefix="--s-shadow-" preview="shadow" usage={SHADOW_USAGE} />
+  </DocsPage>
+</Unstyled>

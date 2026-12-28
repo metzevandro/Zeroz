@@ -1,0 +1,17 @@
+import { Meta, Unstyled } from "@storybook/addon-docs/blocks";
+import { DocsPage } from "../docs/DocsPage";
+import { TokenTable } from "../docs/TokenTable";
+import { FIGMA_TOKENS } from "../docs/links";
+import { SPACING_USAGE } from "./usage";
+
+<Meta title="Tokens/Espaçamento" id="tokens-espacamento" />
+
+<Unstyled>
+  <DocsPage
+    title="Espaçamento"
+    description="Escala em passos de 4 e 8 px para padding, margem e espaço entre elementos."
+    figma={FIGMA_TOKENS.spacing}
+  >
+    <TokenTable title="Escala" prefix="--s-spacing-" preview="spacing" usage={SPACING_USAGE} />
+  </DocsPage>
+</Unstyled>

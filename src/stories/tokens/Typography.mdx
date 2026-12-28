@@ -1,0 +1,21 @@
+import { Meta, Unstyled } from "@storybook/addon-docs/blocks";
+import { DocsPage } from "../docs/DocsPage";
+import { TokenTable } from "../docs/TokenTable";
+import { FIGMA_TOKENS } from "../docs/links";
+import { TYPOGRAPHY_USAGE } from "./usage";
+
+<Meta title="Tokens/Tipografia" id="tokens-tipografia" />
+
+<Unstyled>
+  <DocsPage
+    title="Tipografia"
+    description="Cada token de estilo é um valor completo para a propriedade font: peso, tamanho, altura de linha e família."
+    figma={FIGMA_TOKENS.typography}
+  >
+    <TokenTable title="Estilos" prefix="--s-typography-" preview="typography" usage={TYPOGRAPHY_USAGE} />
+    <TokenTable title="Pesos" prefix="--s-font-weight-" preview="none" />
+    <TokenTable title="Alturas de linha" prefix="--s-line-height-" preview="none" />
+    <TokenTable title="Família" prefix="--s-font-family" preview="none" />
+    <TokenTable title="Tamanho base" prefix="--s-font-size-" preview="none" />
+  </DocsPage>
+</Unstyled>

@@ -1,9 +1,12 @@
 # Changelog
 
-## Não publicado
+## 0.4.1 (2026-12-28)
 
 ### Corrigido
 
+- `DataTable`: a barra de rolagem horizontal aparece quando as colunas não cabem ([#33](https://github.com/metzevandro/Zeroz/issues/33)).
+- `DataTable`: linhas mais altas que a primeira não são mais cortadas, e uma página única com poucos itens não deixa espaço vazio.
+- `DataTable`: o carregamento mostra `rowsPerPage` linhas, em vez de sempre cinco.
 - `PieChart`: o tooltip de "Outros" não vaza mais do gráfico. Com mais de seis itens, mostra os cinco maiores e soma o restante.
 - `PieChart`: "Outros" respeita `dataKey` e `nameKey`; antes a fatia sumia e o total virava `NaN`.
 - `PieChart`: um item chamado "Outros" não aparece mais duplicado nem perde a cor.
@@ -18,20 +21,9 @@
 
 ### Acessibilidade
 
+- `DataTable`: a rolagem horizontal funciona pelo teclado, com foco visível.
 - `PieChart`: o nome acessível da fatia "Outros" inclui todos os itens agrupados.
 - Gráficos: o skeleton é anunciado como "Carregando gráfico".
-
-## 0.4.1 (2026-12-28)
-
-### Corrigido
-
-- `DataTable`: a barra de rolagem horizontal aparece quando as colunas não cabem ([#33](https://github.com/metzevandro/Zeroz/issues/33)).
-- `DataTable`: linhas mais altas que a primeira não são mais cortadas, e uma página única com poucos itens não deixa espaço vazio.
-- `DataTable`: o carregamento mostra `rowsPerPage` linhas, em vez de sempre cinco.
-
-### Acessibilidade
-
-- `DataTable`: a rolagem horizontal funciona pelo teclado, com foco visível.
 
 ## 0.4.0 (2026-12-27)
 

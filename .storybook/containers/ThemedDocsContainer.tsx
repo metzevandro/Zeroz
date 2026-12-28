@@ -2,6 +2,8 @@ import React from "react";
 import { DocsContainer } from "@storybook/addon-docs/blocks";
 import { themes } from "storybook/theming";
 import { useIsDarkMode } from "../hooks/useDarkMode";
+import { useBrand } from "../hooks/useBrand";
+import { ThemeProvider } from "../providers/ThemeProvider";
 
 const brandBase = "#9333ea";
 const brandMedium = "#7e22ce";
@@ -46,13 +48,14 @@ const darkTheme = {
 
 export function ThemedDocsContainer(props: any) {
   const isDarkMode = useIsDarkMode();
+  useBrand();
 
   return (
     <DocsContainer
       theme={isDarkMode ? darkTheme : lightTheme}
       context={props.context}
     >
-      {props.children}
+      <ThemeProvider>{props.children}</ThemeProvider>
     </DocsContainer>
   );
 }

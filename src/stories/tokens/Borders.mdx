@@ -1,0 +1,18 @@
+import { Meta, Unstyled } from "@storybook/addon-docs/blocks";
+import { DocsPage } from "../docs/DocsPage";
+import { TokenTable } from "../docs/TokenTable";
+import { FIGMA_TOKENS } from "../docs/links";
+import { BORDER_WIDTH_USAGE, RADIUS_USAGE } from "./usage";
+
+<Meta title="Tokens/Bordas e raios" id="tokens-bordas" />
+
+<Unstyled>
+  <DocsPage
+    title="Bordas e raios"
+    description="Espessuras de borda e arredondamento de cantos."
+    figma={FIGMA_TOKENS.borders}
+  >
+    <TokenTable title="Espessura" prefix="--s-border-width-" preview="border-width" usage={BORDER_WIDTH_USAGE} />
+    <TokenTable title="Raio" prefix="--s-border-radius-" preview="radius" usage={RADIUS_USAGE} />
+  </DocsPage>
+</Unstyled>

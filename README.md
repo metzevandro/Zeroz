@@ -7,6 +7,7 @@ Biblioteca de componentes React reutilizáveis com tokens de design, tipografia,
 [![npm version](https://img.shields.io/npm/v/design-system-zeroz)](https://www.npmjs.com/package/design-system-zeroz)
 [![license](https://img.shields.io/npm/l/design-system-zeroz)](./LICENSE.md)
 [![storybook](https://img.shields.io/badge/Storybook-online-ff4785)](https://zeroz.vercel.app)
+[![figma](https://img.shields.io/badge/Figma-design-9333ea)](https://www.figma.com/design/oxLCV1zqGHyB88OG91z86s/ZeroZ-Design-System?node-id=21-4682)
 
 ---
 
@@ -72,6 +73,30 @@ export default function Page() {
 
 ---
 
+## Tokens
+
+Os tokens são variáveis CSS com nome de função. Use-os no seu próprio CSS para acompanhar o tema e a marca:
+
+```css
+.resumo {
+  padding: var(--s-spacing-small);
+  border-radius: var(--s-border-radius-medium);
+  background-color: var(--s-color-fill-default);
+  color: var(--s-color-content-default);
+  font: var(--s-typography-paragraph-regular);
+}
+```
+
+| Família | Prefixo | Documentação |
+|---|---|---|
+| Cores | `--s-color-*` | [Ver cores](https://zeroz.vercel.app/?path=/docs/tokens-cores--docs) |
+| Tipografia | `--s-typography-*` | [Ver tipografia](https://zeroz.vercel.app/?path=/docs/tokens-tipografia--docs) |
+| Espaçamento | `--s-spacing-*` | [Ver espaçamento](https://zeroz.vercel.app/?path=/docs/tokens-espacamento--docs) |
+| Bordas e raios | `--s-border-width-*`, `--s-border-radius-*` | [Ver bordas e raios](https://zeroz.vercel.app/?path=/docs/tokens-bordas--docs) |
+| Sombras | `--s-shadow-*` | [Ver sombras](https://zeroz.vercel.app/?path=/docs/tokens-sombras--docs) |
+
+---
+
 ## Todos os componentes
 
 | Componente | Descrição |
@@ -126,19 +151,16 @@ export default function Page() {
 | `Tooltip` | Dica flutuante |
 | `BarChart` | Gráfico de barras |
 | `LineChart` | Gráfico de linhas |
-| `PieChart` | Gráfico de pizza |
+| `PieChart` | Gráfico de pizza ou rosca |
 
 ---
 
-## Documentação e Storybook
+## Documentação
 
-**[Guia de uso](https://github.com/metzevandro/Zeroz/blob/master/docs/guia/README.md)**: instalação, exemplos de cada componente e como dar identidade própria ao seu projeto.
-
-Vai atualizar? Veja o [CHANGELOG](https://github.com/metzevandro/Zeroz/blob/master/CHANGELOG.md).
-
-Veja todos os componentes, variantes e exemplos interativos no Storybook:
-
-👉 [StoryBook Zeroz](https://zeroz.vercel.app)
+- **[Storybook](https://zeroz.vercel.app)**: componentes, variantes, tokens e exemplos interativos.
+- **[Figma](https://www.figma.com/design/oxLCV1zqGHyB88OG91z86s/ZeroZ-Design-System?node-id=21-4682)**: arquivo de design com componentes e tokens.
+- **[Guia de uso](https://github.com/metzevandro/Zeroz/blob/master/docs/guia/README.md)**: instalação, exemplos de cada componente e como dar identidade própria ao seu projeto.
+- **[Changelog](https://github.com/metzevandro/Zeroz/blob/master/CHANGELOG.md)**: o que mudou em cada versão. Leia antes de atualizar.
 
 ---
 

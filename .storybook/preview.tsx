@@ -60,6 +60,25 @@ const darkTheme = {
 
 const preview: Preview = {
   parameters: {
+    options: {
+      storySort: {
+        order: [
+          "Primeiros passos",
+          "Tokens",
+          [
+            "Visão geral",
+            "Cores",
+            "Tipografia",
+            "Espaçamento",
+            "Bordas e raios",
+            "Sombras",
+          ],
+          "Components",
+          "Charts",
+          "Templates",
+        ],
+      },
+    },
     controls: {
       matchers: {
         color: /(background|color)$/i,

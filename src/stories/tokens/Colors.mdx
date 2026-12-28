@@ -1,0 +1,22 @@
+import { Meta, Unstyled } from "@storybook/addon-docs/blocks";
+import { DocsPage } from "../docs/DocsPage";
+import { TokenTable } from "../docs/TokenTable";
+import { FIGMA_TOKENS } from "../docs/links";
+
+
+<Meta title="Tokens/Cores" id="tokens-cores" />
+
+<Unstyled>
+  <DocsPage
+    title="Cores"
+    description="Texto sobre preenchimento sólido usa content-on-color. Não indique estado só pela cor: acompanhe com ícone ou texto."
+    figma={FIGMA_TOKENS.colors}
+  >
+    <TokenTable title="Fundo de página" prefix="--s-color-background-" preview="color" />
+    <TokenTable title="Preenchimento" prefix="--s-color-fill-" preview="color" />
+    <TokenTable title="Borda" prefix="--s-color-border-" preview="color" />
+    <TokenTable title="Texto e ícones" prefix="--s-color-content-" preview="color" />
+    <TokenTable title="Gráficos" prefix="--s-color-chart-" preview="color" />
+    <TokenTable title="Marca" prefix="--b-color-" preview="color" />
+  </DocsPage>
+</Unstyled>

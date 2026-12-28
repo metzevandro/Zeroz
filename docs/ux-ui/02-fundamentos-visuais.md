@@ -1,5 +1,7 @@
 # 02 · Fundamentos visuais
 
+> Valores em uso, com exemplos e cópia: páginas **Tokens** do [Storybook](https://zeroz.vercel.app/?path=/docs/tokens-visao-geral--docs).
+>
 > Fonte: `src/scss/tokens/**`. Tudo aqui é **Observado** salvo onde marcado _Recomendado_.
 
 ## Arquitetura de tokens (3 camadas)
