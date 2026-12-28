@@ -1,0 +1,1 @@
+import{j as i}from"./iframe-BeaHqg6y.js";function o(a){return`'FILL' ${a?1:0}, 'GRAD' 0, 'opsz' 24`}const r=({icon:a,size:t,fill:s=!1,title:n})=>i.jsx("span",{className:`material-symbols-outlined ${t}`,style:{fontVariationSettings:o(s)},translate:"no",...n?{role:"img","aria-label":n}:{"aria-hidden":!0},children:a});export{r as I};

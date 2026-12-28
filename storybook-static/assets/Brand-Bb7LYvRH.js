@@ -1,1 +1,0 @@
-import{j as s}from"./iframe-adQB1mLF.js";const i=({src:a,alt:r="",size:o,...d})=>s.jsx("div",{className:`zz-brand-root ${o}`,children:s.jsx("img",{src:a,alt:r,...d})});i.displayName="Brand";export{i as B};

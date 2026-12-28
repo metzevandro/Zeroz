@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.2 (2026-12-28)
+
+### Documentação
+
+- README com seção de tokens e links para o Figma e o Storybook.
+- Storybook com tela de boas-vindas e páginas de tokens, com valores que acompanham o tema e a marca.
+
 ## 0.4.1 (2026-12-28)
 
 ### Corrigido
