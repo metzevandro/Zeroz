@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { useState, useRef, useEffect } from "react";
 import { DataTable } from "./index";
 import type { SortState, DataTableColumn, DataTableProps } from "./index";
-import { Button, Badge, InputSelect } from "../../index";
+import { Button, Badge, ContentModal, InputSelect, Modal } from "../../index";
 import "../../styles.scss";
 
 const DEFAULT_COLUMNS: DataTableColumn[] = [
@@ -514,6 +514,116 @@ export const FullExample: Story = {
             Selecionados: <strong>[{selectedIds.join(", ")}]</strong>
           </p>
         )}
+      </>
+    );
+  },
+};
+
+const DELIVERY_COLUMNS: DataTableColumn[] = [
+  { key: "order", label: "Pedido", minWidth: 150 },
+  { key: "stops", label: "Paradas", minWidth: 220 },
+  { key: "driver", label: "Motorista", minWidth: 140 },
+  { key: "vehicle", label: "Veículo", minWidth: 130 },
+  { key: "status", label: "Situação", minWidth: 220 },
+  { key: "reason", label: "Motivo do atraso", minWidth: 220 },
+  { key: "notes", label: "Observação", minWidth: 220 },
+];
+
+const STOPS = ["Joinville", "Araquari", "Barra Velha", "Itajaí", "Blumenau"];
+
+const getDelivery = (order: number, stops: number) => ({
+  id: String(order),
+  order: `48.${order}`,
+  stops: (
+    <div>
+      {STOPS.slice(0, stops).map((stop) => (
+        <p key={stop}>{stop}</p>
+      ))}
+    </div>
+  ),
+  driver: "Rui Prates",
+  vehicle: "Furgão 12",
+  status: <Badge label="Atrasada" type="light" variant="warning" />,
+  reason: (
+    <InputSelect
+      aria-label={`Motivo do atraso do pedido 48.${order}`}
+      options={["Cliente ausente", "Endereço incompleto"]}
+      onChange={() => {}}
+    />
+  ),
+  notes: "Portão lateral",
+});
+
+const TALL_DELIVERIES = [
+  getDelivery(211, 1),
+  getDelivery(212, 5),
+  getDelivery(213, 5),
+  getDelivery(214, 5),
+  getDelivery(215, 5),
+];
+
+/** Colunas mais largas que o espaço: a barra de rolagem fica visível e a área recebe foco. */
+export const HorizontalScroll: Story = {
+  name: "Rolagem — colunas mais largas que o espaço",
+  args: {
+    ariaLabel: "Entregas atrasadas",
+    columns: DELIVERY_COLUMNS,
+    data: [1, 2, 3, 4, 5].map((n) => getDelivery(210 + n, 1)),
+    rowsPerPage: 5,
+  },
+  render: (args) => (
+    <div style={{ maxWidth: "700px" }}>
+      <DataTable {...args} />
+    </div>
+  ),
+};
+
+/** Linhas com alturas diferentes: a tabela cresce até mostrar todas. */
+export const RowsWithDifferentHeights: Story = {
+  ...HorizontalScroll,
+  name: "Altura — linhas de alturas diferentes",
+  args: { ...HorizontalScroll.args, data: TALL_DELIVERIES },
+};
+
+/** Página única com um item: não sobra espaço em branco. */
+export const SingleRow: Story = {
+  ...HorizontalScroll,
+  name: "Altura — um item só",
+  args: { ...HorizontalScroll.args, data: [getDelivery(211, 1)] },
+};
+
+/** Mais de uma página: a última, incompleta, reserva espaço para a paginação não pular. */
+export const IncompleteLastPage: Story = {
+  ...HorizontalScroll,
+  name: "Altura — última página incompleta",
+  args: {
+    ...HorizontalScroll.args,
+    data: [1, 2, 3, 4, 5, 6].map((n) => getDelivery(210 + n, 1)),
+  },
+};
+
+/** Dentro de um `Modal`, com linhas altas e colunas largas. */
+export const InsideModal: Story = {
+  ...HorizontalScroll,
+  name: "Contexto real — dentro de um Modal",
+  args: { ...HorizontalScroll.args, data: TALL_DELIVERIES },
+  render: (args) => {
+    const [isOpen, setIsOpen] = useState(false);
+    return (
+      <>
+        <Button onClick={() => setIsOpen(true)}>Ver entregas atrasadas</Button>
+        <Modal
+          isOpen={isOpen}
+          onClose={() => setIsOpen(false)}
+          dismissible
+          title="Entregas atrasadas"
+          description="Informe o motivo de cada atraso."
+          content={
+            <ContentModal>
+              <DataTable {...args} />
+            </ContentModal>
+          }
+        />
       </>
     );
   },

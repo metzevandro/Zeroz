@@ -1,10 +1,11 @@
-import React, { useState } from "react";
+import React from "react";
 import EmptyState from "../EmptyState/EmptyState";
 import { DataTableHeader } from "./subcomponents/DataTableHeader";
 import { DataTableRowHeader } from "./subcomponents/DataTableRowHeader";
 import { DataTableBody } from "./subcomponents/DataTableBody";
 import { DataTableFooter } from "./subcomponents/DataTableFooter";
 import { useColumnWidths } from "./hooks/useColumnWidths";
+import { useMinRowHeight } from "./hooks/useMinRowHeight";
 import { useOverflowDetection } from "./hooks/useOverflowDetection";
 import type { DataTableProps } from "./DataTable.types";
 import "./DataTable.scss";
@@ -35,6 +36,12 @@ import { useDataTable } from "./hooks/useDataTable";
  * - **`skeleton={true}` + `data=[...dadosAnteriores]`** — atualização após
  *   busca ou sort. Os dados anteriores permanecem visíveis com opacidade
  *   reduzida até a resposta chegar, evitando flicker.
+ *
+ * ### Altura e rolagem
+ *
+ * A altura acompanha as linhas. Com mais de uma página, as incompletas
+ * reservam espaço para a paginação não mudar de lugar. Quando as colunas não
+ * cabem, a barra horizontal aparece e a área recebe foco pelo teclado.
  */
 
 const DataTable: React.FC<DataTableProps> = ({
@@ -101,8 +108,10 @@ const DataTable: React.FC<DataTableProps> = ({
   const isRefreshing = skeleton && data.length > 0;
   const isEmpty = currentRows.length === 0 && !skeleton;
 
-  const DEFAULT_ROW_HEIGHT = 56.6;
-  const [rowHeight, setRowHeight] = useState(DEFAULT_ROW_HEIGHT);
+  const { bodyRef, minRowHeight } = useMinRowHeight(
+    currentRows.map((row) => row.id as string),
+    !isInitialLoading && currentRows.length === rowsPerPage,
+  );
 
   return (
     <div className="zz-data-table">
@@ -121,10 +130,13 @@ const DataTable: React.FC<DataTableProps> = ({
         ref={ref}
         className={`data-table-body ${isOverflowed ? "overflowed" : ""}`}
         role="table"
-        aria-label={ariaLabel}
+        aria-label={
+          ariaLabel ??
+          (isOverflowed ? "Tabela com rolagem horizontal" : undefined)
+        }
+        tabIndex={isOverflowed ? 0 : undefined}
         aria-busy={skeleton || undefined}
         style={{
-          height: rowsPerPage * rowHeight + 42,
           opacity: isRefreshing ? 0.5 : 1,
           pointerEvents: isRefreshing ? "none" : undefined,
           transition: "opacity 0.15s ease",
@@ -164,8 +176,9 @@ const DataTable: React.FC<DataTableProps> = ({
             selectedRows={selectedRows}
             skeleton={isInitialLoading}
             onRowSelection={handleRowSelection}
-            rowHeight={rowHeight}
-            onRowHeightChange={setRowHeight}
+            rowsPerPage={rowsPerPage}
+            bodyRef={bodyRef}
+            minHeight={totalPages > 1 ? rowsPerPage * minRowHeight : undefined}
           />
         )}
       </div>

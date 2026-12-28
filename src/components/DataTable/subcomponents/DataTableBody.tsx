@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React from "react";
 import { Checkbox } from "../../Checkbox";
 import Skeleton from "../../Skeleton/Skeleton";
 import { DataTableRowContent } from "./DataTableRowContent";
@@ -21,8 +21,9 @@ interface DataTableBodyProps {
   selectedRows: string[];
   skeleton: boolean;
   onRowSelection: (id: string, checked: boolean) => void;
-  rowHeight: number;
-  onRowHeightChange: (height: number) => void;
+  rowsPerPage: number;
+  bodyRef: React.RefObject<HTMLDivElement>;
+  minHeight?: number;
 }
 
 /**
@@ -38,53 +39,19 @@ export const DataTableBody: React.FC<DataTableBodyProps> = ({
   columnWidths,
   withCheckbox,
   columnKeys,
-  rowHeight,
-  onRowHeightChange,
+  rowsPerPage,
+  bodyRef,
+  minHeight,
 }) => {
-  const rows = skeleton ? generateSkeletonRows(5, columnKeys) : currentRows;
-
-  const firstRowRef = useRef<HTMLDivElement>(null);
-
-  const measuredRef = useRef(false);
-
-  useEffect(() => {
-    if (skeleton || measuredRef.current) return;
-    const el = firstRowRef.current;
-    if (!el) return;
-
-    let raf1 = 0;
-    let raf2 = 0;
-    let cancelled = false;
-
-    const measure = () => {
-      if (cancelled) return;
-      const h = el.getBoundingClientRect().height;
-      if (h > 0) {
-        measuredRef.current = true;
-        onRowHeightChange(h);
-      }
-    };
-
-    const run = () => {
-      raf1 = requestAnimationFrame(() => {
-        raf2 = requestAnimationFrame(measure);
-      });
-    };
-
-    if (document.fonts?.ready) document.fonts.ready.then(run);
-    else run();
-
-    return () => {
-      cancelled = true;
-      cancelAnimationFrame(raf1);
-      cancelAnimationFrame(raf2);
-    };
-  }, [skeleton, rows]);
+  const rows = skeleton
+    ? generateSkeletonRows(rowsPerPage, columnKeys)
+    : currentRows;
 
   return (
     <div
+      ref={bodyRef}
       className="data-table-body-content"
-      style={{ flexDirection: "column" }}
+      style={{ flexDirection: "column", minHeight }}
       role="rowgroup"
     >
       {rows.map((row, index) => {
@@ -98,7 +65,6 @@ export const DataTableBody: React.FC<DataTableBodyProps> = ({
             aria-selected={
               withCheckbox ? selectedRows.includes(rowId) : undefined
             }
-            ref={index === 0 ? firstRowRef : undefined}
           >
             <div style={{ display: "flex", flex: "1" }}>
               {withCheckbox && (

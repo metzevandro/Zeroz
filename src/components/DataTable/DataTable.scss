@@ -7,9 +7,20 @@
   border-radius: var(--s-border-radius-medium);
   border: var(--s-border-width-hairline) solid var(--s-color-border-default);
 
+  &:has(> .data-table-body:focus-visible) {
+    outline: var(--s-border-width-thin) solid var(--s-color-border-highlight);
+    outline-offset: var(--s-border-width-thin);
+  }
+
   .data-table-body {
-    overflow-x: scroll;
+    flex-shrink: 0;
+    overflow-x: auto;
     overflow-y: hidden;
+
+    &:focus-visible {
+      outline: none;
+    }
+
     box-sizing: border-box;
     width: 100%;
 
@@ -17,8 +28,8 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      height: 100%;
       width: 100%;
+      padding: var(--s-spacing-large) var(--s-spacing-small);
     }
 
     .data-table-body-content-row {
@@ -100,15 +111,13 @@
     }
 
     &::-webkit-scrollbar {
-      height: 0px;
-      border-radius: 12px;
+      height: var(--s-spacing-xx-small);
+      background-color: var(--s-color-fill-default-light);
     }
 
     &::-webkit-scrollbar-thumb {
-      height: 4px;
-
-      background: var(--s-color-fill-default-light);
-      border-radius: 12px;
+      background-color: var(--s-color-border-control);
+      border-radius: var(--s-border-radius-pill);
     }
 
     .data-table-body-header {
@@ -172,15 +181,6 @@
     .data-table-body-content {
       display: flex;
       flex: 1;
-      &:hover {
-        background-color: var(--s-color-fill-default-hover);
-      }
-
-      &.loading-skeleton {
-        &:hover {
-          background-color: var(--s-color-fill-default);
-        }
-      }
 
       .data-table-row-content {
         padding: var(--s-spacing-small);

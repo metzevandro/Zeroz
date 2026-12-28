@@ -3,7 +3,8 @@ import { useRef, useState, useEffect } from "react";
 /**
  * Detecta se o elemento referenciado tem conteúdo
  * horizontalmente maior que sua largura visível.
- * Usa `ResizeObserver` para reavaliação automática ao redimensionar.
+ * Reavalia quando o elemento muda de tamanho e a cada renderização, já que colunas
+ * novas alargam o conteúdo sem mudar o tamanho do elemento.
  */
 export function useOverflowDetection() {
   const ref = useRef<HTMLDivElement>(null);
@@ -21,8 +22,13 @@ export function useOverflowDetection() {
     observer.observe(element);
     check();
 
-    return () => observer.unobserve(element);
+    return () => observer.disconnect();
   }, []);
+
+  useEffect(() => {
+    const element = ref.current;
+    if (element) setIsOverflowed(element.scrollWidth > element.clientWidth);
+  });
 
   return { ref, isOverflowed };
 }

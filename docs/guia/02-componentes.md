@@ -824,6 +824,8 @@ export function TabelaDeEntregas() {
 - A busca só dispara com Enter. Avise a equipe.
 - Memorize `data` com `useMemo`: uma lista nova a cada renderização volta para a página 1.
 - **Pagine na API acima de algumas centenas de linhas**, com `page`, `totalItems` e `onPageChange` juntos. O componente mede o texto de todas as células quando os dados mudam.
+- A altura acompanha as linhas. Com mais de uma página, a última reserva espaço para os botões não mudarem de lugar.
+- Colunas que não cabem rolam na horizontal, com a primeira fixa. Pelo teclado: Tab até a tabela e setas.
 - O texto de tabela vazia é fixo e fala em pesquisa. Para "nada cadastrado", mostre um `EmptyState` no lugar da tabela.
 
 ### TableList
