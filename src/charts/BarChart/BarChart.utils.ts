@@ -15,20 +15,8 @@ export function resolveBarRadius(
   totalKeys: number,
   stacked: boolean,
 ): [number, number, number, number] {
-  if (!stacked) return [4, 4, 4, 4];
+  if (!stacked || totalKeys === 1) return [4, 4, 4, 4];
   if (index === 0) return [0, 0, 4, 4];
   if (index === totalKeys - 1) return [4, 4, 0, 0];
   return [0, 0, 0, 0];
-}
-
-/**
- * Gera uma linha de dados aleatória para o estado skeleton.
- * As chaves vazias (" " e "") simulam séries sem significado semântico.
- */
-export function generateSkeletonRow(): Record<string, unknown> {
-  return {
-    month: "",
-    "": Math.floor(Math.random() * 100),
-    " ": Math.floor(Math.random() * 100),
-  };
 }

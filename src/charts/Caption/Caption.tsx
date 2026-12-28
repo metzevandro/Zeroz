@@ -1,49 +1,36 @@
 import React from "react";
-import { LegendProps } from "recharts";
+import type { LegendProps } from "recharts";
+import "./Caption.scss";
 
-export default function CustomCaption({ payload = [] }: LegendProps) {
+interface CustomCaptionProps extends Pick<LegendProps, "payload"> {
+  /** Reports the space the legend takes, so the chart can fit around it. */
+  onHeightChange?: (height: number) => void;
+}
+
+export default function CustomCaption({
+  payload = [],
+  onHeightChange,
+}: CustomCaptionProps) {
+  const listRef = React.useRef<HTMLUListElement>(null);
+
+  React.useLayoutEffect(() => {
+    onHeightChange?.(listRef.current?.parentElement?.offsetHeight ?? 0);
+  });
+
   return (
-    <div
-      style={{
-        display: "flex",
-        justifyContent: "center",
-        gap: "var(--s-spacing-small)",
-        marginTop: "var(--s-spacing-medium)",
-      }}
-    >
+    <ul ref={listRef} className="zz-chart-caption">
       {payload.map((entry, index) => (
-        <div
-          key={`item-${index}`}
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: "var(--s-spacing-nano)",
-            position: "relative",
-          }}
-        >
-          <div
-            style={{
-              backgroundColor: entry.color,
-              width: 8,
-              height: 8,
-              borderRadius: "100%",
-              marginRight: "var(--s-spacing-nano)",
-            }}
+        <li key={`item-${index}`} className="chart-caption-item">
+          <span
+            className="chart-caption-dot"
+            aria-hidden="true"
+            style={{ backgroundColor: entry.color }}
           />
-          <small
-            style={{
-              color: "var(--s-color-content-default)",
-              whiteSpace: "nowrap",
-            }}
-          >
-            {typeof entry.payload === "object" &&
-            entry.payload &&
-            "keyName" in entry.payload
-              ? entry.payload.keyName
-              : entry.value}
+          <small className="chart-caption-text" title={String(entry.value)}>
+            {entry.value}
           </small>
-        </div>
+        </li>
       ))}
-    </div>
+    </ul>
   );
 }

@@ -1,51 +1,72 @@
+import { CHART_MARGIN } from "../shared/constants";
 import type { PieDataItem } from "./PieChart.types";
 
-export const DEFAULT_COLORS = [
-  "var(--s-color-chart-1)",
-  "var(--s-color-chart-2)",
-  "var(--s-color-chart-3)",
-  "var(--s-color-chart-4)",
-  "var(--s-color-chart-5)",
-  "var(--s-color-chart-6)",
-  "var(--s-color-chart-7)",
-  "var(--s-color-chart-9)",
-  "var(--s-color-chart-10)",
-];
+const DEFAULT_COLORS = [1, 2, 3, 4, 5, 6, 7, 9, 10].map(
+  (token) => `var(--s-color-chart-${token})`,
+);
 
-export const OTHERS_COLOR = "var(--s-color-chart-8)";
-
-const MAX_VISIBLE_ITEMS = 5;
+const OTHERS_COLOR = "var(--s-color-chart-8)";
 const OTHERS_LABEL = "Outros";
+const MAX_VISIBLE_ITEMS = 5;
 
-/**
- * Quando há mais de `MAX_VISIBLE_ITEMS` itens, agrupa os excedentes
- * (ordenados por quantidade decrescente) em uma fatia "Outros",
- * preservando os subitens para exibição detalhada no tooltip.
- */
-export function processChartData(data: PieDataItem[]): PieDataItem[] {
-  if (data.length <= MAX_VISIBLE_ITEMS) return data;
+const isNamedOthers = (item: PieDataItem) =>
+  item.keyName.trim().toLowerCase() === OTHERS_LABEL.toLowerCase();
 
-  const sorted = [...data].sort((a, b) => b.quantity - a.quantity);
-  const mainItems = sorted.slice(0, MAX_VISIBLE_ITEMS - 1);
-  const othersItems = sorted.slice(MAX_VISIBLE_ITEMS - 1);
-  const othersTotal = othersItems.reduce((acc, curr) => acc + curr.quantity, 0);
+/** How much the radius must shrink for the pie to fit above a tall legend. */
+export function fitScale(outerRadius: number, plotHeight: number): number {
+  const available = (plotHeight + CHART_MARGIN.top) / 2;
+  if (outerRadius <= 0) return 1;
+  return Math.min(1, Math.max(0, available / outerRadius));
+}
 
-  return [
-    ...mainItems,
-    {
-      quantity: othersTotal,
-      keyName: OTHERS_LABEL,
-      fill: OTHERS_COLOR,
-      others: othersItems,
-    },
-  ];
+/** Sums the quantities of the given items. */
+export function sumQuantities(items: PieDataItem[]): number {
+  return items.reduce((total, item) => total + item.quantity, 0);
 }
 
 /**
- * Resolve a cor de preenchimento de uma célula do gráfico.
- * Fatias "Outros" sempre recebem `OTHERS_COLOR`.
+ * Reads each row through `dataKey` and `nameKey` into the shape the chart draws,
+ * filling in missing colors. Non-numeric quantities become 0.
  */
-export function resolveCellColor(entry: PieDataItem, index: number): string {
-  if (entry.keyName === OTHERS_LABEL) return OTHERS_COLOR;
-  return entry.fill || DEFAULT_COLORS[index % DEFAULT_COLORS.length];
+export function normalizeData(
+  data: PieDataItem[],
+  dataKey: string,
+  nameKey: string,
+): PieDataItem[] {
+  return data.map((item, index) => {
+    const row = item as unknown as Record<string, unknown>;
+    const quantity = Number(row[dataKey]);
+
+    return {
+      ...item,
+      quantity: Number.isFinite(quantity) ? quantity : 0,
+      keyName: String(row[nameKey] ?? ""),
+      fill: item.fill || DEFAULT_COLORS[index % DEFAULT_COLORS.length],
+    };
+  });
+}
+
+/**
+ * With more than `MAX_VISIBLE_ITEMS` items, keeps the largest ones and groups
+ * the rest into a single "Outros" slice. An item already named "Outros" always
+ * joins the group, so the name never shows up twice.
+ */
+export function groupOthers(items: PieDataItem[]): PieDataItem[] {
+  if (items.length <= MAX_VISIBLE_ITEMS) return items;
+
+  const sorted = [...items].sort((a, b) => b.quantity - a.quantity);
+  const visible = sorted
+    .filter((item) => !isNamedOthers(item))
+    .slice(0, MAX_VISIBLE_ITEMS - 1);
+  const others = sorted.filter((item) => !visible.includes(item));
+
+  return [
+    ...visible,
+    {
+      quantity: sumQuantities(others),
+      keyName: OTHERS_LABEL,
+      fill: OTHERS_COLOR,
+      others,
+    },
+  ];
 }

@@ -12,11 +12,12 @@ const meta: Meta<typeof PieChart> = {
       description: {
         component: `
 Gráfico de pizza ou rosca com agrupamento automático de itens excedentes em "Outros",
-tooltip detalhado e skeleton animado com efeito de respiração.
+tooltip detalhado e skeleton com o mesmo formato do gráfico final.
 
 ### Agrupamento automático
 Quando \`data\` possui mais de 5 itens, os de menor valor são agrupados em uma
-fatia "Outros". O tooltip desta fatia lista todos os subitens individualmente.
+fatia "Outros". O tooltip desta fatia detalha até 6 subitens; quando há mais, mostra os
+5 maiores e soma o restante em uma linha. Um item seu já chamado "Outros" entra nesse grupo.
         `,
       },
     },
@@ -121,6 +122,33 @@ export const WithManyItems: Story = {
   },
 };
 
+/** Muitos subitens: o tooltip lista os maiores e soma o restante. */
+export const WithManyOthers: Story = {
+  args: {
+    type: "donut",
+    data: Array.from({ length: 30 }, (_, index) => ({
+      quantity: (30 - index) * 10,
+      keyName: `Categoria ${index + 1}`,
+      fill: `var(--s-color-chart-${(index % 7) + 1})`,
+    })),
+    label: "itens",
+    caption: true,
+  },
+};
+
+/** Nomes longos: a legenda quebra linha e a rosca se ajusta ao espaço. */
+export const WithLongNames: Story = {
+  args: {
+    type: "donut",
+    data: MANY_ITEMS_DATA.map((item) => ({
+      ...item,
+      keyName: `${item.keyName} com um nome bastante comprido`,
+    })),
+    label: "produtos",
+    caption: true,
+  },
+};
+
 /** Formatação customizada no tooltip e no label central. */
 export const WithFormatters: Story = {
   args: {
@@ -134,14 +162,23 @@ export const WithFormatters: Story = {
   },
 };
 
-/**
- * Skeleton animado com efeito de "respiração".
- * A proporção entre as duas fatias oscila suavemente via função seno.
- */
+/** Carregamento em rosca, com espaço reservado para total e legenda. */
 export const Skeleton: Story = {
   args: {
     type: "donut",
     data: [],
+    label: "vendas",
+    caption: true,
+    skeleton: true,
+  },
+};
+
+/** Carregamento em pizza. */
+export const SkeletonPie: Story = {
+  args: {
+    type: "pie",
+    data: [],
+    innerRadius: 0,
     skeleton: true,
   },
 };

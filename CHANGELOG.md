@@ -1,5 +1,26 @@
 # Changelog
 
+## Não publicado
+
+### Corrigido
+
+- `PieChart`: o tooltip de "Outros" não vaza mais do gráfico. Com mais de seis itens, mostra os cinco maiores e soma o restante.
+- `PieChart`: "Outros" respeita `dataKey` e `nameKey`; antes a fatia sumia e o total virava `NaN`.
+- `PieChart`: um item chamado "Outros" não aparece mais duplicado nem perde a cor.
+- `PieChart`: o skeleton de `donut` tem formato de rosca.
+- Gráficos: a legenda quebra linha em vez de vazar, e a pizza se ajusta ao espaço que sobra.
+- `BarChart`: com `stacked` e uma só série, o topo da barra fica arredondado.
+
+### Alterado
+
+- Gráficos: o skeleton é animado só por CSS, sem renderizar de novo, aparece no HTML do servidor e reserva o espaço do eixo e da legenda.
+- Gráficos: o tooltip usa a classe `zz-chart-tooltip` no lugar de `zz-tooltip-content`.
+
+### Acessibilidade
+
+- `PieChart`: o nome acessível da fatia "Outros" inclui todos os itens agrupados.
+- Gráficos: o skeleton é anunciado como "Carregando gráfico".
+
 ## 0.4.1 (2026-12-28)
 
 ### Corrigido

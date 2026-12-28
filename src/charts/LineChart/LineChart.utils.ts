@@ -5,14 +5,3 @@
 export function extractSeriesKeys(dataRow: Record<string, unknown>): string[] {
   return Object.keys(dataRow).filter((key) => key !== "month");
 }
-
-/**
- * Gera uma linha de dados aleatória para o estado skeleton.
- */
-export function generateSkeletonRow(): Record<string, unknown> {
-  return {
-    month: "",
-    value1: Math.floor(Math.random() * 100),
-    value2: Math.floor(Math.random() * 100),
-  };
-}

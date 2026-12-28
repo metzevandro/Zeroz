@@ -1,0 +1,31 @@
+.zz-chart-caption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--s-spacing-nano) var(--s-spacing-small);
+  margin: var(--s-spacing-medium) 0 0;
+  padding: 0;
+  list-style: none;
+
+  .chart-caption-item {
+    display: flex;
+    align-items: center;
+    gap: var(--s-spacing-xx-small);
+    min-width: 0;
+    max-width: calc(50% - var(--s-spacing-small));
+  }
+
+  .chart-caption-dot {
+    flex-shrink: 0;
+    width: var(--s-spacing-xx-small);
+    height: var(--s-spacing-xx-small);
+    border-radius: var(--s-border-radius-pill);
+  }
+
+  .chart-caption-text {
+    overflow: hidden;
+    color: var(--s-color-content-default);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}

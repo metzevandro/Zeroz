@@ -909,7 +909,7 @@ Logotipo com altura controlada: `sm` 24 px, `md` 32 px, `lg` 40 px.
 
 ## Gráficos
 
-Os três são desenhados só no navegador: no HTML do servidor, aparece um espaço vazio do mesmo tamanho. A largura é fixa em pixels. Para acompanhar o contêiner, meça-o:
+Os três são desenhados só no navegador: no HTML do servidor, aparece um espaço vazio do mesmo tamanho, ou o `skeleton`, se ativo. A largura é fixa em pixels. Para acompanhar o contêiner, meça-o:
 
 ```tsx
 import { useEffect, useRef, useState } from "react";
@@ -954,6 +954,7 @@ Vale para todos:
 
 - O título diz a conclusão, não o assunto.
 - Use `var(--s-color-chart-1)` a `10`. Uma série sem cor recebe uma delas.
+- Durante a carga, passe `skeleton` com as mesmas medidas, `caption` e `seriesStyles`: o espaço reservado é o do gráfico final. Ele já aparece no HTML do servidor.
 - Não diferencie séries só pela cor. Use `label` ou `caption`, e ofereça os números em uma tabela.
 
 ### LineChart
@@ -1005,5 +1006,6 @@ Partes de um todo, com poucas fatias.
 />
 ```
 
-- Acima de cinco itens, os menores são agrupados em "Outros".
+- Acima de cinco itens, os menores são agrupados em "Outros". Um item seu com esse nome entra no mesmo grupo.
+- O tooltip de "Outros" detalha até seis itens. Com mais, mostra os cinco maiores e soma o restante. Se todos importam, ofereça uma tabela.
 - Para comparar valores parecidos, use `BarChart`.

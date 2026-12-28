@@ -13,11 +13,10 @@ import { useIsClient } from "../../hooks/useIsClient";
 import { usePrefersReducedMotion } from "../../hooks/usePrefersReducedMotion";
 import CustomTooltip from "../Tooltip/Tooltip";
 import CustomCaption from "../Caption/Caption";
-import { useSkeletonData } from "./LineChart.hooks";
+import { LineChartSkeleton } from "../Skeleton/ChartSkeleton";
+import { CHART_MARGIN, X_AXIS_HEIGHT } from "../shared/constants";
 import { extractSeriesKeys } from "./LineChart.utils";
 import type { LineChartProps } from "./LineChart.types";
-
-const SKELETON_LINE_COLOR = "var(--s-color-fill-disable)";
 
 /**
  * ## LineChart
@@ -65,14 +64,23 @@ const LineChart: React.FC<LineChartProps> = ({
   tooltipFormatter,
   xAxisFormatter,
 }) => {
-  const skeletonData = useSkeletonData(skeleton);
   const reducedMotion = usePrefersReducedMotion();
   const isClient = useIsClient();
-  const displayData = skeleton ? skeletonData : data;
 
-  if (!displayData || displayData.length === 0) return null;
+  if (skeleton) {
+    return (
+      <LineChartSkeleton
+        width={width}
+        height={height}
+        caption={caption}
+        seriesCount={Object.keys(seriesStyles ?? {}).length}
+      />
+    );
+  }
 
-  const seriesKeys = extractSeriesKeys(displayData[0]);
+  if (!data?.length) return null;
+
+  const seriesKeys = extractSeriesKeys(data[0]);
   if (seriesKeys.length === 0) return null;
 
   if (!isClient) return <div style={{ width, height }} />;
@@ -82,13 +90,14 @@ const LineChart: React.FC<LineChartProps> = ({
       height={height}
       width={width}
       accessibilityLayer
-      data={displayData}
-      margin={{ top: 20, left: 20, right: 20 }}
+      data={data}
+      margin={CHART_MARGIN}
     >
       <CartesianGrid vertical={false} stroke="var(--s-color-border-default)" />
 
       <XAxis
         dataKey="month"
+        height={X_AXIS_HEIGHT}
         tickLine={false}
         tickMargin={10}
         axisLine={false}
@@ -97,21 +106,18 @@ const LineChart: React.FC<LineChartProps> = ({
         stroke="var(--s-color-content-light)"
       />
 
-      {!skeleton && caption && <Legend content={<CustomCaption />} />}
+      {caption && <Legend content={<CustomCaption />} />}
 
-      {!skeleton && (
-        <Tooltip
-          cursor={false}
-          formatter={tooltipFormatter}
-          content={<CustomTooltip />}
-        />
-      )}
+      <Tooltip
+        cursor={false}
+        formatter={tooltipFormatter}
+        content={<CustomTooltip />}
+      />
 
       {seriesKeys.map((key, index) => {
-        const color = skeleton
-          ? SKELETON_LINE_COLOR
-          : (seriesStyles[key]?.color ??
-            `var(--s-color-chart-${(index % 10) + 1})`);
+        const color =
+          seriesStyles[key]?.color ??
+          `var(--s-color-chart-${(index % 10) + 1})`;
 
         return (
           <Line
@@ -123,7 +129,7 @@ const LineChart: React.FC<LineChartProps> = ({
             strokeWidth={2}
             dot={dots}
           >
-            {!skeleton && label && (
+            {label && (
               <LabelList
                 dataKey={key}
                 position="top"

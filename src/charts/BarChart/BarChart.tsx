@@ -13,13 +13,12 @@ import { useIsClient } from "../../hooks/useIsClient";
 import { usePrefersReducedMotion } from "../../hooks/usePrefersReducedMotion";
 import CustomTooltip from "../Tooltip/Tooltip";
 import CustomCaption from "../Caption/Caption";
+import { BarChartSkeleton } from "../Skeleton/ChartSkeleton";
+import { CHART_MARGIN, X_AXIS_HEIGHT } from "../shared/constants";
 import { extractSeriesKeys, resolveBarRadius } from "./BarChart.utils";
 import type { BarChartProps } from "./BarChart.types";
 
 import "./BarChart.scss";
-import { useSkeletonData } from "./BarChart.hooks";
-
-const SKELETON_BAR_COLOR = "var(--s-color-fill-default-light)";
 
 /**
  * ## BarChart
@@ -65,14 +64,24 @@ const BarChart: React.FC<BarChartProps> = ({
   tooltipFormatter,
   xAxisFormatter,
 }) => {
-  const skeletonData = useSkeletonData(skeleton);
   const reducedMotion = usePrefersReducedMotion();
   const isClient = useIsClient();
-  const displayData = skeleton ? skeletonData : data;
 
-  if (!skeleton && displayData.length === 0) return null;
+  if (skeleton) {
+    return (
+      <BarChartSkeleton
+        width={width}
+        height={height}
+        caption={caption}
+        seriesCount={Object.keys(seriesStyles ?? {}).length}
+        stacked={stacked}
+      />
+    );
+  }
 
-  const seriesKeys = extractSeriesKeys(displayData[0]);
+  if (!data?.length) return null;
+
+  const seriesKeys = extractSeriesKeys(data[0]);
   if (seriesKeys.length === 0) return null;
 
   if (!isClient) return <div style={{ width, height }} />;
@@ -80,15 +89,16 @@ const BarChart: React.FC<BarChartProps> = ({
   return (
     <RechartsBarChart
       accessibilityLayer
-      data={displayData}
+      data={data}
       height={height}
       width={width}
-      margin={{ top: 20, left: 20, right: 20 }}
+      margin={CHART_MARGIN}
     >
       <CartesianGrid vertical={false} stroke="var(--s-color-border-default)" />
 
       <XAxis
         dataKey="month"
+        height={X_AXIS_HEIGHT}
         tickLine={false}
         tickMargin={10}
         axisLine={false}
@@ -97,18 +107,15 @@ const BarChart: React.FC<BarChartProps> = ({
         stroke="var(--s-color-content-light)"
       />
 
-      {!skeleton && (
-        <Tooltip formatter={tooltipFormatter} content={<CustomTooltip />} />
-      )}
+      <Tooltip formatter={tooltipFormatter} content={<CustomTooltip />} />
 
-      {!skeleton && caption && <Legend content={<CustomCaption />} />}
+      {caption && <Legend content={<CustomCaption />} />}
 
       {seriesKeys.map((key, index) => {
         const radius = resolveBarRadius(index, seriesKeys.length, stacked);
-        const color = skeleton
-          ? SKELETON_BAR_COLOR
-          : (seriesStyles[key]?.color ??
-            `var(--s-color-chart-${(index % 10) + 1})`);
+        const color =
+          seriesStyles[key]?.color ??
+          `var(--s-color-chart-${(index % 10) + 1})`;
 
         return (
           <Bar
@@ -120,7 +127,7 @@ const BarChart: React.FC<BarChartProps> = ({
             stroke={color}
             radius={radius}
           >
-            {!skeleton && label && (
+            {label && (
               <LabelList
                 position="top"
                 style={{ font: "var(--s-typography-caption-regular)" }}

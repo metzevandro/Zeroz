@@ -102,7 +102,8 @@ export const FullFeatured: Story = {
 export const Skeleton: Story = {
   args: {
     data: [],
-    seriesStyles: {},
+    seriesStyles: SERIES_STYLES,
+    caption: true,
     skeleton: true,
   },
 };
